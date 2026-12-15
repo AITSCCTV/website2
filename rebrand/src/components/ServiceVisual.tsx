@@ -37,6 +37,6 @@ export default function ServiceVisual({service,sequence,resetKey,onSlideChange,e
  },[service,sequenceKey,resetKey,onSlideChange]);
  return <figure ref={figure} className="service-visual" data-service={index} data-mode={sequence.length>1?'loop':'single'}>
   <img className={fading?'is-fading':''} src={`${BASE}/images/services/${images[index]}.webp`} width={1200} height={800} alt={`${services[index][en?0:1]} — ${en?'service illustration':'ภาพประกอบบริการ'}`} loading="lazy"/>
-  <figcaption><span>{String(index+1).padStart(2,'0')} / {services[index][en?0:1]}</span><span>{en?'Service illustration':'ภาพประกอบบริการ'}</span></figcaption>
+  <figcaption><span>{String(index+1).padStart(2,'0')} / {services[index][en?0:1]}</span></figcaption>
  </figure>;
 }
