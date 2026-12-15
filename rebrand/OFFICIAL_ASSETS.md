@@ -1,3 +1,5 @@
+Current client-loop assets: `public/images/clients/client-1.png` through `client-8.png` are alpha-boundary crops of the existing eight official-site client-logo sources, in their original order. Only outer transparent margins are trimmed; logo shapes, colors and intrinsic badge backgrounds are unchanged. Shared rendered heights and center alignment normalize the artwork rather than the original padded canvases.
+
 Latest sizing: both tightly cropped logos render at the same 36px artwork height on desktop and a shared responsive 20–28px height on mobile. Natural widths preserve proportions; flex alignment centers their vertical midpoints. This supersedes the equal-width treatment below.
 
 ## Current partner logos

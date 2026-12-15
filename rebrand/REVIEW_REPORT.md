@@ -1,3 +1,13 @@
+## Latest review — service-row timers and client-logo normalization
+
+- All eight client logos now use tightly cropped transparent artwork, at a shared 52px visible height on desktop and 44px on mobile, vertically centered in both copies of the continuous loop. Original badge artwork and transparent source images are preserved.
+- Each current service row has a brand-red, left-to-right progress line. A single animation clock drives the fill, 4.5-second viewing interval and 350ms fade-out before moving to the next image/row. The incoming image fades in as its timer begins.
+- All spaces, Home, Office, Building, Industrial and Schools cycle through their respective applicable service lists. Events contains only CCTV Rental, so it shows that image with a static complete indicator.
+- Clicking a row now jumps to its image and restarts the timer, superseding the earlier selection-lock behavior. Any expanded details close when the slideshow moves on. Category changes reset to the first applicable service. Offscreen/hidden-tab time is excluded, and reduced motion stops autoplay/fades while preserving manual selection.
+- Tests cover every category's progression and wrap, manual restart, offscreen pause, reduced-motion selection and synchronized progress. Existing TH/EN responsive and accessibility regression suites remain in the deployment workflow.
+
+Earlier reports below are historical.
+
 Latest logo sizing adjustment: CP PLUS and Hiview now share the same visible artwork height and vertical center, with natural proportional widths. Verified at 1440, 768, 390 and 320 pixels: equal heights/centers, preserved aspect ratios and no overflow; desktop screenshot inspected.
 
 Validation for partner-logo replacement: production build passed; scripted checks at 1440, 390 and 320 pixels confirmed both images load, have equal display boxes, preserve aspect ratios and cause no horizontal overflow. Transparent alpha and desktop/mobile screenshots inspected.

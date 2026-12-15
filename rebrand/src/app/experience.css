@@ -114,3 +114,11 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 /* Match visible logo height; both source images are tightly cropped to their artwork. */
 .partner-badges{gap:56px;align-items:center}.partner-badges img{width:auto;height:36px;max-width:none;flex-shrink:0;object-fit:contain;background:transparent}
 @media(max-width:640px){.partner-badges{gap:28px}.partner-badges img{width:auto;height:clamp(20px,6vw,28px)}}
+
+/* Tight artwork crops make client-logo heights and vertical centers consistent. */
+.logo-group{align-items:center}.logo-group img{width:auto;height:52px;max-width:none;object-fit:contain;flex-shrink:0}
+.service-row summary{position:relative;isolation:isolate}
+.service-row summary:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.service-row[data-current=true] summary:after{transform:scaleX(var(--service-progress,0))}
+.service-row[data-current=true] .index{color:#ff647d}
+@media(max-width:640px){.logo-group img{width:auto;height:44px;max-width:none}}
