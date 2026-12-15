@@ -14,7 +14,10 @@ for(let category=0;category<7;category++){
  console.log('Category',category,'progress, order and wrap passed');
 }
 await p.locator('#segments button').nth(1).click();await p.clock.runFor(1000);
-await p.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));await p.clock.runFor(100);
+await p.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+// IntersectionObserver is delivered by browser layout, independently of the mocked clock.
+await p.evaluate(()=>new Promise(resolve=>{const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting){observer.disconnect();resolve(true)}});observer.observe(document.querySelector('#services'))}));
+await p.clock.runFor(100);
 const stopped=await p.locator('.service-showcase').evaluate(e=>e.style.getPropertyValue('--service-progress'));
 await p.clock.runFor(10000);assert.equal(await p.locator('.service-showcase').evaluate(e=>e.style.getPropertyValue('--service-progress')),stopped);
 await p.locator('#segments button').nth(1).click();await p.emulateMedia({reducedMotion:'reduce'});await p.clock.runFor(100);
