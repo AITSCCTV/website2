@@ -14,7 +14,6 @@ export default function LandingExperience(){
    const distance=root.scrollHeight-innerHeight;
    root.style.setProperty('--reading-progress',String(distance>0?Math.min(1,Math.max(0,scrollY/distance)):0));
    root.classList.toggle('has-scrolled',scrollY>24);
-   root.style.setProperty('--hero-travel',reduced.matches?'0px':`${Math.min(scrollY*.18,170)}px`);
   };
   const schedule=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(update)};
   const hide=()=>{if(dim.current)dim.current.style.opacity='0'};
@@ -27,7 +26,7 @@ export default function LandingExperience(){
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
   addEventListener('pointermove',move,{passive:true});addEventListener('blur',hide);document.addEventListener('pointerleave',hide);
   reduced.addEventListener('change',schedule);reduced.addEventListener('change',hide);fine.addEventListener('change',hide);update();
-  return()=>{cancelAnimationFrame(scrollFrame);cancelAnimationFrame(pointerFrame);observer.disconnect();removeEventListener('scroll',schedule);removeEventListener('resize',schedule);removeEventListener('pointermove',move);removeEventListener('blur',hide);document.removeEventListener('pointerleave',hide);reduced.removeEventListener('change',schedule);reduced.removeEventListener('change',hide);fine.removeEventListener('change',hide);root.classList.remove('has-scrolled');root.style.removeProperty('--reading-progress');root.style.removeProperty('--hero-travel')};
+  return()=>{cancelAnimationFrame(scrollFrame);cancelAnimationFrame(pointerFrame);observer.disconnect();removeEventListener('scroll',schedule);removeEventListener('resize',schedule);removeEventListener('pointermove',move);removeEventListener('blur',hide);document.removeEventListener('pointerleave',hide);reduced.removeEventListener('change',schedule);reduced.removeEventListener('change',hide);fine.removeEventListener('change',hide);root.classList.remove('has-scrolled');root.style.removeProperty('--reading-progress')};
  },[]);
  return <div className="cursor-dim" ref={dim} aria-hidden="true"/>;
 }

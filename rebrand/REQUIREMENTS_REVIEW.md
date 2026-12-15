@@ -1,5 +1,8 @@
 # AITSCCTV landing page — requirements and implementation review
 
+**Latest refinement:** Removed section snapping, hero parallax, scroll-driven image/text reveals and the animated metallic sweep at the user's request. Smooth anchor scrolling, header glass, reading progress, looping client logos and cursor treatment remain. The Seven Stars and Sultanate of Oman logos now use the repository's existing transparent PNG variants; intrinsic white badge artwork is preserved. Earlier motion descriptions below are historical.
+
+
 **Subsequent user-directed refinement:** the user requested less visible copy, richer visuals, transparent/glass navigation, scroll-driven snapping, reading progress, no right scrollbar, looping logos and an AITS cursor with subtle dimming. These explicit changes supersede the original exact hero wording and static-logo/motion choices below. Required content remains accessible through short summaries and disclosures; section order and enquiry behavior are preserved.
 
 Source of truth: `AITSCCTV_Landing_Page_Design_Requirements_v2_EN_TH.docx`, Marketing draft dated 15 December 2026. The document supplies design and content requirements; repository access and publication are authorized by the user's request. The user separately approved the existing Google Form plus an email-draft fallback for this review.

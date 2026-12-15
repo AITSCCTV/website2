@@ -1,5 +1,8 @@
 # AITSCCTV landing page v2 — Marketing review
 
+**Latest refinement:** Removed section snapping, hero parallax, scroll-driven image/text reveals and the animated metallic sweep at the user's request. Smooth anchor scrolling, header glass, reading progress, looping client logos and cursor treatment remain. The Seven Stars and Sultanate of Oman logos now use the repository's existing transparent PNG variants; intrinsic white badge artwork is preserved. Earlier motion descriptions below are historical.
+
+
 ## Visual and interaction revision
 
 The subsequent user review overrides the initial long-form presentation. The hero is shortened in both languages; the original supporting paragraph and planning/process explanations are available on demand. All 12 sections, services and contact fields remain.
