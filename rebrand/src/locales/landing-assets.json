@@ -1,0 +1,134 @@
+{
+  "th": {
+    "5": {
+      "images": [
+        {
+          "src": "/website/images/source/d244a9d3cc957d23.webp",
+          "alt": "7 star logo white 1"
+        },
+        {
+          "src": "/website/images/source/aee810f17b70740f.webp",
+          "alt": "7 ptt logo white 1"
+        },
+        {
+          "src": "/website/images/source/5b3863e62f7ea8ba.webp",
+          "alt": "6 ptt logo white 1"
+        },
+        {
+          "src": "/website/images/source/901dce84673055f5.webp",
+          "alt": "5 ptt logo white 1"
+        },
+        {
+          "src": "/website/images/source/e4adfb78e1f1f410.webp",
+          "alt": "4 ptt logo white 1"
+        },
+        {
+          "src": "/website/images/source/9efca0d17e49bbb3.webp",
+          "alt": "3 bts logo white 1"
+        },
+        {
+          "src": "/website/images/source/172341dd5610f0d4.webp",
+          "alt": "2 btu logo white"
+        },
+        {
+          "src": "/website/images/source/96c7e5018e5b533f.webp",
+          "alt": "pL0l_lcH_400x400"
+        }
+      ]
+    },
+    "10": {
+      "reviews": [
+        {
+          "title": "ติดตั้ง Smart Device สำหรับห้องเรียน ยกระดับการเรียนการสอนให้ทันสมัย โดย AITS",
+          "href": "https://aitscctv.com/smart-device/",
+          "image": {
+            "src": "/website/images/source/1371a1122ef9ad2e.webp",
+            "alt": "0"
+          }
+        },
+        {
+          "title": "รีวิวผลงาน: เช่ากล้องวงจรปิดสำหรับงานอีเวนต์และนิทรรศการ พร้อมออกแบบระบบตามโจทย์ลูกค้า",
+          "href": "https://aitscctv.com/%e0%b9%80%e0%b8%8a%e0%b9%88%e0%b8%b2%e0%b8%81%e0%b8%a5%e0%b9%89%e0%b8%ad%e0%b8%87%e0%b8%a7%e0%b8%87%e0%b8%88%e0%b8%a3%e0%b8%9b%e0%b8%b4%e0%b8%94-2/",
+          "image": {
+            "src": "/website/images/source/6009f6dd777a63d2.webp",
+            "alt": "Rent cctv"
+          }
+        },
+        {
+          "title": "Smart Home ที่แท้จริง…ไม่ใช่บ้านที่มีรีโมตเยอะขึ้น",
+          "href": "https://aitscctv.com/smart-home-9/",
+          "image": {
+            "src": "/website/images/source/248c4dfead438d71.webp",
+            "alt": "5 smart home ที่แท้จริง…ไม่ใช่บ้านที่มีรีโมตเยอะขึ้น copy"
+          }
+        }
+      ]
+    }
+  },
+  "en": {
+    "5": {
+      "images": [
+        {
+          "src": "/website/images/source/d244a9d3cc957d23.webp",
+          "alt": "7 star logo white 1"
+        },
+        {
+          "src": "/website/images/source/aee810f17b70740f.webp",
+          "alt": "7 ptt logo white 1"
+        },
+        {
+          "src": "/website/images/source/5b3863e62f7ea8ba.webp",
+          "alt": "6 ptt logo white 1"
+        },
+        {
+          "src": "/website/images/source/901dce84673055f5.webp",
+          "alt": "5 ptt logo white 1"
+        },
+        {
+          "src": "/website/images/source/e4adfb78e1f1f410.webp",
+          "alt": "4 ptt logo white 1"
+        },
+        {
+          "src": "/website/images/source/9efca0d17e49bbb3.webp",
+          "alt": "3 bts logo white 1"
+        },
+        {
+          "src": "/website/images/source/172341dd5610f0d4.webp",
+          "alt": "2 btu logo white"
+        },
+        {
+          "src": "/website/images/source/96c7e5018e5b533f.webp",
+          "alt": "pL0l_lcH_400x400"
+        }
+      ]
+    },
+    "10": {
+      "reviews": [
+        {
+          "title": "Smart classroom devices: modernising teaching and learning with AITS",
+          "href": "https://aitscctv.com/en/articles/19747-smart-classroom-devices-modernising-teaching-and-learning-with-aits/",
+          "image": {
+            "src": "/website/images/source/1371a1122ef9ad2e.webp",
+            "alt": "0"
+          }
+        },
+        {
+          "title": "Project review: CCTV rental for events and exhibitions, designed around customer requirements",
+          "href": "https://aitscctv.com/en/articles/19738-project-review-cctv-rental-for-events-and-exhibitions-designed-around-cu/",
+          "image": {
+            "src": "/website/images/source/6009f6dd777a63d2.webp",
+            "alt": "Rent cctv"
+          }
+        },
+        {
+          "title": "A real smart home means more than collecting remote controls",
+          "href": "https://aitscctv.com/en/articles/19683-a-real-smart-home-means-more-than-collecting-remote-controls/",
+          "image": {
+            "src": "/website/images/source/248c4dfead438d71.webp",
+            "alt": "A real smart home means more than having extra remote controls"
+          }
+        }
+      ]
+    }
+  }
+}

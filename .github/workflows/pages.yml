@@ -32,6 +32,16 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Verify review build
+        run: |
+          npm run preview > /tmp/website-preview.log 2>&1 &
+          npm run test:review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landing-review-evidence
+          path: rebrand/qa
       - uses: actions/upload-pages-artifact@v3
         with:
           path: rebrand/out
