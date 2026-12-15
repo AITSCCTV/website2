@@ -17,7 +17,7 @@ export default function LandingExperience(){
   };
   const schedule=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(update)};
   const hide=()=>{if(dim.current)dim.current.style.opacity='0'};
-  const draw=()=>{pointerFrame=0;if(dim.current){dim.current.style.transform=`translate3d(${x-130}px,${y-100}px,0)`;dim.current.style.opacity='1'}};
+  const draw=()=>{pointerFrame=0;if(dim.current){dim.current.style.transform=`translate3d(${x-48}px,${y-34}px,0)`;dim.current.style.opacity='1'}};
   const move=(e:PointerEvent)=>{
    if(!fine.matches||reduced.matches||e.pointerType==='touch'||(e.target instanceof Element&&e.target.closest('input,textarea,select,dialog'))){hide();return}
    x=e.clientX;y=e.clientY;if(!pointerFrame)pointerFrame=requestAnimationFrame(draw);

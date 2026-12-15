@@ -1,3 +1,18 @@
+## Latest review changes — official assets and pointer refinement
+
+- Reduced the AITS-derived cursor from 32×40 to 20×25 pixels. The dim is now a 96-pixel circle, centered 14 pixels below the pointer, using translucent brand red #C8102E.
+- Centered desktop navigation independently of side actions; centered mobile menu labels; added hover/focus underlines. Transparent/glass header, progress and smooth anchors remain; no scroll snapping.
+- Client logos continue on hover. Explicit pause/resume and reduced-motion preferences still work. Transparent logo variants remain.
+- Replaced concept hero and hardware artwork with imagery published on the official AITSCCTV site. Used the largest published Smart Home variant (1066×1600), responsive crops and light Lanczos/unsharp-mask processing. The real CCTV installation photo (600×400) is lightly resampled/sharpened; this does not recover missing source detail.
+- Added published Smart Device classroom and Smart Home articles alongside the existing event-rental project. These are labeled as articles/guides, not presented as evidence of the exact requested school CCTV/network or integrated Smart Home/Wi-Fi/CCTV projects.
+- Company and service names remain aligned with the official website. Ambiguous client logo names have not been guessed.
+
+Remaining: approved customer testimonials, evidence for the two exact project scopes above, partner badges/milestones, final legal copy and unconfirmed social/store destinations. Source site imagery is authorized for reuse by the user's latest instruction; Marketing still reviews composition and final selection.
+
+Validation: production build passed; TH/EN at 1440, 1024, 768, 390 and 320 pixels had no overflow, broken images or runtime errors. Automated accessibility scans at desktop/mobile reported no violations. Enquiry draft/attachment validation and navigation/video/dialog regression checks passed. Desktop navigation centering and non-overlap additionally checked at 901, 1024 and 1440 pixels in both languages. Hover-loop, dim and underline assertions passed. All six official article destinations returned HTTP 200. Desktop/mobile screenshots visually reviewed.
+
+Asset provenance: [OFFICIAL_ASSETS.md](OFFICIAL_ASSETS.md). Earlier descriptions below are historical.
+
 # AITSCCTV landing page v2 — Marketing review
 
 **Latest refinement:** Removed section snapping, hero parallax, scroll-driven image/text reveals and the animated metallic sweep at the user's request. Smooth anchor scrolling, header glass, reading progress, looping client logos and cursor treatment remain. The Seven Stars and Sultanate of Oman logos now use the repository's existing transparent PNG variants; intrinsic white badge artwork is preserved. Earlier motion descriptions below are historical.

@@ -1,3 +1,5 @@
+Latest follow-up: see [REVIEW_REPORT.md](REVIEW_REPORT.md) and [OFFICIAL_ASSETS.md](OFFICIAL_ASSETS.md) for official-site imagery, article labels, smaller brand cursor/dim, centered navigation and uninterrupted logo hover behavior. Exact school CCTV/network and integrated home project evidence remains pending; related articles do not satisfy that evidence requirement.
+
 # AITSCCTV landing page — requirements and implementation review
 
 **Latest refinement:** Removed section snapping, hero parallax, scroll-driven image/text reveals and the animated metallic sweep at the user's request. Smooth anchor scrolling, header glass, reading progress, looping client logos and cursor treatment remain. The Seven Stars and Sultanate of Oman logos now use the repository's existing transparent PNG variants; intrinsic white badge artwork is preserved. Earlier motion descriptions below are historical.

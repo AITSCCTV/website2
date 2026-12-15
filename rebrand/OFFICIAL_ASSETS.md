@@ -1,0 +1,14 @@
+# Official asset provenance
+
+Verified 15 December 2026 against https://www.aitscctv.com (redirects to https://aitscctv.com/).
+
+| Used asset | Published source | Treatment |
+| --- | --- | --- |
+| `official-smart-home-hero.webp`, `official-smart-home-mobile.webp` | https://aitscctv.com/wp-content/themes/aits-public-ui/assets/images/17390b496320155f-responsive-1066.webp | Largest listed source, 1066×1600. Desktop center crop 1920×1080 and mobile 800×1201; Lanczos resampling and mild sharpening. Published Smart Home category artwork, not claimed as a completed AITS project. |
+| `official-cctv-installation.webp` | https://aitscctv.com/wp-content/uploads/2023/03/1-bullet-camera.jpg | Published installation photograph, 600×400; restrained 960×640 resampling/sharpening. Higher-resolution original still preferable if supplied. |
+| Classroom article image | https://aitscctv.com/smart-device/ | Existing 1280×960 official image retained. |
+| Smart Home article image | https://aitscctv.com/smart-home-9/ | Existing 1024×1536 official image retained. |
+| Event-rental article image | https://aitscctv.com/เช่ากล้องวงจรปิด-2/ | Existing 848×1264 official image retained. |
+| `aits-cursor-small.png` | Existing official AITS logo derivative | Resized from 32×40 to 20×25; original logo shape retained. |
+
+All processing is conventional resampling/sharpening. No synthesized project details, reviews or customer identities are introduced. The two editorial articles are distinguished from the event project review. Official source logo alternative text is inconsistent; unidentified logos keep neutral accessible labels.

@@ -55,7 +55,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .logo-track{display:flex;width:max-content;animation:client-loop 32s linear infinite;will-change:transform}
 .logo-group{display:flex;align-items:center;flex-shrink:0;gap:60px;padding:24px 30px 28px}
 .logo-group img{width:120px;height:64px;object-fit:contain;flex-shrink:0}
-.logo-marquee:hover .logo-track,.logo-marquee[data-paused=true] .logo-track{animation-play-state:paused}
+.logo-marquee[data-paused=true] .logo-track{animation-play-state:paused}
 .logo-pause{border:0;background:none;color:#c8cfd8;font-size:11px;min-height:44px;padding:10px 20px;margin-bottom:18px}
 .logo-pause:hover{color:white;text-decoration:underline;text-underline-offset:4px}
 @keyframes client-loop{to{transform:translateX(-50%)}}
@@ -68,10 +68,24 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .closing{position:relative;isolation:isolate;overflow:hidden;padding-block:120px;min-height:65svh;display:flex;align-items:center;background:linear-gradient(125deg,#0d0f14,#272b33 55%,#0d0f14)}
 .closing:before{content:'';position:absolute;inset:-70%;z-index:-1;background:linear-gradient(115deg,transparent 44%,#c8cfd817 49%,#e2e8f038 50%,transparent 54%);transform:translateX(-10%);pointer-events:none}
 .closing h2{font-size:clamp(40px,5vw,78px)}
-.cursor-dim{position:fixed;top:0;left:0;width:260px;height:260px;z-index:40;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 58%,#00000019,transparent 68%);will-change:transform;transition:opacity .2s;contain:strict}
-@media(hover:hover) and (pointer:fine){body,a,button,summary,.service-row summary,.segment-filter button,.hero-story summary,.faq-item summary{cursor:url('/website2/images/aits-cursor.png') 16 2,auto}input,textarea{cursor:text}select{cursor:default}}
+.cursor-dim{position:fixed;top:0;left:0;width:96px;height:96px;z-index:40;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#c8102e24 0%,#8c0b2014 35%,transparent 70%);will-change:transform;transition:opacity .2s;contain:strict}
+@media(hover:hover) and (pointer:fine){body,a,button,summary,.service-row summary,.segment-filter button,.hero-story summary,.faq-item summary{cursor:url('/website2/images/aits-cursor-small.png') 10 1,auto}input,textarea{cursor:text}select{cursor:default}}
 @media(max-width:1100px){.service-showcase{gap:30px;grid-template-columns:.9fr 1.1fr}.hero h1{font-size:76px}.hero-actions .button{min-width:210px}}
 @media(max-width:900px){html{scroll-padding-top:74px}.landing-header{height:74px}.hero{padding-top:74px}.hero h1{font-size:68px}.service-showcase{grid-template-columns:1fr 1fr;gap:25px}.service-row h3{font-size:20px}.service-row summary{padding:17px 0;gap:14px}.service-detail{margin-left:0}.logo-group{gap:45px;padding-inline:22.5px}.logo-group img{width:100px}.section{min-height:auto}.process-list .copy-detail{grid-column:2}}
 @media(max-width:640px){.hero{min-height:100svh;padding-top:74px;padding-bottom:60px}.hero-content{padding-top:70px;padding-bottom:35px}.hero h1{font-size:clamp(40px,11.5vw,64px);letter-spacing:-.05em;line-height:1.12;max-width:100%}.hero-story summary{font-size:12px;gap:10px}.hero-story .hero-description{padding:15px;font-size:13px}.hero-actions{margin-top:35px}.hero-actions .button{min-width:0}.hero-image{top:-40px;height:calc(100% + 120px);object-position:54% center}.hero-bottom{margin-top:auto}.hero-brand{margin-bottom:14px}.service-showcase{grid-template-columns:1fr;gap:28px}.service-visual{position:relative;top:auto;aspect-ratio:1.15;max-height:380px}.service-row summary{padding:21px 0;gap:20px}.service-row h3{font-size:23px}.comparison{gap:24px}.comparison h3{font-size:25px}.section-heading{margin-bottom:30px}.benefit-grid strong{font-size:36px}.standards-media{padding-right:12px}.standards-media>img{box-shadow:12px 12px 0 #e2e8f0}.process-list{gap:20px}.process-list li{grid-template-columns:50px 1fr}.process-list span{font-size:42px}.process-list h3{margin-top:5px;font-size:20px}.process-list .copy-detail{grid-column:2}.trust-facts{margin-bottom:30px;gap:10px}.logo-group{gap:36px;padding-inline:18px}.logo-group img{width:95px;height:56px}.closing{padding-block:85px;min-height:65svh}.closing h2{font-size:42px}.cursor-dim{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor-dim{display:none}.logo-track{animation:none;width:auto;will-change:auto}.logo-group{width:100%;flex-wrap:wrap;justify-content:center;gap:24px;padding-inline:0}.logo-group[aria-hidden=true]{display:none}.logo-marquee{mask-image:none;-webkit-mask-image:none}.logo-pause{display:none}.section-heading,.heading-row,.faq-layout>div:first-child{opacity:1;transform:none}.service-visual img,.standards-media>img{clip-path:none;transform:none}.landing-header{transition:none}}
 @media(forced-colors:active){.cursor-dim{display:none}.landing-header,.has-scrolled .landing-header{background:Canvas}.reading-progress span{background:Highlight}}
+
+/* Keep the navigation centered independently of the logo and action widths. */
+@media(min-width:901px){.landing-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px}.landing-header>a{justify-self:start}.landing-header nav{justify-self:center}.header-actions{justify-self:end}}
+.landing-header nav a{justify-content:center;text-align:center;text-decoration:none;position:relative}
+.landing-header nav a:after{content:'';position:absolute;bottom:4px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:center;transition:transform .2s ease}
+.landing-header nav a:hover:after,.landing-header nav a:focus-visible:after{transform:scaleX(1)}
+.hero-image{height:100%;top:0;object-position:center;filter:saturate(.85) contrast(1.03)}
+.hero-shade{background:linear-gradient(180deg,#0d0f14a6 0%,#0d0f1466 40%,#0d0f147a 66%,#0d0f14ed 100%)}
+.service-visual{aspect-ratio:3/2}.service-visual img{filter:none;transform:none}.service-visual:hover img{transform:none}
+.project-kind{font-size:11px;color:#505762;margin-top:14px}
+@media(max-width:900px){.landing-header nav a{align-self:center;width:max-content}}
+@media(prefers-reduced-motion:reduce){.landing-header nav a:after{transition:none}}
+
+@media(min-width:901px) and (max-width:1100px){.header-actions{gap:10px}.header-quote{max-width:140px;padding-inline:10px;font-size:11px}.landing-header nav{gap:14px}}

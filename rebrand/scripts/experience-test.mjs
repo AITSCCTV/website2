@@ -19,6 +19,11 @@ assert.match(await page.locator('body').evaluate(e=>getComputedStyle(e).cursor),
 await page.mouse.move(650,450);await page.waitForTimeout(300);
 assert.equal(await page.locator('.cursor-dim').evaluate(e=>getComputedStyle(e).opacity),'1');
 assert.equal(await page.locator('.cursor-dim').evaluate(e=>getComputedStyle(e).pointerEvents),'none');
+assert.equal(await page.locator('.cursor-dim').evaluate(e=>getComputedStyle(e).width),'96px');
+assert.match(await page.locator('.cursor-dim').evaluate(e=>getComputedStyle(e).backgroundImage),/200, 16, 46/);
+const navBox=await page.locator('#main-navigation').boundingBox();assert.ok(Math.abs(navBox.x+navBox.width/2-720)<2);
+await page.locator('#main-navigation a').first().hover();await page.waitForTimeout(250);
+assert.equal(await page.locator('#main-navigation a').first().evaluate(e=>getComputedStyle(e,'::after').transform),'matrix(1, 0, 0, 1, 0, 0)');
 await page.screenshot({path:'qa/refined-en-desktop.png'});
 await page.locator('.landing-header a[href="#services"]').click();
 await page.waitForTimeout(1300);
@@ -29,6 +34,8 @@ assert.ok(Math.abs(await page.locator('#services').evaluate(e=>e.getBoundingClie
 await page.screenshot({path:'qa/refined-services.png'});
 assert.equal(await page.locator('.hero-image').evaluate(e=>getComputedStyle(e).transform),'none');
 await page.locator('#trust').scrollIntoViewIfNeeded();await page.mouse.move(20,100);await page.waitForTimeout(1000);
+await page.locator('.logo-marquee').hover();
+assert.equal(await page.locator('.logo-track').evaluate(e=>getComputedStyle(e).animationPlayState),'running');
 const first=await page.locator('.logo-track').evaluate(e=>getComputedStyle(e).transform);await page.waitForTimeout(250);
 const second=await page.locator('.logo-track').evaluate(e=>getComputedStyle(e).transform);assert.notEqual(first,second);
 await page.locator('.logo-pause').click();assert.equal(await page.locator('.logo-track').evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
