@@ -1,3 +1,5 @@
+Latest review supersedes prior photo-only service presentation: generated seven-service fade carousel, selected-service lock, Contact Us header CTA, red hover underlines, video-only standards frame, OUR CLIENTS heading and neutral brand nameplates. No visible logo pause button; keyboard focus and reduced-motion support remain. See REVIEW_REPORT.md.
+
 Latest follow-up: see [REVIEW_REPORT.md](REVIEW_REPORT.md) and [OFFICIAL_ASSETS.md](OFFICIAL_ASSETS.md) for official-site imagery, article labels, smaller brand cursor/dim, centered navigation and uninterrupted logo hover behavior. Exact school CCTV/network and integrated home project evidence remains pending; related articles do not satisfy that evidence requirement.
 
 # AITSCCTV landing page — requirements and implementation review

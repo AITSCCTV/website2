@@ -1,3 +1,5 @@
+Current service carousel uses seven generated illustrations per the latest user instruction; see SERVICE_IMAGE_PROMPTS.json. The previous installation photo is retained as an unused source asset. CP PLUS and Hiview SVG nameplates are neutral typographic treatments, not official partner/certification logos.
+
 # Official asset provenance
 
 Verified 15 December 2026 against https://www.aitscctv.com (redirects to https://aitscctv.com/).

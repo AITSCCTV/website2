@@ -1,3 +1,19 @@
+## Latest review changes — service imagery and section cleanup
+
+- Header CTA is Contact Us / ติดต่อเรา. Navigation hover/focus underlines use brand red. Removed the Smart Home image attribution caption from the hero; provenance remains documented.
+- Seven newly generated service illustrations in `public/images/services/` replace the static service photo. All spaces cycles CCTV → Smart Home → Access Control → Network → Internet → Solar → CCTV Rental, every 4.5 seconds, with a 350 ms fade out and fade in. Opening a service holds its corresponding image; choosing All spaces resets the sequence. Property filters show an applicable service image. Reduced-motion preference disables automatic cycling and fades. Cycling suspends while offscreen or in a hidden tab.
+- Standards section retains only the existing click-to-play YouTube video in a metallic border/frame; standalone installation photograph removed.
+- Client heading is OUR CLIENTS / ลูกค้าของเรา. Removed the visible pause button and pending-badge copy. Logos still loop without hover pause, with reduced-motion and keyboard-focus pause support.
+- Added locally generated SVG brand nameplates for CP PLUS and Hiview. These are typographic design treatments of the existing brand names, not official certification marks or claims of awards.
+
+The user's latest request explicitly authorizes generated service imagery. These are illustrations, not customer project photographs. [SERVICE_IMAGE_PROMPTS.json](SERVICE_IMAGE_PROMPTS.json) records the built-in generation prompt set and final asset paths. The hero and project articles retain official-site imagery.
+
+Remaining evidence requirements are unchanged: exact school CCTV/network and integrated Smart Home/Wi-Fi/CCTV project studies, approved customer testimonials and final legal/store details. No fabricated credentials, reviews or integrations were added.
+
+Validation: build and type check passed. Full TH/EN review at 1440, 1024, 768, 390 and 320 pixels passed without overflow, broken images, runtime errors or detected accessibility violations. The full seven-image sequence, selected-image hold, single-open service accordion, red underline, Contact Us text, video frame, logo hover movement and focus pause passed. Desktop/mobile screenshots were visually inspected. Existing enquiry draft, attachment, video and language controls passed.
+
+Earlier reports below are historical.
+
 ## Latest review changes — official assets and pointer refinement
 
 - Reduced the AITS-derived cursor from 32×40 to 20×25 pixels. The dim is now a 96-pixel circle, centered 14 pixels below the pointer, using translucent brand red #C8102E.

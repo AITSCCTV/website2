@@ -1,0 +1,33 @@
+{
+  "method": "Built-in image generation; seven separate images, optimized as WebP.",
+  "assets": [
+    {
+      "file": "public/images/services/cctv.webp",
+      "prompt": "Use case: stylized-concept. Asset: premium AITSCCTV website service illustration, wide 3:2 composition. A premium unbranded metallic white bullet security camera with a deep black optical lens and one compact dome camera; product close-up. Cohesive high-end editorial 3D product visualization, tangible satin metal and glass, obsidian #0D0F14 background, titanium #C8CFD8, silver highlights and a very restrained #C8102E red accent. Directional studio lighting, precise detail, generous clean space, professional youthful luxury. The subject is centered and fits fully within the central 80%. No text, no logos, no certification badges, no watermark, no customer premises claims. Create a single polished image, not a collage."
+    },
+    {
+      "file": "public/images/services/smart-home.webp",
+      "prompt": "Use case: stylized-concept. Asset: premium AITSCCTV website service illustration, wide 3:2 composition. A refined contemporary living room at dusk with a wall-mounted smart control panel in foreground, subtle connected lighting, no people. Cohesive high-end editorial 3D product visualization, tangible satin metal and glass, obsidian #0D0F14 background, titanium #C8CFD8, silver highlights and a very restrained #C8102E red accent. Directional studio lighting, precise detail, generous clean space, professional youthful luxury. The subject is centered and fits fully within the central 80%. No text, no logos, no certification badges, no watermark, no customer premises claims. Create a single polished image, not a collage."
+    },
+    {
+      "file": "public/images/services/access-control.webp",
+      "prompt": "Use case: stylized-concept. Asset: premium AITSCCTV website service illustration, wide 3:2 composition. A brushed-metal smart door lock and black glass contactless access reader mounted on an elegant architectural doorway, product close-up. Cohesive high-end editorial 3D product visualization, tangible satin metal and glass, obsidian #0D0F14 background, titanium #C8CFD8, silver highlights and a very restrained #C8102E red accent. Directional studio lighting, precise detail, generous clean space, professional youthful luxury. The subject is centered and fits fully within the central 80%. No text, no logos, no certification badges, no watermark, no customer premises claims. Create a single polished image, not a collage."
+    },
+    {
+      "file": "public/images/services/network.webp",
+      "prompt": "Use case: stylized-concept. Asset: premium AITSCCTV website service illustration, wide 3:2 composition. Immaculate enterprise network rack, neatly dressed fiber and ethernet patch cables, chrome ports, precise cable management, no readable labels. Cohesive high-end editorial 3D product visualization, tangible satin metal and glass, obsidian #0D0F14 background, titanium #C8CFD8, silver highlights and a very restrained #C8102E red accent. Directional studio lighting, precise detail, generous clean space, professional youthful luxury. The subject is centered and fits fully within the central 80%. No text, no logos, no certification badges, no watermark, no customer premises claims. Create a single polished image, not a collage."
+    },
+    {
+      "file": "public/images/services/internet.webp",
+      "prompt": "Use case: stylized-concept. Asset: premium AITSCCTV website service illustration, wide 3:2 composition. A premium unbranded wireless access point and minimalist router on a dark architectural shelf, restrained abstract connection arcs behind, no text. Cohesive high-end editorial 3D product visualization, tangible satin metal and glass, obsidian #0D0F14 background, titanium #C8CFD8, silver highlights and a very restrained #C8102E red accent. Directional studio lighting, precise detail, generous clean space, professional youthful luxury. The subject is centered and fits fully within the central 80%. No text, no logos, no certification badges, no watermark, no customer premises claims. Create a single polished image, not a collage."
+    },
+    {
+      "file": "public/images/services/solar.webp",
+      "prompt": "Use case: stylized-concept. Asset: premium AITSCCTV website service illustration, wide 3:2 composition. Architectural close-up of solar panels on a sleek modern roof, silver framing, black photovoltaic cells, subtle warm sunlight, no logos. Cohesive high-end editorial 3D product visualization, tangible satin metal and glass, obsidian #0D0F14 background, titanium #C8CFD8, silver highlights and a very restrained #C8102E red accent. Directional studio lighting, precise detail, generous clean space, professional youthful luxury. The subject is centered and fits fully within the central 80%. No text, no logos, no certification badges, no watermark, no customer premises claims. Create a single polished image, not a collage."
+    },
+    {
+      "file": "public/images/services/cctv-rental.webp",
+      "prompt": "Use case: stylized-concept. Asset: premium AITSCCTV website service illustration, wide 3:2 composition. Portable event surveillance equipment: unbranded compact cameras and recorder in an open professional protective equipment case beside a temporary camera mast, no people. Cohesive high-end editorial 3D product visualization, tangible satin metal and glass, obsidian #0D0F14 background, titanium #C8CFD8, silver highlights and a very restrained #C8102E red accent. Directional studio lighting, precise detail, generous clean space, professional youthful luxury. The subject is centered and fits fully within the central 80%. No text, no logos, no certification badges, no watermark, no customer premises claims. Create a single polished image, not a collage."
+    }
+  ]
+}
