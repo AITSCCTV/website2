@@ -1,3 +1,7 @@
+Validation for partner-logo replacement: production build passed; scripted checks at 1440, 390 and 320 pixels confirmed both images load, have equal display boxes, preserve aspect ratios and cause no horizontal overflow. Transparent alpha and desktop/mobile screenshots inspected.
+
+Latest revision: replaced CP PLUS and Hiview typographic nameplates with actual official-brand logos. Both have transparent backgrounds and consistent responsive sizing; CP PLUS uses its official footer colorway with high-resolution corporate-download geometry. Sources and processing are documented in OFFICIAL_ASSETS.md.
+
 ## Latest review changes — service imagery and section cleanup
 
 - Header CTA is Contact Us / ติดต่อเรา. Navigation hover/focus underlines use brand red. Removed the Smart Home image attribution caption from the hero; provenance remains documented.

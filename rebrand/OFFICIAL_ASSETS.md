@@ -1,3 +1,11 @@
+## Current partner logos
+
+- Hiview: https://hiview.co.th/wp-content/uploads/2021/08/hi-view-Logo-2021-1024x264.png — official homepage logo, original transparent PNG retained.
+- CP PLUS geometry: https://web.cpplusworld.com/prodassets/corporatelogo/CP_PLUS.webp — official corporate download at https://web.cpplusworld.com/corporatelogo . White matte removed with edge alpha preserved. The symbol uses the white/red dark-background colorway published in https://web.cpplusworld.com/assets/img/logo-footer.png ; red lettering and actual logo geometry preserved. High-resolution transparent derivative: `public/images/partners/cp-plus-official-transparent.png`.
+- Both logos use identical responsive 210×64 CSS boxes with `object-fit: contain`, preserving aspect ratio and matching visible width. No nameplate rectangles or generated wordmarks remain in the page.
+
+Earlier asset notes below are historical.
+
 Current service carousel uses seven generated illustrations per the latest user instruction; see SERVICE_IMAGE_PROMPTS.json. The previous installation photo is retained as an unused source asset. CP PLUS and Hiview SVG nameplates are neutral typographic treatments, not official partner/certification logos.
 
 # Official asset provenance
