@@ -111,6 +111,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 
 .inspection-video{aspect-ratio:auto}.inspection-video>button{display:block;aspect-ratio:16/9;height:auto}.inspection-video iframe+button{aspect-ratio:auto;height:44px}
 
-/* Authentic partner logos: equal width, natural proportions, transparent artwork. */
-.partner-badges{gap:56px}.partner-badges img{width:210px;height:64px;object-fit:contain;background:transparent}
-@media(max-width:640px){.partner-badges{gap:28px}.partner-badges img{width:calc(50% - 14px);height:50px}}
+/* Match visible logo height; both source images are tightly cropped to their artwork. */
+.partner-badges{gap:56px;align-items:center}.partner-badges img{width:auto;height:36px;max-width:none;flex-shrink:0;object-fit:contain;background:transparent}
+@media(max-width:640px){.partner-badges{gap:28px}.partner-badges img{width:auto;height:clamp(20px,6vw,28px)}}

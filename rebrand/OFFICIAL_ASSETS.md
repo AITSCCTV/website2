@@ -1,3 +1,5 @@
+Latest sizing: both tightly cropped logos render at the same 36px artwork height on desktop and a shared responsive 20–28px height on mobile. Natural widths preserve proportions; flex alignment centers their vertical midpoints. This supersedes the equal-width treatment below.
+
 ## Current partner logos
 
 - Hiview: https://hiview.co.th/wp-content/uploads/2021/08/hi-view-Logo-2021-1024x264.png — official homepage logo, original transparent PNG retained.

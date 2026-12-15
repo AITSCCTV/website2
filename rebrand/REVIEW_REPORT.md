@@ -1,3 +1,5 @@
+Latest logo sizing adjustment: CP PLUS and Hiview now share the same visible artwork height and vertical center, with natural proportional widths. Verified at 1440, 768, 390 and 320 pixels: equal heights/centers, preserved aspect ratios and no overflow; desktop screenshot inspected.
+
 Validation for partner-logo replacement: production build passed; scripted checks at 1440, 390 and 320 pixels confirmed both images load, have equal display boxes, preserve aspect ratios and cause no horizontal overflow. Transparent alpha and desktop/mobile screenshots inspected.
 
 Latest revision: replaced CP PLUS and Hiview typographic nameplates with actual official-brand logos. Both have transparent backgrounds and consistent responsive sizing; CP PLUS uses its official footer colorway with high-resolution corporate-download geometry. Sources and processing are documented in OFFICIAL_ASSETS.md.
