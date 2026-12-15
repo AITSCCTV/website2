@@ -1,5 +1,7 @@
 # AITSCCTV landing page — requirements and implementation review
 
+**Subsequent user-directed refinement:** the user requested less visible copy, richer visuals, transparent/glass navigation, scroll-driven snapping, reading progress, no right scrollbar, looping logos and an AITS cursor with subtle dimming. These explicit changes supersede the original exact hero wording and static-logo/motion choices below. Required content remains accessible through short summaries and disclosures; section order and enquiry behavior are preserved.
+
 Source of truth: `AITSCCTV_Landing_Page_Design_Requirements_v2_EN_TH.docx`, Marketing draft dated 15 December 2026. The document supplies design and content requirements; repository access and publication are authorized by the user's request. The user separately approved the existing Google Form plus an email-draft fallback for this review.
 
 Baseline: `AITSCCTV/website` commit `918b033`, deployed at https://aitscctv.github.io/website/. The active Pages workflow builds `rebrand/`; the root application is an older implementation. The redesign retains Next.js App Router, React, TypeScript, static export and the existing Pages workflow. The original repository and deployment are unchanged.

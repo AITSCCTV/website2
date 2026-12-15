@@ -33,8 +33,8 @@ export default function EnquiryForm({en, request}:{en:boolean;request:string}) {
   finally{setBusy(false)}
  }
  return <form onSubmit={prepare} className="enquiry-form" onChange={()=>{if(result)setResult(null)}}>
-  <p className="form-intro">{t('Start with your space. We’ll help plan the system.','เริ่มจากพื้นที่ของคุณ ให้เราช่วยวางแผนระบบ')}</p>
-  <p className="small">{t('* Required. This review form prepares an email draft; it does not send automatically.','* จำเป็นต้องกรอก ฟอร์มสำหรับตรวจแบบนี้จะเตรียมร่างอีเมล โดยยังไม่ส่งอัตโนมัติ')}</p>
+  <p className="form-intro">{t('Tell us about your space.','บอกเราเกี่ยวกับพื้นที่ของคุณ')}</p>
+  <p className="small">{t('* Required. Prepare a draft, then review and send in your email app.','* จำเป็นต้องกรอก เตรียมร่าง แล้วตรวจสอบและส่งจากแอปอีเมลของคุณ')}</p>
   <div className="form-grid">
    <label className="wide">{t('I would like to','ต้องการ')}<select name="request" key={request} defaultValue={request}><option value="quote">{t('Request a Quotation','ขอใบเสนอราคา')}</option><option value="assessment">{t('Book Free Site Assessment','นัดสำรวจหน้างานฟรี')}</option><option value="floorplan">{t('Discuss a floor plan','ปรึกษาจากแปลน')}</option></select></label>
    <label>{t('Name *','ชื่อ-นามสกุล *')}<input name="name" autoComplete="name" required maxLength={120}/></label>
@@ -43,13 +43,13 @@ export default function EnquiryForm({en, request}:{en:boolean;request:string}) {
    <label>{t('Service','ประเภทบริการ')}<select name="service"><option value="">{t('Please select','กรุณาเลือก')}</option>{services.map(s=><option key={s[0]} value={s[0]}>{s[en?0:1]}</option>)}</select></label>
    <label>{t('Property type','ประเภทพื้นที่')}<select name="property"><option value="">{t('Please select','กรุณาเลือก')}</option>{segments.slice(1).map(s=><option key={s[0]} value={s[0]}>{s[en?0:1]}</option>)}</select></label>
    <label className="wide">{t('Province','จังหวัด')}<input name="province" autoComplete="address-level1" maxLength={80}/></label>
-   <label className="wide">{t('Floor plan or site photo (optional)','แปลนหรือรูปหน้างาน (ถ้ามี)')}<input type="file" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.webp" aria-describedby="file-help"/><span id="file-help" className="small">{t('PDF / JPG / PNG / WebP · Up to 10 MB. Included in the downloaded email draft; no file is uploaded here.','PDF / JPG / PNG / WebP · ไม่เกิน 10 MB ไฟล์จะอยู่ในร่างอีเมลที่ดาวน์โหลด โดยยังไม่อัปโหลดที่นี่')}</span></label>
+   <label className="wide">{t('Floor plan or site photo (optional)','แปลนหรือรูปหน้างาน (ถ้ามี)')}<input type="file" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.webp" aria-describedby="file-help"/><span id="file-help" className="small">{t('PDF / JPG / PNG / WebP · 10 MB max. Attached to the draft, not uploaded.','PDF / JPG / PNG / WebP · ไม่เกิน 10 MB แนบในร่างอีเมล ยังไม่อัปโหลด')}</span></label>
    <label className="wide">{t('Project notes','รายละเอียดโครงการ')}<textarea name="notes" rows={4} maxLength={2000}/></label>
   </div>
-  <p className="small">{t('Your details stay in this page until you choose a contact channel. Opening Google Forms uses Google’s service.','ข้อมูลอยู่ในหน้านี้จนกว่าคุณจะเลือกช่องทางติดต่อ การเปิด Google Forms เป็นการใช้บริการของ Google')}</p>
+  <p className="small">{t('Your details stay on this device. External contact channels use their own policies.','ข้อมูลอยู่บนอุปกรณ์นี้ ช่องทางติดต่อภายนอกใช้นโยบายของตนเอง')}</p>
   {error&&<p role="alert" className="form-error">{error}</p>}
   <button className="button primary" disabled={busy} type="submit">{busy?t('Preparing…','กำลังเตรียม…'):t('Prepare email draft','เตรียมร่างอีเมล')} <span aria-hidden="true">↗</span></button>
   {result&&<div className="draft-result" tabIndex={-1} ref={resultRef} role="status"><h3>{t('Draft ready. Your enquiry has not been sent.','ร่างพร้อมแล้ว ยังไม่ได้ส่งคำขอ')}</h3><p>{t('Download and open the draft in a compatible email app, review it, then send to info@aitscctv.com. The download includes your selected attachment.','ดาวน์โหลดและเปิดร่างในแอปอีเมลที่รองรับ ตรวจสอบแล้วกดส่งถึง info@aitscctv.com ไฟล์ที่เลือกจะอยู่ในร่างด้วย')}</p><a className="text-link" href={result.url} download="AITSCCTV-enquiry.eml">{t('Download email draft (.eml)','ดาวน์โหลดร่างอีเมล (.eml)')} ↗</a><a className="text-link" href={result.mailto}>{t('Open email app (attach files manually)','เปิดแอปอีเมล (แนบไฟล์ด้วยตนเอง)')} ↗</a></div>}
-  <div className="form-alternatives"><a href={FORM} target="_blank" rel="noopener noreferrer">{t('Use existing Google Form','ใช้ Google Form เดิม')} ↗</a><a href={LINE}>{t('Send details on LINE','ส่งรายละเอียดผ่าน LINE')} ↗</a></div><p className="small">{t('The existing Google Form may require Google sign-in.','Google Form เดิมอาจต้องลงชื่อเข้าใช้บัญชี Google')}</p>
+  <div className="form-alternatives"><a href={FORM} target="_blank" rel="noopener noreferrer">{t('Use existing Google Form','ใช้ Google Form เดิม')} ↗</a><a href={LINE}>{t('Send details on LINE','ส่งรายละเอียดผ่าน LINE')} ↗</a></div><p className="small">{t('Google Form may require sign-in.','Google Form อาจต้องลงชื่อเข้าใช้')}</p>
  </form>
 }

@@ -1,5 +1,19 @@
 # AITSCCTV landing page v2 — Marketing review
 
+## Visual and interaction revision
+
+The subsequent user review overrides the initial long-form presentation. The hero is shortened in both languages; the original supporting paragraph and planning/process explanations are available on demand. All 12 sections, services and contact fields remain.
+
+- Transparent fixed navigation becomes blurred glass after scrolling.
+- Native proximity scroll snapping, smooth anchors, scroll-driven image reveals and a metallic closing-section sweep. Long sections remain freely scrollable.
+- Reading progress directly below navigation; native right-side scrollbar hidden without disabling scrolling.
+- Continuous client-logo loop with hover pause and an explicit pause/resume control.
+- Custom cursor cropped from the official AITS logo, with a subtle noninteractive dim beneath the pointer. Touch devices use normal interaction; form fields keep standard editing cursors.
+- Larger hardware showcase, more prominent hero framing, restrained brushed-metal surfaces and shorter visible copy. Concept imagery remains labeled.
+- Reduced-motion mode disables snapping, parallax, reveals, cursor dim and logo movement.
+
+Scripted interaction checks cover all these behaviors in addition to the responsive, accessibility and enquiry regression suite. New implementation files: `LandingExperience.tsx`, `experience.css`, `aits-cursor.png`, `security-showcase.webp` and `scripts/experience-test.mjs`. The original review results below document the initial delivery; the latest CI run contains current screenshots/results.
+
 Implemented in the existing `rebrand/` Next.js application, based on Marketing's bilingual requirements dated 15 December 2026. Target: https://aitscctv.github.io/website2/ and `/website2/en/`.
 
 ## Implemented

@@ -7,7 +7,8 @@
     "build": "next build --webpack",
     "typecheck": "tsc --noEmit",
     "preview": "node scripts/serve-review.mjs",
-    "test:review": "node scripts/review-test.mjs"
+    "test:review": "node scripts/review-test.mjs",
+    "test:experience": "node scripts/experience-test.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
