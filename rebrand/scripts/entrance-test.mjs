@@ -8,22 +8,26 @@ const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.me
 await p.goto(origin+'/website2/en/',{waitUntil:'domcontentloaded'});
 await p.waitForFunction(()=>document.documentElement.dataset.entrance==='playing');
 assert.equal(await p.locator('#site-shell').evaluate(e=>e.inert),true);
+assert.equal(await p.locator('.entrance-skip').count(),0);
+assert.equal(await p.locator('.entrance-camera').evaluate(e=>getComputedStyle(e).animationDuration),'4.6s');
+assert.equal(await p.locator('.entrance-visual').evaluate(e=>getComputedStyle(e).maskImage),'none');
 // Freeze CSS only for deterministic inspection of the requested sequence.
-await p.evaluate(()=>document.querySelectorAll('.entrance-camera,.entrance-ring,.entrance-glow,.entrance-visual').forEach(e=>e.getAnimations().forEach(a=>{a.pause();a.currentTime=700})));
+await p.evaluate(()=>document.querySelectorAll('.entrance-camera,.entrance-ring,.entrance-glow,.entrance-visual,.hero,.landing-header,.mobile-bar,.floating-line').forEach(e=>e.getAnimations().forEach(a=>{a.pause();a.currentTime=1500})));
 await p.screenshot({path:'qa/entrance-spin-desktop.png'});
-await p.evaluate(()=>document.querySelectorAll('.entrance-camera,.entrance-ring,.entrance-glow,.entrance-visual').forEach(e=>e.getAnimations().forEach(a=>a.currentTime=1350)));
+await p.evaluate(()=>document.querySelectorAll('.entrance-camera,.entrance-ring,.entrance-glow,.entrance-visual,.hero,.landing-header,.mobile-bar,.floating-line').forEach(e=>e.getAnimations().forEach(a=>a.currentTime=3700)));
 await p.screenshot({path:'qa/entrance-zoom-desktop.png'});
 await p.waitForFunction(()=>!document.documentElement.dataset.entrance);
 assert.equal(await p.locator('#site-shell').evaluate(e=>e.inert),false);
 await p.reload({waitUntil:'networkidle'});assert.equal(await p.locator('.camera-entrance').isVisible(),false);
-await p.goto(origin+'/website2/zh/',{waitUntil:'networkidle'});assert.equal(await p.locator('.camera-entrance').isVisible(),false);
+for(const language of ['zh','en','zh']){await p.goto(origin+'/website2/'+language+'/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.documentElement.dataset.entrance==='playing');await p.keyboard.press('Escape');assert.equal(await p.locator('.camera-entrance').isVisible(),false)}
+await p.reload({waitUntil:'networkidle'});assert.equal(await p.locator('.camera-entrance').isVisible(),false);
 await p.evaluate(()=>sessionStorage.removeItem('aits-camera-entered'));await p.setViewportSize({width:390,height:844});
 await p.goto(origin+'/website2/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.documentElement.dataset.entrance==='playing');
-await p.screenshot({path:'qa/entrance-mobile.png'});await p.locator('.entrance-skip').click();assert.equal(await p.locator('.camera-entrance').isVisible(),false);
+await p.screenshot({path:'qa/entrance-mobile.png'});await p.keyboard.press('Escape');assert.equal(await p.locator('.camera-entrance').isVisible(),false);
 await p.evaluate(()=>sessionStorage.removeItem('aits-camera-entered'));await p.goto(origin+'/website2/en/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.documentElement.dataset.entrance==='playing');await p.keyboard.press('Escape');assert.equal(await p.locator('.camera-entrance').isVisible(),false);
 await p.emulateMedia({reducedMotion:'reduce'});await p.evaluate(()=>sessionStorage.removeItem('aits-camera-entered'));await p.reload({waitUntil:'networkidle'});assert.equal(await p.locator('.camera-entrance').isVisible(),false);assert.equal(await p.locator('#site-shell').evaluate(e=>e.inert),false);
 await p.emulateMedia({reducedMotion:'no-preference'});await p.goto(origin+'/website2/en/#quote-form',{waitUntil:'networkidle'});assert.equal(await p.locator('.camera-entrance').isVisible(),false);
 const noJS=await browser.newContext({javaScriptEnabled:false});const staticPage=await noJS.newPage();await staticPage.goto(origin+'/website2/en/');assert.equal(await staticPage.locator('.camera-entrance').isVisible(),false);assert.equal(await staticPage.locator('h1').isVisible(),true);
 const failed=await browser.newContext({reducedMotion:'no-preference'});await failed.route('**/camera-entrance.png',route=>route.abort());const failedPage=await failed.newPage();await failedPage.goto(origin+'/website2/en/',{waitUntil:'networkidle'});await failedPage.waitForFunction(()=>!document.documentElement.dataset.entrance);assert.equal(await failedPage.locator('#site-shell').evaluate(e=>e.inert),false);
-assert.deepEqual(errors,[]);fs.writeFileSync('qa/entrance-results.json',JSON.stringify({passed:['spin and centered lens reveal','automatic completion and unlock','once per session across reload and language routes','mobile skip','Escape skip','reduced motion bypass','deep-link bypass','no-JavaScript access','image failure releases overlay','no runtime errors']},null,2));
+assert.deepEqual(errors,[]);fs.writeFileSync('qa/entrance-results.json',JSON.stringify({passed:['slower 4.6-second optical zoom and soft dissolve without circle mask','automatic completion and unlock','refresh suppressed, every language change replays','no visible skip button','Escape skip','reduced motion bypass','deep-link bypass','no-JavaScript access','image failure releases overlay','no runtime errors']},null,2));
 await browser.close();console.log('Camera entrance checks passed.');

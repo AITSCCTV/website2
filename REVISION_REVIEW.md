@@ -47,7 +47,7 @@ Screenshots and machine-readable results are generated under `rebrand/qa/` (loca
 ## Camera entrance revision
 
 - User-supplied CCTV image is used unchanged in `rebrand/public/images/camera-entrance.png`. CSS masks separate its infrared ring from the stationary lens; no generated replacement artwork is used.
-- Two-second sequence: red ring spins and illuminates, then the camera enlarges during a one-second centered lens reveal into the landing page. No sound or repeated flashing.
-- Plays once per browser-tab session, shared by Thai, English and Chinese routes through session storage. Refreshes and language changes do not replay it. Deep links go directly to their destination.
-- Localized Skip intro control and Escape dismissal; reduced-motion visitors bypass the effect. The page remains accessible without JavaScript. A 4.5-second fail-safe releases the overlay and any interaction lock if initialization fails.
-- Added `CameraEntrance.tsx`, `entrance.css`, bootstrap helper, layout initialization and dedicated entrance tests. Existing site content and contact flows are preserved.
+- Revised 4.6-second sequence: gradual red spin-up, continuous acceleration through the lens, then a soft optical dissolve into a moving, sharpening hero. The former hard circular page reveal is removed. Navigation and contact controls settle in at the end. No sound or repeated flashing.
+- First visit plays once per browser-tab session; ordinary refreshes do not repeat it. Every language change replays it, including switching back to a previously visited language. Session storage tracks the last language. Deep links go directly to their destination.
+- Visible Skip intro button removed as requested. Escape remains available; reduced-motion visitors bypass the effect. The page remains accessible without JavaScript. A 7.5-second fail-safe releases the overlay and interaction lock if initialization fails.
+- Dedicated checks cover duration, absence of circle masking and visible skip controls, repeat language transitions, refresh suppression, mobile, Escape, reduced motion, image failure and no-JavaScript access. Existing site content and contact flows are preserved.
