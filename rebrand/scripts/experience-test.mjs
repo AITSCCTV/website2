@@ -25,7 +25,7 @@ const navBox=await page.locator('#main-navigation').boundingBox();assert.ok(Math
 await page.locator('#main-navigation a').first().hover();await page.waitForTimeout(250);
 assert.equal(await page.locator('#main-navigation a').first().evaluate(e=>getComputedStyle(e,'::after').transform),'matrix(1, 0, 0, 1, 0, 0)');
 assert.equal(await page.locator('#main-navigation a').first().evaluate(e=>getComputedStyle(e,'::after').backgroundColor),'rgb(200, 16, 46)');
-assert.equal(await page.locator('.header-quote').innerText(),'Contact Us');
+assert.equal(await page.locator('.header-quote').innerText(),'Get a Free Quote');
 assert.equal(await page.locator('.hero .asset-label').count(),0);
 await page.screenshot({path:'qa/refined-en-desktop.png'});
 await page.locator('.landing-header a[href="#services"]').click();
@@ -48,11 +48,11 @@ assert.equal(await page.locator('.service-row[open]').count(),1);
 await page.locator('#segments button').first().click();await page.waitForTimeout(800);
 assert.equal(await page.locator('.service-visual').getAttribute('data-mode'),'loop');
 const sequence=[0];
-for(let i=1;i<=7;i++){
- await page.waitForFunction(n=>document.querySelector('.service-visual')?.getAttribute('data-service')===String(n),i%7,{timeout:6500});
+for(let i=1;i<=6;i++){
+ await page.waitForFunction(n=>document.querySelector('.service-visual')?.getAttribute('data-service')===String(n),i%6,{timeout:6500});
  sequence.push(Number(await page.locator('.service-visual').getAttribute('data-service')));
 }
-assert.deepEqual(sequence,[0,1,2,3,4,5,6,0]);
+assert.deepEqual(sequence,[0,1,2,3,4,5,0]);
 await page.waitForTimeout(450);
 await page.screenshot({path:'qa/refined-services.png'});
 assert.equal(await page.locator('.standards-media > img').count(),0);
@@ -78,5 +78,5 @@ await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeig
 assert.ok(await page.locator('html').evaluate(e=>Number(e.style.getPropertyValue('--reading-progress')))>.99);
 await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).scrollSnapType),'none');assert.equal(await page.locator('.logo-track').evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await page.locator('.cursor-dim').evaluate(e=>getComputedStyle(e).display),'none');
 await page.setViewportSize({width:390,height:844});await page.goto(origin+'/website2/',{waitUntil:'networkidle'});await page.screenshot({path:'qa/refined-th-mobile.png'});
-const report={passed:['transparent header at top','fixed glass header after scroll','reading progress changes and reaches 100%','no section snapping, parallax or scroll-driven reveals; smooth anchors preserved','hidden right scrollbar','brand cursor asset','nonblocking localized cursor dim','continuous logo loop','no visible logo pause control; keyboard focus pauses movement','reduced-motion alternatives','seven-service fade loop with synchronized red progress and manual restart','Contact Us and red hover underline','video-only framed standards media','OUR CLIENTS and official brand logos','desktop/mobile screenshots']};
+const report={passed:['transparent header at top','fixed glass header after scroll','reading progress changes and reaches 100%','no section snapping, parallax or scroll-driven reveals; smooth anchors preserved','hidden right scrollbar','brand cursor asset','nonblocking localized cursor dim','continuous logo loop','no visible logo pause control; keyboard focus pauses movement','reduced-motion alternatives','segment service fade loop with synchronized red progress and manual restart','Free quotation CTA and red hover underline','video-only framed standards media','OUR CLIENTS and official brand logos','desktop/mobile screenshots']};
 fs.writeFileSync('qa/experience-results.json',JSON.stringify(report,null,2));console.log(report);await browser.close();

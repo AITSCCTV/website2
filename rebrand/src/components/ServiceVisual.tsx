@@ -1,10 +1,12 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {BASE,services} from '@/lib/landing';
+import {translate,type Language} from '@/lib/i18n';
 
 const images=['cctv','smart-home','access-control','network','internet','solar','cctv-rental'];
 const DISPLAY_MS=4500,FADE_MS=350;
-export default function ServiceVisual({service,sequence,resetKey,onSlideChange,en}:{service:number|null;sequence:number[];resetKey:number;onSlideChange:(index:number)=>void;en:boolean}){
+export default function ServiceVisual({service,sequence,resetKey,onSlideChange,language}:{service:number|null;sequence:number[];resetKey:number;onSlideChange:(index:number)=>void;language:Language}){
+ const t=translate(language);
  const [index,setIndex]=useState(sequence[0]),[fading,setFading]=useState(false);
  const figure=useRef<HTMLElement>(null);
  const sequenceKey=sequence.join(',');
@@ -36,7 +38,7 @@ export default function ServiceVisual({service,sequence,resetKey,onSlideChange,e
   return()=>{cancelAnimationFrame(frame);observer.disconnect();reduced.removeEventListener('change',reset);document.removeEventListener('visibilitychange',visibility);showcase?.style.removeProperty('--service-progress')};
  },[service,sequenceKey,resetKey,onSlideChange]);
  return <figure ref={figure} className="service-visual" data-service={index} data-mode={sequence.length>1?'loop':'single'}>
-  <img className={fading?'is-fading':''} src={`${BASE}/images/services/${images[index]}.webp`} width={1200} height={800} alt={`${services[index][en?0:1]} — ${en?'service illustration':'ภาพประกอบบริการ'}`} loading="lazy"/>
-  <figcaption><span>{String(index+1).padStart(2,'0')} / {services[index][en?0:1]}</span></figcaption>
+  <img className={fading?'is-fading':''} src={`${BASE}/images/services/${images[index]}.webp`} width={1200} height={800} alt={`${t(services[index][0],services[index][1])} — ${t('Service illustration','ภาพประกอบบริการ','服务示意图')}`} loading="lazy"/>
+  <figcaption><span>{String(index+1).padStart(2,'0')} / {t(services[index][0],services[index][1])}</span></figcaption>
  </figure>;
 }

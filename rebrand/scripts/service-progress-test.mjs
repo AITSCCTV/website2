@@ -1,8 +1,8 @@
 import {chromium} from '@playwright/test';import assert from 'node:assert/strict';
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});
 await p.goto((process.env.REVIEW_ORIGIN||'http://127.0.0.1:3102')+'/website2/en/',{waitUntil:'networkidle'});await p.addStyleTag({content:'html{scroll-behavior:auto!important}'});await p.clock.install();
-const sequences=[[0,1,2,3,4,5,6],[0,1,2,3,4,5],[0,2,3,4,5,6],[0,2,3,4,5,6],[0,2,3,4,5,6],[0,2,3,4,5,6],[6]];
-for(let category=0;category<7;category++){
+const sequences=[[0,1,2,3,4,5],[0,2,3,4,5,6],[0,2,3,4,5,6],[0,1,2,3,4,5,6],[0,2,3,4,5,6]];
+for(let category=0;category<5;category++){
  await p.locator('#segments button').nth(category).click();await p.clock.runFor(100);
  const order=sequences[category];assert.equal(Number(await p.locator('.service-visual').getAttribute('data-service')),order[0]);
  if(order.length>1){
@@ -22,6 +22,6 @@ const stopped=await p.locator('.service-showcase').evaluate(e=>e.style.getProper
 await p.clock.runFor(10000);assert.equal(await p.locator('.service-showcase').evaluate(e=>e.style.getPropertyValue('--service-progress')),stopped);
 await p.locator('#segments button').nth(1).click();await p.emulateMedia({reducedMotion:'reduce'});await p.clock.runFor(100);
 assert.equal(await p.locator('.service-visual').getAttribute('data-service'),'0');await p.clock.runFor(10000);assert.equal(await p.locator('.service-visual').getAttribute('data-service'),'0');
-await p.locator('.service-row summary').nth(2).click();await p.clock.runFor(100);assert.equal(await p.locator('.service-visual').getAttribute('data-service'),'2');
+await p.locator('.service-row summary').nth(2).click();await p.clock.runFor(100);assert.equal(await p.locator('.service-visual').getAttribute('data-service'),'3');
 console.log('Offscreen pause and reduced-motion manual selection passed');
 await b.close();

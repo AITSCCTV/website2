@@ -6,18 +6,18 @@ const origin=process.env.REVIEW_ORIGIN||'http://127.0.0.1:3102';
 fs.mkdirSync('qa',{recursive:true});
 const browser=await chromium.launch({headless:true});
 const results=[];
-for(const language of ['th','en'])for(const width of [1440,1024,768,390,320]){
+for(const language of ['th','en','zh'])for(const width of [1440,1024,768,390,320]){
  const context=await browser.newContext({viewport:{width,height:width<500?844:900},reducedMotion:'reduce'}); const page=await context.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(origin))errors.push(`${r.status()} ${r.url()}`)});
- const start=Date.now();await page.goto(`${origin}/website2/${language==='en'?'en/':''}`,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
- assert.equal(await page.locator('html').getAttribute('lang'),language);
+ const start=Date.now();await page.goto(`${origin}/website2/${language==='th'?'':language+'/'}`,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+ assert.equal(await page.locator('html').getAttribute('lang'),language==='zh'?'zh-Hans':language);
  assert.equal(await page.locator('h1').count(),1);
  const sections=await page.locator('[data-section]').evaluateAll(els=>els.map(x=>x.dataset.section));assert.equal(sections.length,12);assert.deepEqual(sections.map(x=>x.slice(0,2)),Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')));
- assert.equal(await page.locator('.service-row').count(),7);
- await page.locator('#segments button').last().click();assert.equal(await page.locator('.service-row').count(),1);await page.locator('#segments button').first().click();
+ assert.equal(await page.locator('.service-row').count(),6);
+ await page.locator('#segments button').last().click();assert.equal(await page.locator('.service-row').count(),6);await page.locator('#segments button').first().click();
  await page.locator('.service-row summary').first().click();assert.ok(await page.locator('.service-row').first().getAttribute('open')!==null);
  await page.locator('.faq-item summary').first().click();assert.ok(await page.locator('.faq-item').first().getAttribute('open')!==null);
- if(width<=900){await page.locator('.menu-button').click();assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'),'true');await page.locator('#main-navigation a').last().click();assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'),'false')}
+ if(width<=900){await page.locator('.menu-button').click();assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'),'true');await page.locator('#main-navigation a[href="#contact"]').click();assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'),'false')}
  const missing=await page.locator('a[href^="#"]').evaluateAll(links=>links.filter(x=>!document.getElementById(x.hash.slice(1))).map(x=>x.hash));assert.deepEqual(missing,[]);
  await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=700){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,30))}});
  const broken=await page.locator('img').evaluateAll(els=>els.filter(x=>!x.complete||x.naturalWidth===0).map(x=>x.src));assert.deepEqual(broken,[]);
@@ -32,9 +32,9 @@ for(const language of ['th','en'])for(const width of [1440,1024,768,390,320]){
 }
 const page=await browser.newPage({viewport:{width:1440,height:900}});
 await page.goto(origin+'/website2/en/',{waitUntil:'networkidle'});
-await page.locator('.hero-actions a').last().click();assert.equal(await page.locator('[name=request]').inputValue(),'assessment');
+await page.locator('.hero-actions a').first().click();assert.equal(await page.locator('[name=request]').inputValue(),'quote');
 await page.locator('button[type=submit]').click();assert.equal(await page.locator('.draft-result').count(),0);
-await page.locator('[name=name]').fill('Review Test');await page.locator('[name=phone]').fill('0123456789');await page.locator('[name=contact]').fill('review@example.com');
+await page.locator('[name=name]').fill('Review Test');await page.locator('[name=property]').selectOption({index:1});await page.locator('[name=contact]').fill('review@example.com');
 await page.locator('[name=notes]').fill('Local test only — do not send. ทดสอบเท่านั้น');
 await page.locator('[name=attachment]').setInputFiles({name:'test.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\nLocal test attachment')});
 await page.locator('button[type=submit]').click();await page.locator('.draft-result').waitFor();
@@ -43,9 +43,9 @@ const downloadEvent=page.waitForEvent('download');await page.locator('[download]
 const draft=fs.readFileSync('qa/test-enquiry.eml','utf8');assert.match(draft,/To: info@aitscctv.com/);assert.match(draft,/Content-Disposition: attachment/);assert.match(draft,/X-Unsent: 1/);
 await page.locator('[name=notes]').fill('Changed');assert.equal(await page.locator('.draft-result').count(),0);
 await page.locator('[name=attachment]').setInputFiles({name:'invalid.txt',mimeType:'text/plain',buffer:Buffer.from('invalid')});await page.locator('button[type=submit]').click();assert.match(await page.locator('.form-error').innerText(),/PDF/);
-await page.getByRole('button',{name:'Privacy notice · review draft'}).click();assert.ok(await page.locator('dialog').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').isVisible(),false);
+await page.getByRole('button',{name:'Privacy notice · review draft'}).click();assert.ok(await page.locator('dialog:not(.line-dialog)').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('dialog:not(.line-dialog)').isVisible(),false);
 await page.locator('.inspection-video button').click();assert.match(await page.locator('.inspection-video iframe').getAttribute('src'),/youtube-nocookie/);await page.getByRole('button',{name:'Close video'}).click();assert.equal(await page.locator('.inspection-video iframe').count(),0);
-await page.getByRole('link',{name:'TH',exact:true}).click();await page.waitForURL('**/website2/');assert.equal(await page.locator('html').getAttribute('lang'),'th');
+await page.locator('.language-switch a[lang=th]').click();await page.waitForURL('**/website2/');assert.equal(await page.locator('html').getAttribute('lang'),'th');
 results.push({form:'required validation, intent, attachment MIME draft, stale draft invalidation and invalid file rejection passed; no email or third-party form submitted',interactions:'language routes, legal dialog Escape and video load/close passed'});
 fs.writeFileSync('qa/results.json',JSON.stringify(results,null,2));
 console.log(JSON.stringify(results,null,2));await browser.close();

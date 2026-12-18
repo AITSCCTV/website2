@@ -1,0 +1,290 @@
+[
+  {
+    "id": "home-cctv-wifi",
+    "segment": 0,
+    "url": "https://aitscctv.com/wi-fi/",
+    "photos": [
+      "http://aitscctv.com/wp-content/uploads/2026/04/55.jpg",
+      "http://aitscctv.com/wp-content/uploads/2026/04/44.jpg"
+    ],
+    "en": {
+      "title": "Home CCTV and Wi-Fi installation",
+      "facts": "6 IP cameras · 3 access points",
+      "summary": "CCTV, network cabling and Wi-Fi planned together for coverage and future Smart Home expansion."
+    },
+    "th": {
+      "title": "ติดตั้งกล้องและ Wi-Fi ภายในบ้าน",
+      "facts": "กล้อง IP 6 จุด · Access Point 3 จุด",
+      "summary": "วางแผนกล้อง สายเครือข่าย และ Wi-Fi ร่วมกัน ให้ครอบคลุมและพร้อมต่อยอดสมาร์ทโฮม"
+    },
+    "zh": {
+      "title": "住宅监控与Wi-Fi一体化安装",
+      "facts": "6台IP摄像机 · 3个无线接入点",
+      "summary": "统筹规划监控、网络布线与Wi-Fi覆盖，为后续智能家居扩展打好基础。"
+    }
+  },
+  {
+    "id": "home-soi44",
+    "segment": 0,
+    "url": "https://aitscctv.com/soi-44/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2024/04/4-1024x768.jpg",
+      "https://aitscctv.com/wp-content/uploads/2024/04/3-1024x768.jpg"
+    ],
+    "en": {
+      "title": "Residential CCTV on Phahonyothin Soi 44",
+      "facts": "Phahonyothin Soi 44 · 4 cameras",
+      "summary": "A four-camera home installation designed to monitor the property and support remote viewing."
+    },
+    "th": {
+      "title": "ติดตั้งกล้องบ้านเดี่ยว พหลโยธิน 44",
+      "facts": "พหลโยธิน ซอย 44 · กล้อง 4 จุด",
+      "summary": "ติดตั้งกล้อง 4 จุดเพื่อดูแลบริเวณบ้าน พร้อมรองรับการดูภาพจากระยะไกล"
+    },
+    "zh": {
+      "title": "Phahonyothin 44巷独栋住宅监控安装",
+      "facts": "Phahonyothin 44巷 · 4台摄像机",
+      "summary": "安装4台摄像机，覆盖住宅重点区域，并支持远程查看。"
+    }
+  },
+  {
+    "id": "home-rama5",
+    "segment": 0,
+    "url": "https://aitscctv.com/network-home-rama-5/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2024/01/1-7-1024x768.jpg",
+      "https://aitscctv.com/wp-content/uploads/2024/01/3-5-1024x768.jpg"
+    ],
+    "en": {
+      "title": "Home network design in Rama 5",
+      "facts": "Rama 5 residential area",
+      "summary": "Network planning around the household’s connectivity and coverage requirements."
+    },
+    "th": {
+      "title": "ออกแบบเครือข่ายภายในบ้าน ย่านพระราม 5",
+      "facts": "บ้านพักอาศัยย่านพระราม 5",
+      "summary": "วางแผนระบบเครือข่ายตามความต้องการเชื่อมต่อและการครอบคลุมพื้นที่ภายในบ้าน"
+    },
+    "zh": {
+      "title": "Rama 5住宅网络规划",
+      "facts": "Rama 5住宅区",
+      "summary": "根据家庭的联网需求与空间布局，规划稳定、覆盖全面的网络。"
+    }
+  },
+  {
+    "id": "office-solard",
+    "segment": 1,
+    "url": "https://aitscctv.com/emsphere/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2024/06/1-1-768x1024.jpg",
+      "https://aitscctv.com/wp-content/uploads/2024/06/2-1-768x1024.jpg"
+    ],
+    "en": {
+      "title": "CCTV for SolarD at EMsphere",
+      "facts": "SolarD · EMsphere",
+      "summary": "Site assessment, concealed cabling, camera placement and system checks for the office."
+    },
+    "th": {
+      "title": "ติดตั้งกล้องให้ SolarD ที่ EMsphere",
+      "facts": "SolarD · EMsphere",
+      "summary": "สำรวจพื้นที่ เดินสายซ่อน ติดตั้งกล้อง และทดสอบระบบสำหรับสำนักงาน"
+    },
+    "zh": {
+      "title": "EMsphere内SolarD办公场所监控安装",
+      "facts": "SolarD · EMsphere",
+      "summary": "从现场勘察、隐蔽布线到摄像机安装与系统测试，完成办公场所安防部署。"
+    }
+  },
+  {
+    "id": "retail-pt",
+    "segment": 1,
+    "url": "https://aitscctv.com/pt/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2024/06/1-1024x768.jpg",
+      "https://aitscctv.com/wp-content/uploads/2024/06/2-768x1024.jpg"
+    ],
+    "en": {
+      "title": "LAN installation at a PT station",
+      "facts": "PT station · 4 LAN points",
+      "summary": "Four LAN connections installed to support the site’s network infrastructure."
+    },
+    "th": {
+      "title": "เดินสาย LAN ที่ปั๊มน้ำมัน PT",
+      "facts": "ปั๊มน้ำมัน PT · LAN 4 จุด",
+      "summary": "ติดตั้งสาย LAN 4 จุดเพื่อรองรับโครงข่ายการสื่อสารภายในสถานที่"
+    },
+    "zh": {
+      "title": "PT加油站局域网布线",
+      "facts": "PT加油站 · 4个网络接入点",
+      "summary": "安装4个局域网接入点，完善站点网络基础设施。"
+    }
+  },
+  {
+    "id": "school-classroom",
+    "segment": 2,
+    "url": "https://aitscctv.com/smart-device/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2026/09/2-1024x768.jpg",
+      "https://aitscctv.com/wp-content/uploads/2026/09/1-1024x768.jpg"
+    ],
+    "en": {
+      "title": "Smart classroom and audio installation",
+      "facts": "Classroom equipment and audio",
+      "summary": "Smart devices integrated with speakers and microphone connections to simplify classroom use."
+    },
+    "th": {
+      "title": "ติดตั้ง Smart Device และระบบเสียงห้องเรียน",
+      "facts": "อุปกรณ์ห้องเรียนและระบบเสียง",
+      "summary": "เชื่อม Smart Device กับลำโพงและไมโครโฟน เพื่อให้ใช้งานระบบภายในห้องเรียนสะดวกขึ้น"
+    },
+    "zh": {
+      "title": "智慧教室设备与音响系统安装",
+      "facts": "教室智能设备与音响系统",
+      "summary": "将智能设备与扬声器、麦克风系统整合，让课堂设备操作更加便捷。"
+    }
+  },
+  {
+    "id": "school-kasetsart",
+    "segment": 2,
+    "url": "https://aitscctv.com/access-point-for-university/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2025/08/6-473x1024.jpg",
+      "https://aitscctv.com/wp-content/uploads/2025/08/1-672x1024.jpg"
+    ],
+    "en": {
+      "title": "Wi-Fi and LAN for Kasetsart University",
+      "facts": "Kasetsart University · Wi-Fi 6 and LAN",
+      "summary": "Access-point placement and structured cabling designed for students and university staff."
+    },
+    "th": {
+      "title": "ติดตั้ง Wi-Fi และ LAN มหาวิทยาลัยเกษตรศาสตร์",
+      "facts": "มหาวิทยาลัยเกษตรศาสตร์ · Wi-Fi 6 และ LAN",
+      "summary": "วางตำแหน่ง Access Point และเดินสายเครือข่ายให้เหมาะกับการใช้งานของนักศึกษาและบุคลากร"
+    },
+    "zh": {
+      "title": "泰国农业大学Wi-Fi与局域网建设",
+      "facts": "泰国农业大学 · Wi-Fi 6与局域网",
+      "summary": "为师生的联网需求规划无线接入点位置，并部署结构化布线。"
+    }
+  },
+  {
+    "id": "building-chidlom",
+    "segment": 3,
+    "url": "https://aitscctv.com/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%9A%E0%B8%AA%E0%B8%B2%E0%B8%A2/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2024/05/3-1-1024x768.jpg",
+      "https://aitscctv.com/wp-content/uploads/2024/05/2-1-768x1024.jpg"
+    ],
+    "en": {
+      "title": "Structured cabling in Chidlom",
+      "facts": "Commercial building · Chidlom",
+      "summary": "LAN routing and cable management to keep the building’s network organized and maintainable."
+    },
+    "th": {
+      "title": "เดินสาย LAN และจัดเก็บสาย ย่านชิดลม",
+      "facts": "อาคารพาณิชย์ · ชิดลม",
+      "summary": "วางแนวสาย LAN และจัดเก็บสาย เพื่อให้ระบบเครือข่ายเป็นระเบียบและดูแลรักษาง่าย"
+    },
+    "zh": {
+      "title": "Chidlom商业楼宇结构化布线",
+      "facts": "Chidlom商业楼宇",
+      "summary": "规划网线走向与线缆收纳，使楼宇网络整洁有序、便于维护。"
+    }
+  },
+  {
+    "id": "building-network",
+    "segment": 3,
+    "url": "https://aitscctv.com/building-network/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2024/01/1-2-1024x768.jpg",
+      "https://aitscctv.com/wp-content/uploads/2024/01/3-1-1024x832.jpg"
+    ],
+    "en": {
+      "title": "Network infrastructure for a building",
+      "facts": "Building network installation",
+      "summary": "Network design and cabling coordinated around the building’s cable routes."
+    },
+    "th": {
+      "title": "ออกแบบและเดินระบบ Network ในอาคาร",
+      "facts": "งานติดตั้งเครือข่ายภายในอาคาร",
+      "summary": "ออกแบบโครงข่ายและเดินสายตามเส้นทางภายในอาคารอย่างเป็นระบบ"
+    },
+    "zh": {
+      "title": "楼宇网络基础设施建设",
+      "facts": "楼宇网络安装",
+      "summary": "结合楼宇内部布线路径，统一规划并安装网络系统。"
+    }
+  },
+  {
+    "id": "building-lopburi",
+    "segment": 3,
+    "url": "https://aitscctv.com/7th-floor/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2024/04/3-2-1024x768.jpg",
+      "https://aitscctv.com/wp-content/uploads/2024/04/2-3-1024x768.jpg"
+    ],
+    "en": {
+      "title": "CCTV network cabling across seven floors",
+      "facts": "Lopburi military camp · 7-storey building",
+      "summary": "Planned LAN routes and system testing to support CCTV throughout a multi-storey building."
+    },
+    "th": {
+      "title": "เดินสายกล้องในอาคาร 7 ชั้น ลพบุรี",
+      "facts": "ค่ายทหารลพบุรี · อาคาร 7 ชั้น",
+      "summary": "วางแผนแนวสาย LAN และทดสอบระบบเพื่อรองรับกล้องภายในอาคารหลายชั้น"
+    },
+    "zh": {
+      "title": "Lopburi七层建筑监控网络布线",
+      "facts": "Lopburi军营 · 七层建筑",
+      "summary": "规划局域网布线路径并进行系统测试，为多层建筑的监控系统提供网络支持。"
+    }
+  },
+  {
+    "id": "industrial-nvr",
+    "segment": 4,
+    "url": "https://aitscctv.com/nvr/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2024/03/3-3-1024x768.jpg",
+      "https://aitscctv.com/wp-content/uploads/2024/03/2-3-1024x768.jpg"
+    ],
+    "en": {
+      "title": "NVR replacement at Sahatham Steel",
+      "facts": "Sahatham Steel factory",
+      "summary": "Recorder replacement and configuration matched to the existing cameras, followed by system testing."
+    },
+    "th": {
+      "title": "เปลี่ยนเครื่องบันทึก NVR โรงงานสหธรรมสตีล",
+      "facts": "โรงงานสหธรรมสตีล",
+      "summary": "เลือกและตั้งค่าเครื่องบันทึกให้เหมาะกับกล้องเดิม พร้อมทดสอบระบบหลังติดตั้ง"
+    },
+    "zh": {
+      "title": "Sahatham Steel工厂NVR更换",
+      "facts": "Sahatham Steel工厂",
+      "summary": "根据现有摄像机配置更换录像机，完成参数设置与系统测试。"
+    }
+  },
+  {
+    "id": "industrial-factory",
+    "segment": 4,
+    "url": "https://aitscctv.com/%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%B9%E0%B8%87%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A5%E0%B8%B2/",
+    "photos": [
+      "https://aitscctv.com/wp-content/uploads/2024/05/3-3-1024x768.jpg",
+      "https://aitscctv.com/wp-content/uploads/2024/05/2-3-1024x768.jpg"
+    ],
+    "en": {
+      "title": "CCTV for high factory areas and open yards",
+      "facts": "Factory and outdoor areas",
+      "summary": "Camera placement and network planning for elevated installation points and wide outdoor spaces."
+    },
+    "th": {
+      "title": "ติดตั้งกล้องในโรงงานพื้นที่สูงและลานกว้าง",
+      "facts": "โรงงานและพื้นที่ภายนอก",
+      "summary": "วางตำแหน่งกล้องและระบบเครือข่ายให้เหมาะกับจุดติดตั้งสูงและพื้นที่เปิดกว้าง"
+    },
+    "zh": {
+      "title": "工厂高位区域与开阔场地监控安装",
+      "facts": "工厂及室外区域",
+      "summary": "针对高位安装点和开阔室外区域，规划摄像机位置与网络连接。"
+    }
+  }
+]

@@ -7,7 +7,7 @@
     "build": "next build --webpack",
     "typecheck": "tsc --noEmit",
     "preview": "node scripts/serve-review.mjs",
-    "test:review": "node scripts/review-test.mjs",
+    "test:review": "node scripts/review-test.mjs && node scripts/revision-test.mjs",
     "test:experience": "node scripts/experience-test.mjs && node scripts/service-progress-test.mjs"
   },
   "dependencies": {
@@ -26,6 +26,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "qrcode": "^1.5.4",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.9.0"
   },

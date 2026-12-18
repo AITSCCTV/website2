@@ -1,13 +1,14 @@
 'use client';
 import {useState, useEffect, useRef, type FormEvent} from 'react';
-import {services, segments, FORM, LINE} from '@/lib/landing';
+import {segments, FORM, LINE} from '@/lib/landing';
+import {translate,type Language} from '@/lib/i18n';
 
-export default function EnquiryForm({en, request}:{en:boolean;request:string}) {
+export default function EnquiryForm({language, request}:{language:Language;request:string}) {
  const [result,setResult]=useState<{url:string;mailto:string}|null>(null);
  const [error,setError]=useState('');
  const [busy,setBusy]=useState(false);
  const resultRef=useRef<HTMLDivElement>(null);
- const t=(a:string,b:string)=>en?a:b;
+ const t=translate(language);
  useEffect(()=>()=>{if(result)URL.revokeObjectURL(result.url)},[result]);
  async function prepare(event:FormEvent<HTMLFormElement>){
   event.preventDefault(); setError(''); setBusy(true); setResult(null);
@@ -16,7 +17,7 @@ export default function EnquiryForm({en, request}:{en:boolean;request:string}) {
    const file=data.get('attachment') as File;
    if(file?.size>10*1024*1024)throw new Error(t('Choose a file smaller than 10 MB.','กรุณาเลือกไฟล์ขนาดไม่เกิน 10 MB'));
    if(file?.size&&!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type))throw new Error(t('Use a PDF, JPG, PNG or WebP file.','รองรับไฟล์ PDF, JPG, PNG หรือ WebP'));
-   const body=['AITSCCTV — '+data.get('request'),...['name','phone','contact','service','property','province','notes'].map(k=>`${k}: ${String(data.get(k)||'—')}`)].join('\r\n');
+   const body=['AITSCCTV — '+t('Quotation request','ขอใบเสนอราคา','报价咨询'),`${t('Name','ชื่อ','姓名')}: ${data.get('name')}`,`${t('Phone / LINE ID','เบอร์โทร / LINE ID','电话 / LINE账号')}: ${data.get('contact')}`,`${t('Property type','ประเภทพื้นที่','物业类型')}: ${data.get('property')}`,`${t('Project notes','รายละเอียดโครงการ','需求说明')}: ${data.get('notes')||'—'}`].join('\r\n');
    const encode=(value:string)=>btoa(Array.from(new TextEncoder().encode(value),b=>String.fromCharCode(b)).join(''));
    const boundary='aits-enquiry-'+crypto.randomUUID();
    let eml=`X-Unsent: 1\r\nTo: info@aitscctv.com\r\nSubject: AITSCCTV quotation / site assessment\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="${boundary}"\r\n\r\n--${boundary}\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${encode(body)}\r\n`;
@@ -32,19 +33,16 @@ export default function EnquiryForm({en, request}:{en:boolean;request:string}) {
   } catch(e){setError(e instanceof Error?e.message:t('Could not prepare the draft. Please use LINE or the existing form.','เตรียมร่างไม่สำเร็จ กรุณาติดต่อผ่าน LINE หรือฟอร์มเดิม'));}
   finally{setBusy(false)}
  }
- return <form onSubmit={prepare} className="enquiry-form" onChange={()=>{if(result)setResult(null)}}>
+ return <form onInvalid={event=>{const field=event.target as HTMLInputElement;if(field.validity.valueMissing)field.setCustomValidity(t('Please complete this required field.','กรุณากรอกข้อมูลที่จำเป็น','请填写此必填项。'));else if(field.validity.tooShort)field.setCustomValidity(t('Enter at least three characters.','กรุณากรอกอย่างน้อย 3 ตัวอักษร','请至少输入3个字符。'))}} onInput={event=>(event.target as HTMLInputElement).setCustomValidity?.('')} onSubmit={prepare} className="enquiry-form" onChange={()=>{if(result)setResult(null)}}>
   <p className="form-intro">{t('Tell us about your space.','บอกเราเกี่ยวกับพื้นที่ของคุณ')}</p>
   <p className="small">{t('* Required. Prepare a draft, then review and send in your email app.','* จำเป็นต้องกรอก เตรียมร่าง แล้วตรวจสอบและส่งจากแอปอีเมลของคุณ')}</p>
   <div className="form-grid">
-   <label className="wide">{t('I would like to','ต้องการ')}<select name="request" key={request} defaultValue={request}><option value="quote">{t('Request a Quotation','ขอใบเสนอราคา')}</option><option value="assessment">{t('Book Free Site Assessment','นัดสำรวจหน้างานฟรี')}</option><option value="floorplan">{t('Discuss a floor plan','ปรึกษาจากแปลน')}</option></select></label>
-   <label>{t('Name *','ชื่อ-นามสกุล *')}<input name="name" autoComplete="name" required maxLength={120}/></label>
-   <label>{t('Phone *','เบอร์โทร *')}<input name="phone" type="tel" autoComplete="tel" required minLength={8} maxLength={25} pattern="[+0-9() .\-]{8,25}" title={t('Enter a telephone number using digits, spaces, +, - or parentheses.','กรอกเบอร์โทรด้วยตัวเลข ช่องว่าง + - หรือวงเล็บ')}/></label>
-   <label className="wide">{t('Email or LINE ID *','อีเมลหรือ LINE ID *')}<input name="contact" required minLength={3} maxLength={150} autoComplete="off"/></label>
-   <label>{t('Service','ประเภทบริการ')}<select name="service"><option value="">{t('Please select','กรุณาเลือก')}</option>{services.map(s=><option key={s[0]} value={s[0]}>{s[en?0:1]}</option>)}</select></label>
-   <label>{t('Property type','ประเภทพื้นที่')}<select name="property"><option value="">{t('Please select','กรุณาเลือก')}</option>{segments.slice(1).map(s=><option key={s[0]} value={s[0]}>{s[en?0:1]}</option>)}</select></label>
-   <label className="wide">{t('Province','จังหวัด')}<input name="province" autoComplete="address-level1" maxLength={80}/></label>
+   <input type="hidden" name="request" value={request}/>
+   <label>{t('Name *','ชื่อ-นามสกุล *','姓名 *')}<input name="name" autoComplete="name" required maxLength={120}/></label>
+   <label>{t('Phone / LINE ID *','เบอร์โทร / LINE ID *','电话 / LINE账号 *')}<input name="contact" required minLength={3} maxLength={150} autoComplete="off"/></label>
+   <label className="wide">{t('Property type *','ประเภทพื้นที่ *','物业类型 *')}<select name="property" required defaultValue=""><option value="">{t('Please select','กรุณาเลือก')}</option>{segments.map(s=><option key={s[0]} value={t(s[0],s[1])}>{t(s[0],s[1])}</option>)}</select></label>
    <label className="wide">{t('Floor plan or site photo (optional)','แปลนหรือรูปหน้างาน (ถ้ามี)')}<input type="file" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.webp" aria-describedby="file-help"/><span id="file-help" className="small">{t('PDF / JPG / PNG / WebP · 10 MB max. Attached to the draft, not uploaded.','PDF / JPG / PNG / WebP · ไม่เกิน 10 MB แนบในร่างอีเมล ยังไม่อัปโหลด')}</span></label>
-   <label className="wide">{t('Project notes','รายละเอียดโครงการ')}<textarea name="notes" rows={4} maxLength={2000}/></label>
+   <label className="wide">{t('Requirements / location (optional)','ความต้องการ / สถานที่ (ถ้ามี)','需求 / 项目地点（选填）')}<textarea name="notes" rows={4} maxLength={2000}/></label>
   </div>
   <p className="small">{t('Your details stay on this device. External contact channels use their own policies.','ข้อมูลอยู่บนอุปกรณ์นี้ ช่องทางติดต่อภายนอกใช้นโยบายของตนเอง')}</p>
   {error&&<p role="alert" className="form-error">{error}</p>}
