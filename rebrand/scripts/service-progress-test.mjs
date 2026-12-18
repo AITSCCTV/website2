@@ -1,6 +1,6 @@
 import {chromium} from '@playwright/test';import assert from 'node:assert/strict';
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});
-await p.goto((process.env.REVIEW_ORIGIN||'http://127.0.0.1:3102')+'/website2/en/',{waitUntil:'networkidle'});await p.addStyleTag({content:'html{scroll-behavior:auto!important}'});await p.clock.install();
+await p.goto((process.env.REVIEW_ORIGIN||'http://127.0.0.1:3102')+'/website2/en/',{waitUntil:'networkidle'});await p.waitForFunction(()=>!document.documentElement.dataset.entrance);await p.addStyleTag({content:'html{scroll-behavior:auto!important}'});await p.clock.install();
 const sequences=[[0,1,2,3,4,5],[0,2,3,4,5,6],[0,2,3,4,5,6],[0,1,2,3,4,5,6],[0,2,3,4,5,6]];
 for(let category=0;category<5;category++){
  await p.locator('#segments button').nth(category).click();await p.clock.runFor(100);

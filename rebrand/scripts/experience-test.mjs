@@ -6,6 +6,7 @@ const browser=await chromium.launch();
 const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
 const page=await context.newPage();
 await page.goto(origin+'/website2/en/',{waitUntil:'networkidle'});
+await page.waitForFunction(()=>!document.documentElement.dataset.entrance);
 await page.evaluate(()=>document.fonts.ready);
 await page.waitForTimeout(800);
 assert.equal(await page.locator('.landing-header').evaluate(e=>getComputedStyle(e).position),'fixed');

@@ -1,0 +1,22 @@
+@property --camera-aperture{syntax:'<length>';inherits:false;initial-value:0px}
+.camera-entrance{display:none;position:fixed;inset:0;z-index:1000;isolation:isolate}
+html[data-entrance] .camera-entrance{display:block}
+html[data-entrance]{overflow:hidden}
+.entrance-visual{position:absolute;inset:0;background:#000;overflow:hidden;mask-image:radial-gradient(circle at 50% 50%,transparent var(--camera-aperture),#000 calc(var(--camera-aperture) + 1px));-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--camera-aperture),#000 calc(var(--camera-aperture) + 1px))}
+.entrance-camera{position:absolute;left:50%;top:50%;width:min(68vw,500px);aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform,filter}
+.entrance-body,.entrance-ring{position:absolute;inset:0;overflow:hidden}
+.entrance-camera img{position:absolute;width:336%;height:auto;max-width:none;left:50%;top:50%;transform:translate(-49.7%,-48.5%)}
+.entrance-body{mask-image:radial-gradient(circle closest-side,#000 55%,transparent 57%,transparent 93%,#000 95%);-webkit-mask-image:radial-gradient(circle closest-side,#000 55%,transparent 57%,transparent 93%,#000 95%)}
+.entrance-ring{mask-image:radial-gradient(circle closest-side,transparent 55%,#000 58%,#000 93%,transparent 96%);-webkit-mask-image:radial-gradient(circle closest-side,transparent 55%,#000 58%,#000 93%,transparent 96%);will-change:transform}
+.entrance-glow{position:absolute;inset:-15%;border-radius:50%;background:radial-gradient(circle,transparent 23%,#c8102e00 33%,#ed153d55 47%,transparent 64%);opacity:0;mix-blend-mode:screen}
+.entrance-skip{position:absolute;right:max(26px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));min-height:44px;padding:10px 18px;background:#0d0f14d9;color:#fff;border:1px solid #ffffff60;border-radius:2px;font-size:12px;letter-spacing:.04em}
+html[data-entrance=playing] .entrance-camera{animation:camera-dive 2s cubic-bezier(.55,.03,.7,.4) both}
+html[data-entrance=playing] .entrance-ring{animation:infrared-spin 2s cubic-bezier(.4,0,.8,1) both}
+html[data-entrance=playing] .entrance-glow{animation:infrared-light 2s ease both}
+html[data-entrance=playing] .entrance-visual{animation:lens-reveal 1s 1s cubic-bezier(.65,0,.25,1) both}
+@keyframes infrared-spin{from{transform:rotate(0)}50%{transform:rotate(150deg)}to{transform:rotate(390deg)}}
+@keyframes camera-dive{0%{transform:translate(-50%,-50%) scale(.94);filter:brightness(.65)}45%{transform:translate(-50%,-50%) scale(1);filter:brightness(1.15)}60%{filter:brightness(2.5)}100%{transform:translate(-50%,-50%) scale(14);filter:brightness(2)}}
+@keyframes infrared-light{0%,20%{opacity:0}50%,65%{opacity:.9}100%{opacity:0}}
+@keyframes lens-reveal{from{--camera-aperture:0px}to{--camera-aperture:150vmax}}
+@media(max-width:640px){.entrance-camera{width:82vw}.entrance-skip{bottom:calc(24px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){html[data-entrance] .camera-entrance{display:none}html[data-entrance]{overflow:auto}}

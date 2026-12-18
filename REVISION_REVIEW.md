@@ -43,3 +43,11 @@ Source: `AITSCCTV_Revision_Requirements_SEO_Completed.docx`, with the user's sub
 Production static build and TypeScript checks; three languages at 1440, 1024, 768, 390 and 320px; twelve-section order, image loading, overflow and runtime errors; automated WCAG A/AA checks at desktop and mobile; desktop QR dialog accessibility and keyboard dismissal; rendered QR decoded back to the exact confirmed LINE URL; project switching and photos; required fields, attachment MIME validation, local .eml creation and stale-draft clearing; language routes and mobile menu; video loading; preserved animation/cursor/navigation behavior and reduced motion. No real enquiry was sent during tests.
 
 Screenshots and machine-readable results are generated under `rebrand/qa/` (local, ignored by Git) and uploaded as the deployment workflow's review-evidence artifact. Desktop/mobile hero, project and QR screenshots were visually inspected. Automated accessibility checks supplement, but do not replace, human accessibility review.
+
+## Camera entrance revision
+
+- User-supplied CCTV image is used unchanged in `rebrand/public/images/camera-entrance.png`. CSS masks separate its infrared ring from the stationary lens; no generated replacement artwork is used.
+- Two-second sequence: red ring spins and illuminates, then the camera enlarges during a one-second centered lens reveal into the landing page. No sound or repeated flashing.
+- Plays once per browser-tab session, shared by Thai, English and Chinese routes through session storage. Refreshes and language changes do not replay it. Deep links go directly to their destination.
+- Localized Skip intro control and Escape dismissal; reduced-motion visitors bypass the effect. The page remains accessible without JavaScript. A 4.5-second fail-safe releases the overlay and any interaction lock if initialization fails.
+- Added `CameraEntrance.tsx`, `entrance.css`, bootstrap helper, layout initialization and dedicated entrance tests. Existing site content and contact flows are preserved.

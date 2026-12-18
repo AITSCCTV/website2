@@ -1,0 +1,2 @@
+/** Runs before paint; a failed or disabled script never blocks the site. */
+export const entranceBoot = `(function(){try{if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('aits-camera-entered'))return;sessionStorage.setItem('aits-camera-entered','1');document.documentElement.dataset.entrance='pending';setTimeout(function(){delete document.documentElement.dataset.entrance;var s=document.getElementById('site-shell');if(s)s.inert=false},4500)}catch(e){}})();`;
