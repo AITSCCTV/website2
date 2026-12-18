@@ -3,22 +3,24 @@
 .camera-entrance{display:none;position:fixed;inset:0;z-index:1000;isolation:isolate}
 html[data-entrance] .camera-entrance{display:block}
 html[data-entrance]{overflow:hidden;background:#000}
-/* A single scale drives the physical camera, its opening, and the actual page.
-   The page starts far inside the lens and reaches its normal size at the end. */
-html[data-entrance] #site-shell{position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;transform:scale(calc(var(--travel-scale) / var(--travel-end)));transform-origin:50% 50%;will-change:transform;background:#0d0f14}
-.entrance-visual{position:absolute;inset:0;background:#000;overflow:hidden;mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--lens-radius) * var(--travel-scale) - 1px),#000 calc(var(--lens-radius) * var(--travel-scale) + 1px));-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--lens-radius) * var(--travel-scale) - 1px),#000 calc(var(--lens-radius) * var(--travel-scale) + 1px))}
+/* Camera-only opening. Switch to the full-size page under one lens-glare wash. */
+.entrance-visual{position:absolute;inset:0;background:#000;overflow:hidden}
+.entrance-glare{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,#fff 0%,#fffaf5 36%,#ffe7df 75%,#ffcfc5 100%);will-change:opacity}
 .entrance-camera{position:absolute;left:50%;top:50%;width:min(68vw,500px);aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--travel-scale));will-change:transform}
 .entrance-body,.entrance-ring{position:absolute;inset:0;overflow:hidden}
 .entrance-camera img{position:absolute;width:336%;height:auto;max-width:none;left:50%;top:50%;transform:translate(-49.7%,-48.5%)}
 .entrance-body{mask-image:radial-gradient(circle closest-side,#000 55%,transparent 57%,transparent 93%,#000 95%);-webkit-mask-image:radial-gradient(circle closest-side,#000 55%,transparent 57%,transparent 93%,#000 95%)}
 .entrance-ring{mask-image:radial-gradient(circle closest-side,transparent 55%,#000 58%,#000 93%,transparent 96%);-webkit-mask-image:radial-gradient(circle closest-side,transparent 55%,#000 58%,#000 93%,transparent 96%);will-change:transform}
 .entrance-glow{position:absolute;inset:-15%;border-radius:50%;background:radial-gradient(circle,transparent 23%,#c8102e00 33%,#ed153d55 47%,transparent 64%);opacity:0;mix-blend-mode:screen}
-.entrance-glass{position:absolute;inset:29.5%;border-radius:50%;box-shadow:0 0 4px 3px #000,inset 0 0 9px 3px #0008;pointer-events:none}
 html[data-entrance=playing]{animation:camera-travel 4.6s cubic-bezier(.5,.02,.2,1) both}
 html[data-entrance=playing] .entrance-ring{animation:infrared-spin 4.6s cubic-bezier(.35,0,.6,1) both}
 html[data-entrance=playing] .entrance-glow{animation:infrared-light 4.6s ease both}
-@keyframes camera-travel{0%{--travel-scale:.94}36%{--travel-scale:1.08}100%{--travel-scale:var(--travel-end)}}
+html[data-entrance=playing] .entrance-visual{animation:camera-pass 4.6s step-end both}
+html[data-entrance=playing] .entrance-glare{animation:lens-glare 4.6s linear both}
+@keyframes camera-travel{0%{--travel-scale:.94}36%{--travel-scale:1.08}73%{--travel-scale:var(--travel-end)}100%{--travel-scale:calc(var(--travel-end) * 1.5)}}
 @keyframes infrared-spin{0%{transform:rotate(0)}42%{transform:rotate(160deg)}100%{transform:rotate(430deg)}}
 @keyframes infrared-light{0%,15%{opacity:0}42%,60%{opacity:.75}85%,100%{opacity:0}}
+@keyframes camera-pass{0%{visibility:visible}73%,100%{visibility:hidden}}
+@keyframes lens-glare{0%,64%{opacity:0}71%,76%{opacity:1}94%,100%{opacity:0}}
 @media(max-width:640px){.entrance-camera{width:82vw}}
-@media(prefers-reduced-motion:reduce){html[data-entrance] .camera-entrance{display:none}html[data-entrance]{overflow:auto;animation:none}html[data-entrance] #site-shell{position:static;height:auto;overflow:visible;transform:none}}
+@media(prefers-reduced-motion:reduce){html[data-entrance] .camera-entrance{display:none}html[data-entrance]{overflow:auto;animation:none}}

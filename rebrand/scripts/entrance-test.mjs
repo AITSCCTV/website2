@@ -11,17 +11,19 @@ assert.equal(await p.locator('#site-shell').evaluate(e=>e.inert),true);
 assert.equal(await p.locator('.entrance-skip').count(),0);
 assert.equal(await p.locator('html').evaluate(e=>getComputedStyle(e).animationDuration),'4.6s');
 assert.equal(await p.locator('.entrance-visual').evaluate(e=>getComputedStyle(e).opacity),'1');
-// Freeze CSS only for deterministic inspection of the requested sequence.
-await p.evaluate(()=>document.querySelectorAll('html,.entrance-ring,.entrance-glow').forEach(e=>e.getAnimations().forEach(a=>{a.pause();a.currentTime=1500})));
+// Freeze the effect at its key phases; the underlying website never scales or fades.
+const seek=async time=>p.evaluate(time=>document.querySelectorAll('html,.entrance-ring,.entrance-glow,.entrance-visual,.entrance-glare').forEach(e=>e.getAnimations().forEach(a=>{a.pause();a.currentTime=time})),time);
+const checkPage=async()=>{assert.equal(await p.locator('#site-shell').evaluate(e=>getComputedStyle(e).transform),'none');assert.equal(await p.locator('#site-shell').evaluate(e=>getComputedStyle(e).opacity),'1');assert.equal((await p.locator('#site-shell').boundingBox()).width,1440)};
+await seek(1500);await checkPage();
+assert.equal(await p.locator('.entrance-visual').evaluate(e=>getComputedStyle(e).maskImage),'none');
+assert.equal(await p.locator('.entrance-visual').evaluate(e=>getComputedStyle(e).visibility),'visible');
+assert.equal(await p.locator('.entrance-glare').evaluate(e=>getComputedStyle(e).opacity),'0');
 await p.screenshot({path:'qa/entrance-spin-desktop.png'});
-const distant=await p.locator('#site-shell').boundingBox();assert.ok(distant.width<1440*.2);
-assert.equal(await p.locator('#site-shell').evaluate(e=>getComputedStyle(e).opacity),'1');
-await p.evaluate(()=>document.querySelectorAll('html,.entrance-ring,.entrance-glow').forEach(e=>e.getAnimations().forEach(a=>a.currentTime=3100)));
-await p.screenshot({path:'qa/entrance-zoom-desktop.png'});
-const approaching=await p.locator('#site-shell').boundingBox();assert.ok(approaching.width>distant.width*2&&approaching.width<1440);
-assert.equal(await p.locator('.entrance-visual').evaluate(e=>getComputedStyle(e).opacity),'1');
-await p.evaluate(()=>document.querySelectorAll('html,.entrance-ring,.entrance-glow').forEach(e=>e.getAnimations().forEach(a=>a.currentTime=4599)));
-const arrived=await p.locator('#site-shell').boundingBox();assert.ok(Math.abs(arrived.width-1440)<2);
+await seek(3300);assert.equal(await p.locator('.entrance-glare').evaluate(e=>getComputedStyle(e).opacity),'1');assert.equal(await p.locator('.entrance-visual').evaluate(e=>getComputedStyle(e).visibility),'visible');
+await seek(3400);await checkPage();assert.equal(await p.locator('.entrance-glare').evaluate(e=>getComputedStyle(e).opacity),'1');assert.equal(await p.locator('.entrance-visual').evaluate(e=>getComputedStyle(e).visibility),'hidden');
+await p.screenshot({path:'qa/entrance-glare-desktop.png'});
+await seek(3900);await p.screenshot({path:'qa/entrance-zoom-desktop.png'});
+await seek(4599);await checkPage();assert.equal(await p.locator('.entrance-glare').evaluate(e=>getComputedStyle(e).opacity),'0');
 await p.screenshot({path:'qa/entrance-arrival-desktop.png'});
 await p.waitForFunction(()=>!document.documentElement.dataset.entrance);
 assert.equal(await p.locator('#site-shell').evaluate(e=>e.inert),false);
@@ -36,5 +38,5 @@ await p.emulateMedia({reducedMotion:'reduce'});await p.evaluate(()=>sessionStora
 await p.emulateMedia({reducedMotion:'no-preference'});await p.goto(origin+'/website2/en/#quote-form',{waitUntil:'networkidle'});assert.equal(await p.locator('.camera-entrance').isVisible(),false);
 const noJS=await browser.newContext({javaScriptEnabled:false});const staticPage=await noJS.newPage();await staticPage.goto(origin+'/website2/en/');assert.equal(await staticPage.locator('.camera-entrance').isVisible(),false);assert.equal(await staticPage.locator('h1').isVisible(),true);
 const failed=await browser.newContext({reducedMotion:'no-preference'});await failed.route('**/camera-entrance.png',route=>route.abort());const failedPage=await failed.newPage();await failedPage.goto(origin+'/website2/en/',{waitUntil:'networkidle'});await failedPage.waitForFunction(()=>!document.documentElement.dataset.entrance);assert.equal(await failedPage.locator('#site-shell').evaluate(e=>e.inert),false);
-assert.deepEqual(errors,[]);fs.writeFileSync('qa/entrance-results.json',JSON.stringify({passed:['live page grows from lens miniature to full viewport on shared camera scale','no overlay or page crossfade','continuous final frame without scale jump','automatic completion and unlock','refresh suppressed, every language change replays','no visible skip button','Escape skip','reduced motion bypass','deep-link bypass','no-JavaScript access','image failure releases overlay','no runtime errors']},null,2));
+assert.deepEqual(errors,[]);fs.writeFileSync('qa/entrance-results.json',JSON.stringify({passed:['red camera-only opening without miniature website','full-size page with no scale or opacity animation','camera switch hidden beneath fully opaque glare','single glare clears to website','automatic completion and unlock','refresh suppressed, every language change replays','no visible skip button','Escape skip','reduced motion bypass','deep-link bypass','no-JavaScript access','image failure releases overlay','no runtime errors']},null,2));
 await browser.close();console.log('Camera entrance checks passed.');
