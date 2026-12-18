@@ -1,26 +1,24 @@
+@property --travel-scale{syntax:'<number>';inherits:true;initial-value:.94}
+:root{--travel-end:9;--lens-radius:102.5px}
 .camera-entrance{display:none;position:fixed;inset:0;z-index:1000;isolation:isolate}
 html[data-entrance] .camera-entrance{display:block}
-html[data-entrance]{overflow:hidden}
-.entrance-visual{position:absolute;inset:0;background:#000;overflow:hidden;will-change:opacity}
-.entrance-camera{position:absolute;left:50%;top:50%;width:min(68vw,500px);aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform,filter}
+html[data-entrance]{overflow:hidden;background:#000}
+/* A single scale drives the physical camera, its opening, and the actual page.
+   The page starts far inside the lens and reaches its normal size at the end. */
+html[data-entrance] #site-shell{position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;transform:scale(calc(var(--travel-scale) / var(--travel-end)));transform-origin:50% 50%;will-change:transform;background:#0d0f14}
+.entrance-visual{position:absolute;inset:0;background:#000;overflow:hidden;mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--lens-radius) * var(--travel-scale) - 1px),#000 calc(var(--lens-radius) * var(--travel-scale) + 1px));-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--lens-radius) * var(--travel-scale) - 1px),#000 calc(var(--lens-radius) * var(--travel-scale) + 1px))}
+.entrance-camera{position:absolute;left:50%;top:50%;width:min(68vw,500px);aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--travel-scale));will-change:transform}
 .entrance-body,.entrance-ring{position:absolute;inset:0;overflow:hidden}
 .entrance-camera img{position:absolute;width:336%;height:auto;max-width:none;left:50%;top:50%;transform:translate(-49.7%,-48.5%)}
 .entrance-body{mask-image:radial-gradient(circle closest-side,#000 55%,transparent 57%,transparent 93%,#000 95%);-webkit-mask-image:radial-gradient(circle closest-side,#000 55%,transparent 57%,transparent 93%,#000 95%)}
 .entrance-ring{mask-image:radial-gradient(circle closest-side,transparent 55%,#000 58%,#000 93%,transparent 96%);-webkit-mask-image:radial-gradient(circle closest-side,transparent 55%,#000 58%,#000 93%,transparent 96%);will-change:transform}
 .entrance-glow{position:absolute;inset:-15%;border-radius:50%;background:radial-gradient(circle,transparent 23%,#c8102e00 33%,#ed153d55 47%,transparent 64%);opacity:0;mix-blend-mode:screen}
-/* The camera passes beyond the viewport before a soft optical dissolve.
-   The arriving hero advances with it; there is no expanding circular cutout. */
-html[data-entrance=playing] .entrance-camera{animation:camera-dive 4.6s cubic-bezier(.45,0,.65,1) both}
+.entrance-glass{position:absolute;inset:29.5%;border-radius:50%;box-shadow:0 0 4px 3px #000,inset 0 0 9px 3px #0008;pointer-events:none}
+html[data-entrance=playing]{animation:camera-travel 4.6s cubic-bezier(.5,.02,.2,1) both}
 html[data-entrance=playing] .entrance-ring{animation:infrared-spin 4.6s cubic-bezier(.35,0,.6,1) both}
 html[data-entrance=playing] .entrance-glow{animation:infrared-light 4.6s ease both}
-html[data-entrance=playing] .entrance-visual{animation:lens-dissolve 4.6s linear both}
-html[data-entrance=playing] .hero{animation:scene-arrival 4.6s cubic-bezier(.2,.65,.25,1) both;transform-origin:50% 50vh}
-html[data-entrance=playing] .landing-header,html[data-entrance=playing] .mobile-bar,html[data-entrance=playing] .floating-line{animation:controls-arrival 4.6s ease both}
+@keyframes camera-travel{0%{--travel-scale:.94}36%{--travel-scale:1.08}100%{--travel-scale:var(--travel-end)}}
 @keyframes infrared-spin{0%{transform:rotate(0)}42%{transform:rotate(160deg)}100%{transform:rotate(430deg)}}
-@keyframes camera-dive{0%{transform:translate(-50%,-50%) scale(.94);filter:brightness(.7) blur(0)}38%{transform:translate(-50%,-50%) scale(1.08);filter:brightness(1.3) blur(0)}62%{transform:translate(-50%,-50%) scale(3.2);filter:brightness(1.8) blur(.25px)}80%{transform:translate(-50%,-50%) scale(10);filter:brightness(1.65) blur(.7px)}100%{transform:translate(-50%,-50%) scale(24);filter:brightness(1.3) blur(1px)}}
 @keyframes infrared-light{0%,15%{opacity:0}42%,60%{opacity:.75}85%,100%{opacity:0}}
-@keyframes lens-dissolve{0%,64%{opacity:1}76%{opacity:.85}88%{opacity:.35}100%{opacity:0}}
-@keyframes scene-arrival{0%,60%{transform:scale(.92);filter:blur(10px);opacity:.3}78%{filter:blur(3px);opacity:.75}100%{transform:scale(1);filter:blur(0);opacity:1}}
-@keyframes controls-arrival{0%,80%{opacity:0}100%{opacity:1}}
 @media(max-width:640px){.entrance-camera{width:82vw}}
-@media(prefers-reduced-motion:reduce){html[data-entrance] .camera-entrance{display:none}html[data-entrance]{overflow:auto}html[data-entrance=playing] .hero,html[data-entrance=playing] .landing-header,html[data-entrance=playing] .mobile-bar,html[data-entrance=playing] .floating-line{animation:none}}
+@media(prefers-reduced-motion:reduce){html[data-entrance] .camera-entrance{display:none}html[data-entrance]{overflow:auto;animation:none}html[data-entrance] #site-shell{position:static;height:auto;overflow:visible;transform:none}}

@@ -15,10 +15,11 @@ export default function CameraEntrance({language}:{language:Language}){
   const key=(event:KeyboardEvent)=>{if(event.key==='Escape')done()};
   const preference=()=>{if(reduced.matches)done()};
   const visibility=()=>{if(document.hidden)done()};
-  document.addEventListener('keydown',key);document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',preference);
-  const start=async()=>{try{await image.current?.decode();if(cancelled||!root.dataset.entrance)return;root.dataset.entrance='playing';timer=window.setTimeout(done,4650)}catch{done()}};
+  const resize=()=>done();
+  window.addEventListener('resize',resize);document.addEventListener('keydown',key);document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',preference);
+  const start=async()=>{try{await image.current?.decode();if(cancelled||!root.dataset.entrance)return;const radius=(document.querySelector<HTMLElement>('.entrance-camera')?.offsetWidth||500)*.205;root.style.setProperty('--lens-radius',`${radius}px`);root.style.setProperty('--travel-end',String(Math.hypot(innerWidth,innerHeight)/(2*radius)*1.04));root.dataset.entrance='playing';timer=window.setTimeout(done,4650)}catch{done()}};
   void start();
-  return()=>{done();document.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference)};
+  return()=>{done();window.removeEventListener('resize',resize);document.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference)};
  },[]);
- return <div className="camera-entrance" role="region" aria-label={t('Camera introduction','ภาพเปิดตัวกล้อง','摄像机开场动画')}><div className="entrance-visual" aria-hidden="true"><div className="entrance-camera"><div className="entrance-body"><img ref={image} src={`${BASE}/images/camera-entrance.png`} alt="" width={1680} height={944} fetchPriority="high"/></div><div className="entrance-ring"><img src={`${BASE}/images/camera-entrance.png`} alt="" width={1680} height={944}/></div><div className="entrance-glow"/></div></div></div>;
+ return <div className="camera-entrance" role="region" aria-label={t('Camera introduction','ภาพเปิดตัวกล้อง','摄像机开场动画')}><div className="entrance-visual" aria-hidden="true"><div className="entrance-camera"><div className="entrance-body"><img ref={image} src={`${BASE}/images/camera-entrance.png`} alt="" width={1680} height={944} fetchPriority="high"/></div><div className="entrance-ring"><img src={`${BASE}/images/camera-entrance.png`} alt="" width={1680} height={944}/></div><div className="entrance-glow"/><div className="entrance-glass"/></div></div></div>;
 }
