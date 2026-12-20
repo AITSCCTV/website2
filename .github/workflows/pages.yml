@@ -38,6 +38,8 @@ jobs:
           npm run preview > /tmp/website-preview.log 2>&1 &
           npm run test:review
           npm run test:experience
+          npm run test:mobile
+          REVIEW_ORIGIN=http://127.0.0.1:3102 REVIEW_PHASE=after npm run test:mobile-visual
       - uses: actions/upload-artifact@v4
         if: always()
         with:

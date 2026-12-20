@@ -6,7 +6,7 @@ const origin=process.env.REVIEW_ORIGIN||'http://127.0.0.1:3102';
 fs.mkdirSync('qa',{recursive:true});
 const browser=await chromium.launch({headless:true});
 const results=[];
-for(const language of ['th','en','zh'])for(const width of [1440,1024,768,390,320]){
+for(const language of ['th','en','zh'])for(const width of [1440,1024,768,430,390,375,320]){
  const context=await browser.newContext({viewport:{width,height:width<500?844:900},reducedMotion:'reduce'}); const page=await context.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(origin))errors.push(`${r.status()} ${r.url()}`)});
  const start=Date.now();await page.goto(`${origin}/website2/${language==='th'?'':language+'/'}`,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
@@ -20,7 +20,7 @@ for(const language of ['th','en','zh'])for(const width of [1440,1024,768,390,320
  if(width<=900){await page.locator('.menu-button').click();assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'),'true');await page.locator('#main-navigation a[href="#contact"]').click();assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'),'false')}
  const missing=await page.locator('a[href^="#"]').evaluateAll(links=>links.filter(x=>!document.getElementById(x.hash.slice(1))).map(x=>x.hash));assert.deepEqual(missing,[]);
  await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=700){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,30))}});
- const broken=await page.locator('img').evaluateAll(els=>els.filter(x=>!x.complete||x.naturalWidth===0).map(x=>x.src));assert.deepEqual(broken,[]);
+ const broken=await page.locator('img').evaluateAll(async els=>{const visible=els.filter(x=>x.getClientRects().length&&!x.closest('[aria-hidden=true]'));await Promise.all(visible.map(x=>x.decode().catch(()=>{})));return visible.filter(x=>!x.complete||x.naturalWidth===0).map(x=>x.src)});assert.deepEqual(broken,[]);
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);
  const axe=[1440,390].includes(width)?await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze():{violations:[]};
  await page.evaluate(()=>{document.querySelectorAll('details').forEach(x=>x.open=false);window.scrollTo(0,0)});

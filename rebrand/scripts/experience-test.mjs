@@ -69,8 +69,8 @@ const first=await page.locator('.logo-track').evaluate(e=>getComputedStyle(e).tr
 const second=await page.locator('.logo-track').evaluate(e=>getComputedStyle(e).transform);assert.notEqual(first,second);
 assert.equal(await page.locator('.logo-pause').count(),0);
 await page.locator('.logo-marquee').focus();assert.equal(await page.locator('.logo-track').evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
-assert.equal(await page.locator('.logo-group').first().locator('img[src$="client-1.png"]').count(),1);
-assert.equal(await page.locator('.logo-group').first().locator('img[src$="client-8.png"]').count(),1);
+assert.equal(await page.locator('.logo-group').first().locator('img[src$="client-1.webp"]').count(),1);
+assert.equal(await page.locator('.logo-group').first().locator('img[src$="client-8.webp"]').count(),1);
 const clientBoxes=await page.locator('.logo-group').first().locator('img').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {height:r.height,center:r.y+r.height/2}}));
 assert.ok(clientBoxes.every(x=>x.height===clientBoxes[0].height&&Math.abs(x.center-clientBoxes[0].center)<.1));
 await page.locator('#trust').screenshot({path:'qa/transparent-client-logos.png'});
