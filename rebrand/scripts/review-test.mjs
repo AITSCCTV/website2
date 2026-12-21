@@ -17,7 +17,7 @@ for(const language of ['th','en','zh'])for(const width of [1440,1024,768,430,390
  await page.locator('#segments button').last().click();assert.equal(await page.locator('.service-row').count(),6);await page.locator('#segments button').first().click();
  await page.locator('.service-row summary').first().click();assert.ok(await page.locator('.service-row').first().getAttribute('open')!==null);
  await page.locator('.faq-item summary').first().click();assert.ok(await page.locator('.faq-item').first().getAttribute('open')!==null);
- if(width<=900){await page.locator('.menu-button').click();assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'),'true');await page.locator('#main-navigation a[href="#contact"]').click();assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'),'false')}
+ if(width<=900){await page.locator('.menu-button').click();assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'),'true');assert.match(await page.locator('.nav-top a').last().getAttribute('href'),/\/contact\/$/);await page.keyboard.press('Escape');assert.equal(await page.locator('.menu-button').getAttribute('aria-expanded'),'false')}
  const missing=await page.locator('a[href^="#"]').evaluateAll(links=>links.filter(x=>!document.getElementById(x.hash.slice(1))).map(x=>x.hash));assert.deepEqual(missing,[]);
  await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=700){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,30))}});
  const broken=await page.locator('img').evaluateAll(async els=>{const visible=els.filter(x=>x.getClientRects().length&&!x.closest('[aria-hidden=true]'));await Promise.all(visible.map(x=>x.decode().catch(()=>{})));return visible.filter(x=>!x.complete||x.naturalWidth===0).map(x=>x.src)});assert.deepEqual(broken,[]);
@@ -43,10 +43,10 @@ const downloadEvent=page.waitForEvent('download');await page.locator('[download]
 const draft=fs.readFileSync('qa/test-enquiry.eml','utf8');assert.match(draft,/To: info@aitscctv.com/);assert.match(draft,/Content-Disposition: attachment/);assert.match(draft,/X-Unsent: 1/);
 await page.locator('[name=notes]').fill('Changed');assert.equal(await page.locator('.draft-result').count(),0);
 await page.locator('[name=attachment]').setInputFiles({name:'invalid.txt',mimeType:'text/plain',buffer:Buffer.from('invalid')});await page.locator('button[type=submit]').click();assert.match(await page.locator('.form-error').innerText(),/PDF/);
-await page.getByRole('button',{name:'Privacy notice · review draft'}).click();assert.ok(await page.locator('dialog:not(.line-dialog)').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('dialog:not(.line-dialog)').isVisible(),false);
+await page.locator('.footer-grid a[href$="/legal/privacy/"]').click();await page.waitForURL('**/legal/privacy/');assert.match(await page.locator('main').innerText(),/Company approval required/i);await page.goto(origin+'/website2/en/',{waitUntil:'networkidle'});
 await page.locator('.inspection-video button').click();assert.match(await page.locator('.inspection-video iframe').getAttribute('src'),/youtube-nocookie/);await page.getByRole('button',{name:'Close video'}).click();assert.equal(await page.locator('.inspection-video iframe').count(),0);
 await page.locator('.language-switch a[lang=th]').click();await page.waitForURL('**/website2/');assert.equal(await page.locator('html').getAttribute('lang'),'th');
-results.push({form:'required validation, intent, attachment MIME draft, stale draft invalidation and invalid file rejection passed; no email or third-party form submitted',interactions:'language routes, legal dialog Escape and video load/close passed'});
+results.push({form:'required validation, intent, attachment MIME draft, stale draft invalidation and invalid file rejection passed; no email or third-party form submitted',interactions:'language routes, legal information routes and video load/close passed'});
 fs.writeFileSync('qa/results.json',JSON.stringify(results,null,2));
 console.log(JSON.stringify(results,null,2));await browser.close();
 if(results.some(x=>x.accessibility?.length))process.exitCode=1;

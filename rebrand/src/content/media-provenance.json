@@ -1,0 +1,51 @@
+[
+  {
+    "file": "images/company/about-us.webp",
+    "source": "https://aitscctv.com/wp-content/themes/aits-public-ui/assets/images/remote-0a37ca0ed4d0df4f-responsive-700.webp",
+    "page": "https://www.aitscctv.com/about-us/",
+    "kind": "official website image; not independently asserted as a completed project",
+    "bytes": 80038
+  },
+  {
+    "file": "images/company/home-automation.webp",
+    "source": "https://aitscctv.com/wp-content/themes/aits-public-ui/assets/images/remote-6cc7c96805885a1e-responsive-1200.webp",
+    "page": "https://www.aitscctv.com/home-automation/",
+    "kind": "official website image; not independently asserted as a completed project",
+    "bytes": 21534
+  },
+  {
+    "file": "images/company/access-control-system.webp",
+    "source": "https://aitscctv.com/wp-content/themes/aits-public-ui/assets/images/remote-ef1923cc259bbcfd-responsive-733.webp",
+    "page": "https://www.aitscctv.com/access-control-system/",
+    "kind": "official website image; not independently asserted as a completed project",
+    "bytes": 58454
+  },
+  {
+    "file": "images/company/solar-cell-system.webp",
+    "source": "https://aitscctv.com/wp-content/themes/aits-public-ui/assets/images/remote-e0aa76cf9db9f9c8-responsive-1200.webp",
+    "page": "https://www.aitscctv.com/solar-cell-system/",
+    "kind": "official website image; not independently asserted as a completed project",
+    "bytes": 40778
+  },
+  {
+    "file": "images/company/security-system.webp",
+    "source": "https://aitscctv.com/wp-content/themes/aits-public-ui/assets/images/remote-907878ad3e6b9730-responsive-1200.webp",
+    "page": "https://www.aitscctv.com/security-system/",
+    "kind": "official website image; not independently asserted as a completed project",
+    "bytes": 37946
+  },
+  {
+    "page": "https://aitscctv.com/access-control-system/",
+    "source": "https://aitscctv.com/wp-content/themes/aits-public-ui/assets/images/remote-bac1962efcfc38dc-responsive-768.webp",
+    "file": "images/company/access-installation.webp",
+    "kind": "Official service-page image; not asserted as a named completed project",
+    "bytes": 24276
+  },
+  {
+    "page": "https://aitscctv.com/solar-cell-system/",
+    "source": "https://aitscctv.com/wp-content/themes/aits-public-ui/assets/images/remote-9fbc032cc9170b57-responsive-1200.webp",
+    "file": "images/company/solar-equipment.webp",
+    "kind": "Official service-page image; not asserted as a named completed project",
+    "bytes": 131718
+  }
+]

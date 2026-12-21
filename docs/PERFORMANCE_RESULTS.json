@@ -1,0 +1,85 @@
+{
+  "method": "Lighthouse 13.9.1, local static export, cold browser, default simulated mobile profile or desktop preset. One run per page; not field CWV. Camera entrance preserved. Local server serves uncompressed resources.",
+  "results": [
+    {
+      "page": "home",
+      "url": "http://127.0.0.1:3102/website2/en/",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 75,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "lcpMs": 2134,
+      "tbtMs": 1152,
+      "cls": 0,
+      "javascriptResourceBytes": 531818
+    },
+    {
+      "page": "service",
+      "url": "http://127.0.0.1:3102/website2/en/services/cctv/",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "lcpMs": 2031,
+      "tbtMs": 190,
+      "cls": 0.0001573878351046423,
+      "javascriptResourceBytes": 514346
+    },
+    {
+      "page": "quote",
+      "url": "http://127.0.0.1:3102/website2/en/quote/",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 82,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "lcpMs": 4522,
+      "tbtMs": 152,
+      "cls": 0.0002815774466889052,
+      "javascriptResourceBytes": 514346
+    },
+    {
+      "page": "article",
+      "url": "http://127.0.0.1:3102/website2/en/resources/articles/wifi-coverage/",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 83,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "lcpMs": 4479,
+      "tbtMs": 146,
+      "cls": 0.01847916501857159,
+      "javascriptResourceBytes": 514346
+    },
+    {
+      "page": "desktop-service",
+      "url": "http://127.0.0.1:3102/website2/en/services/cctv/",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "desktop",
+      "scores": {
+        "performance": 88,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "lcpMs": 480,
+      "tbtMs": 288,
+      "cls": 0.001546845996410122,
+      "javascriptResourceBytes": 514346
+    }
+  ]
+}

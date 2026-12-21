@@ -1,0 +1,8 @@
+'use client';
+import {useState} from 'react';
+import type {Language} from '@/lib/i18n';
+import {videos} from '@/content/videos';
+export default function VideoLibrary({language,full=false}:{language:Language;full?:boolean}){
+ const [selected,setSelected]=useState(0),[play,setPlay]=useState(false),video=videos[selected],title=video.title[language];
+ return <div><div className="video-frame">{play?<iframe key={video.id} src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1`} title={title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>:<button onClick={()=>setPlay(true)}><span aria-hidden="true">▶</span>{title}<small>{language==='th'?'เล่นวิดีโอจาก YouTube':language==='zh'?'播放YouTube视频（泰语）':'Play YouTube video · Thai audio'}</small></button>}</div>{play&&<button className="text-link video-stop" onClick={()=>setPlay(false)}>{language==='th'?'หยุดวิดีโอ':language==='zh'?'停止播放':'Stop video'} ×</button>}<p className="small">{language==='th'?'เมื่อเล่นวิดีโอ จะเชื่อมต่อกับ YouTube ซึ่งใช้นโยบายของตนเอง':language==='zh'?'播放时将连接YouTube，该服务适用其自身政策。':'Playing connects to YouTube, which applies its own policies.'}</p>{full&&<div className="video-options" role="group" aria-label={language==='th'?'เลือกวิดีโอ':language==='zh'?'选择视频':'Choose video'}>{videos.map((v,i)=><button key={v.id} aria-pressed={selected===i} onClick={()=>{setSelected(i);setPlay(false)}}><span>0{i+1}</span>{v.title[language]}</button>)}</div>}<a className="text-link" href="https://www.youtube.com/@aitscctv9107">{language==='th'?'ดูวิดีโอทั้งหมดของ AITS':language==='zh'?'查看AITS全部视频':'Explore all AITS videos'} ↗</a></div>
+}

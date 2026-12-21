@@ -1,0 +1,14 @@
+import {chromium} from '@playwright/test';import assert from 'node:assert/strict';import fs from 'node:fs';
+const origin=process.env.REVIEW_ORIGIN||'http://127.0.0.1:3102',browser=await chromium.launch(),results=[];
+for(const language of ['th','en','zh'])for(const width of [901,1024,1440]){
+ const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});await p.goto(`${origin}/website2/${language==='th'?'':language+'/'}services/cctv/`,{waitUntil:'networkidle'});
+ for(const id of ['services','solutions','about','resources']){
+  const button=p.locator(`[data-menu=${id}]`);await button.focus();await p.keyboard.press('Enter');assert.equal(await button.getAttribute('aria-expanded'),'true');const panel=await p.locator('#sub-'+id).boundingBox();assert.ok(panel.x>=0&&panel.x+panel.width<=width,`${language} ${width} ${id} dropdown bounds`);
+  await p.keyboard.press('Tab');assert.equal(await p.locator('#sub-'+id+' a').first().evaluate(e=>document.activeElement===e),true);await p.keyboard.press('Escape');assert.equal(await button.getAttribute('aria-expanded'),'false');assert.equal(await button.evaluate(e=>document.activeElement===e),true);
+ }
+ const controls=await p.locator('.landing-header>a,.landing-header>nav,.header-actions').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right}}));assert.ok(controls[0].right<=controls[1].left&&controls[1].right<=controls[2].left,`${language} ${width} header overlap`);
+ await p.locator('.language-switch a[lang="zh-Hans"]').click();await p.waitForURL('**/zh/services/cctv/');assert.equal(await p.locator('html').getAttribute('lang'),'zh-Hans');
+ results.push({language,width,dropdownKeyboard:true,overlap:false,languageEquivalent:true});await p.close();
+}
+const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'no-preference'}),p=await context.newPage();await p.goto(origin+'/website2/en/services/cctv/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.documentElement.dataset.entrance==='playing');await p.waitForFunction(()=>!document.documentElement.dataset.entrance);await p.goto(origin+'/website2/en/projects/');assert.equal(await p.locator('html').getAttribute('data-entrance'),null);await p.goto(origin+'/website2/zh/projects/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.documentElement.dataset.entrance==='playing');await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.documentElement.dataset.entrance);assert.equal(await p.locator('#site-shell').evaluate(e=>e.inert),false);await context.close();
+fs.writeFileSync('qa/fullsite/interactions.json',JSON.stringify({results,entrance:'first session, same-language navigation, language change and Escape passed'},null,2));await browser.close();console.log('Desktop dropdowns, equivalent languages and nested-route entrance passed.');

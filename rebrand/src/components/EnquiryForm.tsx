@@ -1,9 +1,10 @@
 'use client';
 import {useState, useEffect, useRef, type FormEvent} from 'react';
+import {serviceIndex as serviceData} from '@/content/catalog';
 import {segments, FORM, LINE} from '@/lib/landing';
 import {translate,type Language} from '@/lib/i18n';
 
-export default function EnquiryForm({language, request}:{language:Language;request:string}) {
+export default function EnquiryForm({language, request,serviceSelection=false}:{language:Language;request:string;serviceSelection?:boolean}) {
  const [result,setResult]=useState<{url:string;mailto:string}|null>(null);
  const [error,setError]=useState('');
  const [busy,setBusy]=useState(false);
@@ -17,7 +18,7 @@ export default function EnquiryForm({language, request}:{language:Language;reque
    const file=data.get('attachment') as File;
    if(file?.size>10*1024*1024)throw new Error(t('Choose a file smaller than 10 MB.','กรุณาเลือกไฟล์ขนาดไม่เกิน 10 MB'));
    if(file?.size&&!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type))throw new Error(t('Use a PDF, JPG, PNG or WebP file.','รองรับไฟล์ PDF, JPG, PNG หรือ WebP'));
-   const body=['AITSCCTV — '+t('Quotation request','ขอใบเสนอราคา','报价咨询'),`${t('Name','ชื่อ','姓名')}: ${data.get('name')}`,`${t('Phone / LINE ID','เบอร์โทร / LINE ID','电话 / LINE账号')}: ${data.get('contact')}`,`${t('Property type','ประเภทพื้นที่','物业类型')}: ${data.get('property')}`,`${t('Project notes','รายละเอียดโครงการ','需求说明')}: ${data.get('notes')||'—'}`].join('\r\n');
+   const body=['AITSCCTV — '+t('Quotation request','ขอใบเสนอราคา','报价咨询'),`${t('Name','ชื่อ','姓名')}: ${data.get('name')}`,`${t('Phone / LINE ID','เบอร์โทร / LINE ID','电话 / LINE账号')}: ${data.get('contact')}`,`${t('Property type','ประเภทพื้นที่','物业类型')}: ${data.get('property')}`,...(serviceSelection?[`${t('Services','บริการ','服务')}: ${data.getAll('services').join(', ')||'—'}`]:[]),`${t('Project notes','รายละเอียดโครงการ','需求说明')}: ${data.get('notes')||'—'}`].join('\r\n');
    const encode=(value:string)=>btoa(Array.from(new TextEncoder().encode(value),b=>String.fromCharCode(b)).join(''));
    const boundary='aits-enquiry-'+crypto.randomUUID();
    let eml=`X-Unsent: 1\r\nTo: info@aitscctv.com\r\nSubject: AITSCCTV quotation / site assessment\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="${boundary}"\r\n\r\n--${boundary}\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${encode(body)}\r\n`;
@@ -41,6 +42,7 @@ export default function EnquiryForm({language, request}:{language:Language;reque
    <label>{t('Name *','ชื่อ-นามสกุล *','姓名 *')}<input name="name" autoComplete="name" required maxLength={120}/></label>
    <label>{t('Phone / LINE ID *','เบอร์โทร / LINE ID *','电话 / LINE账号 *')}<input name="contact" required minLength={3} maxLength={150} autoComplete="off"/></label>
    <label className="wide">{t('Property type *','ประเภทพื้นที่ *','物业类型 *')}<select name="property" required defaultValue=""><option value="">{t('Please select','กรุณาเลือก')}</option>{segments.map(s=><option key={s[0]} value={t(s[0],s[1])}>{t(s[0],s[1])}</option>)}</select></label>
+   {serviceSelection&&<fieldset className="wide service-choices"><legend>{t('Services of interest (optional)','บริการที่สนใจ (ถ้ามี)','意向服务（选填）')}</legend>{serviceData.map(s=><label key={s.id}><input type="checkbox" name="services" value={s.title[language]}/><span>{s.title[language]}</span></label>)}</fieldset>}
    <label className="wide">{t('Floor plan or site photo (optional)','แปลนหรือรูปหน้างาน (ถ้ามี)')}<input type="file" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.webp" aria-describedby="file-help"/><span id="file-help" className="small">{t('PDF / JPG / PNG / WebP · 10 MB max. Attached to the draft, not uploaded.','PDF / JPG / PNG / WebP · ไม่เกิน 10 MB แนบในร่างอีเมล ยังไม่อัปโหลด')}</span></label>
    <label className="wide">{t('Requirements / location (optional)','ความต้องการ / สถานที่ (ถ้ามี)','需求 / 项目地点（选填）')}<textarea name="notes" rows={4} maxLength={2000}/></label>
   </div>

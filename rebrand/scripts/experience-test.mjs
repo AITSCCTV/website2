@@ -29,7 +29,7 @@ assert.equal(await page.locator('#main-navigation a').first().evaluate(e=>getCom
 assert.equal(await page.locator('.header-quote').innerText(),'Get a Free Quote');
 assert.equal(await page.locator('.hero .asset-label').count(),0);
 await page.screenshot({path:'qa/refined-en-desktop.png'});
-await page.locator('.landing-header a[href="#services"]').click();
+assert.match(await page.locator('.nav-top a').first().getAttribute('href'),/\/services\/$/);await page.evaluate(()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}));
 await page.waitForTimeout(1300);
 assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('has-scrolled')),true);
 assert.match(await page.locator('.landing-header').evaluate(e=>getComputedStyle(e).backdropFilter),/blur/);

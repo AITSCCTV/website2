@@ -10,7 +10,8 @@
     "test:review": "node scripts/review-test.mjs && node scripts/revision-test.mjs",
     "test:experience": "node scripts/experience-test.mjs && node scripts/service-progress-test.mjs && node scripts/entrance-test.mjs",
     "test:mobile": "node scripts/mobile-functional-test.mjs && node scripts/mobile-motion-test.mjs",
-    "test:mobile-visual": "node scripts/mobile-visual-test.mjs"
+    "test:mobile-visual": "node scripts/mobile-visual-test.mjs",
+    "test:fullsite": "python scripts/fullsite-routes.py && node scripts/fullsite-test.mjs && node scripts/fullsite-interactions.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

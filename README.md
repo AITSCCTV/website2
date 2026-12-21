@@ -1,11 +1,12 @@
-# AITSCCTV landing page v2
+# AITSCCTV website2
 
-Marketing review deployment: https://aitscctv.github.io/website2/
-English: https://aitscctv.github.io/website2/en/
+Multilingual corporate website for Marketing review: https://aitscctv.github.io/website2/
 
-The active application is `rebrand/`, retaining the existing Next.js App Router, React, TypeScript and static-export architecture. The original root application remains available as legacy source; it is not deployed by the Pages workflow.
+Thai is the primary language; English uses `/en/` and Simplified Chinese `/zh/`. The full-site expansion contains 48 destinations in each language, including the preserved landing page.
 
-## Run and verify
+The active application is `rebrand/`, using the existing Next.js App Router, React, TypeScript and static export. Root-level legacy application files remain reference material and are not deployed.
+
+## Run locally
 
 ```sh
 cd rebrand
@@ -14,24 +15,26 @@ npm run build
 npm run preview
 ```
 
-Open http://127.0.0.1:3102/website2/. In a second terminal:
+Open http://127.0.0.1:3102/website2/. Development uses `npm run dev` on port 3100. Nested routes are statically exported under `/website2/` with trailing slashes.
 
-```sh
-cd rebrand
-npx playwright install chromium
-npm run test:review
-node scripts/measure-review.mjs
-```
+## Review and maintenance
 
-The development server is available with `npm run dev` at http://127.0.0.1:3100/website2/.
+- [Implementation report](docs/FULL_SITE_REPORT.md)
+- [Final sitemap](docs/SITEMAP.md)
+- [Design system and component guide](docs/DESIGN_AND_COMPONENTS.md)
+- [Content inventory](docs/CONTENT_INVENTORY.csv)
+- [Content and approval checklist](docs/CONTENT_APPROVALS.md)
+- [Proposed legacy URL migration map](docs/LEGACY_URL_MAP.csv)
+- [Deployment and maintenance](docs/DEPLOYMENT_AND_MAINTENANCE.md)
+- [Initial implementation plan](docs/FULL_SITE_PLAN.md)
 
-## Review material
+Run `npm run test:review`, `npm run test:experience`, `npm run test:mobile` and `npm run test:fullsite` from `rebrand/` while the preview server is running. Playwright Chromium is required. The full-route checker uses Python 3 standard library. Evidence is written to ignored `rebrand/qa/` and retained by GitHub Actions.
 
-- [Requirement-by-requirement audit](rebrand/REQUIREMENTS_REVIEW.md)
-- [Implementation and testing report](rebrand/REVIEW_REPORT.md)
-- [Annotated desktop preview](rebrand/review-assets/annotated-1440.png)
-- [Annotated mobile preview](rebrand/review-assets/annotated-390.png)
+The quotation flow prepares a local email draft with an optional attachment. Visitors review and send it themselves, or use the existing Google Form or LINE. No CRM, database, analytics provider or automatic submission is configured. Legal routes clearly identify pending company approval. The review deployment remains noindex.
 
-GitHub Actions builds, checks both languages at five widths and deploys `rebrand/out`. Repository Settings → Pages must use **GitHub Actions**. Each run stores screenshots and test evidence in the `landing-review-evidence` artifact.
+## Historical landing-page material
 
-The quotation form uses the user-approved review fallback: locally prepare an email draft, including an optional file, then let the visitor download/review/send it. It also links to the existing Google Form (Google authentication may be required), LINE and email. No CRM or automatic submission is configured. Missing approved imagery, testimonials, partner assets, legal policies and the Lazada URL are labeled. The review site remains noindex pending Marketing approval.
+- [Original requirements audit](rebrand/REQUIREMENTS_REVIEW.md)
+- [Original implementation report](rebrand/REVIEW_REPORT.md)
+
+Historical reports describe their respective revisions; use the current full-site report and approval checklist for this expansion.

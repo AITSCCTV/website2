@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "staticRoutes": 144,
+  "newPageCombinations": 220,
+  "newPageAxeViolations": 0,
+  "newPageBrowserErrors": [],
+  "landingCombinations": 21,
+  "mobileFunctionalCombinations": 15,
+  "landingVisualCombinations": 18,
+  "landingSectionComparisons": 27,
+  "requestedMobileWidths": [
+    320,
+    375,
+    390,
+    430,
+    768
+  ],
+  "desktopDropdownCombinations": 9,
+  "entranceNestedRoutes": "first session, same-language navigation, language change and Escape passed",
+  "notes": [
+    "Reduced-motion checks and normal-motion tests were separate.",
+    "No third-party enquiries were submitted.",
+    "Tests use headless Chromium and touch emulation, not physical phones.",
+    "Screenshots and detailed results are in rebrand/qa; CI stores them as workflow artifacts."
+  ],
+  "finalTargetedCombinations": 30,
+  "heroComparisons": 3,
+  "finalCopyAndActiveStates": "Company parent navigation active state and Chinese service-condition qualifier verified"
+}
