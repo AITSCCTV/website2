@@ -14,7 +14,9 @@
   - 21 December 2026: [Wi-Fi 5 versus 5 GHz](https://aitscctv.com/studio-edu_20261221/).
   - 10 December 2026: [Selecting outdoor CCTV: IP, IK and installation position](https://aitscctv.com/studio-marketing_20261210/).
 
-## Image-quality limitation
+## Original image-quality limitation
+
+**Follow-up:** The user subsequently approved dedicated local AI upscaling. See [the enhancement report](IMAGE_ENHANCEMENT.md) for the reviewed 2K masters and responsive delivery. The following describes the source limitations at the time of this earlier review.
 
 The literal request that every original image be at least 2K is **not fully met**. The user confirmed that no higher-resolution source folder is available. A larger raster file alone does not restore original detail, and documentary project photos have not been generatively reconstructed.
 

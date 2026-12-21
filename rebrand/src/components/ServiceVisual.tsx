@@ -1,4 +1,5 @@
 'use client';
+import ResponsiveImage,{responsiveImageProps} from './ResponsiveImage';
 import {useEffect,useRef,useState} from 'react';
 import {BASE,services} from '@/lib/landing';
 import {translate,type Language} from '@/lib/i18n';
@@ -19,7 +20,7 @@ export default function ServiceVisual({service,sequence,resetKey,onSlideChange,l
   const reset=()=>{elapsed=0;phase='display';last=0;setFading(false);progress(reduced.matches||order.length===1?1:0);show()};
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0});
   if(showcase)observer.observe(showcase);
-  const preloadNext=()=>{if(!reduced.matches&&order.length>1){const image=new Image();image.src=`${BASE}/images/services/${images[order[(position+1)%order.length]]}.webp`}};
+  const preloadNext=()=>{if(!reduced.matches&&order.length>1){const image=new Image(),src=`${BASE}/images/services/${images[order[(position+1)%order.length]]}.webp`,responsive=responsiveImageProps(src);if(responsive.srcSet){image.srcset=responsive.srcSet;image.sizes=responsive.sizes||''}image.src=src}};
   const tick=(now:number)=>{
    const delta=last?Math.min(now-last,100):0;last=now;
    if(visible&&!document.hidden&&!reduced.matches&&!paused.current&&order.length>1){
@@ -39,7 +40,7 @@ export default function ServiceVisual({service,sequence,resetKey,onSlideChange,l
   return()=>{cancelAnimationFrame(frame);observer.disconnect();reduced.removeEventListener('change',reset);document.removeEventListener('visibilitychange',visibility);showcase?.style.removeProperty('--service-progress')};
  },[service,sequenceKey,resetKey,onSlideChange]);
  return <figure ref={figure} tabIndex={0} aria-label={t('Service slideshow. Focus to pause; select a service to view it.','ภาพบริการ เลือกบริเวณนี้ด้วยแป้นพิมพ์เพื่อหยุดภาพ หรือเลือกบริการเพื่อดูภาพ','服务幻灯片。聚焦此区域可暂停，选择服务可查看对应图片。')} onFocus={()=>{paused.current=true}} onBlur={()=>{paused.current=false}} className="service-visual" data-service={index} data-mode={sequence.length>1?'loop':'single'}>
-  <img className={fading?'is-fading':''} src={`${BASE}/images/services/${images[index]}.webp`} width={1200} height={800} alt={`${t(services[index][0],services[index][1])} — ${t('Service illustration','ภาพประกอบบริการ','服务示意图')}`} loading="lazy"/>
+  <ResponsiveImage className={fading?'is-fading':''} src={`${BASE}/images/services/${images[index]}.webp`} width={1200} height={800} alt={`${t(services[index][0],services[index][1])} — ${t('Service illustration','ภาพประกอบบริการ','服务示意图')}`} loading="lazy"/>
   <figcaption><span>{String(index+1).padStart(2,'0')} / {t(services[index][0],services[index][1])}</span></figcaption>
 
  </figure>;

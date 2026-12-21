@@ -1,152 +1,234 @@
 {
-  "threshold": "2048 pixels on long edge; file dimensions are not a claim of native source detail",
-  "limitations": "User confirmed no higher-resolution source folder. No fabricated project detail. Responsive derivatives may be below 2K.",
+  "threshold": "2048 pixels on longest edge for master assets; responsive derivatives may be smaller",
+  "limitations": "Enhancement improves presentation, not the native capture resolution or factual information absent from original sources. Cursor and QR graphics retain their functional dimensions.",
+  "enhanced_master_count": 47,
   "images": [
     {
       "file": "images/aits-logo-review.webp",
-      "width": 310,
-      "height": 180,
-      "bytes": 12212,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 2048,
+      "height": 1189,
+      "bytes": 323116,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1646,
+        956
+      ],
+      "enhanced": true
     },
     {
       "file": "images/camera-entrance.webp",
-      "width": 1672,
-      "height": 941,
-      "bytes": 201126,
-      "long_edge_at_least_2048": false
+      "width": 2048,
+      "height": 1153,
+      "bytes": 43610,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "enhanced": true
     },
     {
       "file": "images/clients/client-1.webp",
-      "width": 562,
-      "height": 188,
-      "bytes": 7792,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 2048,
+      "height": 685,
+      "bytes": 324824,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        562,
+        188
+      ],
+      "enhanced": true
     },
     {
       "file": "images/clients/client-2.webp",
-      "width": 216,
-      "height": 208,
-      "bytes": 45270,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 2048,
+      "height": 1971,
+      "bytes": 1334066,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        371,
+        357
+      ],
+      "enhanced": true
     },
     {
       "file": "images/clients/client-3.webp",
-      "width": 207,
-      "height": 208,
-      "bytes": 44620,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 2036,
+      "height": 2048,
+      "bytes": 1483470,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        339,
+        341
+      ],
+      "enhanced": true
     },
     {
       "file": "images/clients/client-4.webp",
-      "width": 114,
-      "height": 208,
-      "bytes": 31868,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 1121,
+      "height": 2048,
+      "bytes": 1268952,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        202,
+        369
+      ],
+      "enhanced": true
     },
     {
       "file": "images/clients/client-5.webp",
-      "width": 128,
-      "height": 208,
-      "bytes": 35600,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 1257,
+      "height": 2048,
+      "bytes": 1191946,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        235,
+        383
+      ],
+      "enhanced": true
     },
     {
       "file": "images/clients/client-6.webp",
-      "width": 185,
-      "height": 208,
-      "bytes": 50016,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 1823,
+      "height": 2048,
+      "bytes": 1555778,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        324,
+        364
+      ],
+      "enhanced": true
     },
     {
       "file": "images/clients/client-7.webp",
-      "width": 533,
-      "height": 208,
-      "bytes": 67564,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 2048,
+      "height": 799,
+      "bytes": 457664,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        638,
+        249
+      ],
+      "enhanced": true
     },
     {
       "file": "images/clients/client-8.webp",
-      "width": 184,
-      "height": 208,
-      "bytes": 34702,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 1812,
+      "height": 2048,
+      "bytes": 1357012,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        322,
+        364
+      ],
+      "enhanced": true
     },
     {
       "file": "images/company/about-us.webp",
-      "width": 700,
-      "height": 570,
-      "bytes": 80038,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2023/02/img-about-us.jpg",
-      "source_width": 700,
-      "source_height": 570,
-      "treatment": "Full collage displayed without cropping; higher-resolution original unavailable"
+      "width": 2048,
+      "height": 1668,
+      "bytes": 408430,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        700,
+        570
+      ],
+      "enhanced": true
     },
     {
       "file": "images/company/access-installation.webp",
-      "width": 1478,
-      "height": 1108,
-      "bytes": 92108,
-      "long_edge_at_least_2048": false
+      "width": 2048,
+      "height": 1535,
+      "bytes": 127232,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1478,
+        1108
+      ],
+      "enhanced": true
     },
     {
       "file": "images/company/home-automation.webp",
-      "width": 1200,
-      "height": 630,
-      "bytes": 21534,
-      "long_edge_at_least_2048": false
+      "width": 2048,
+      "height": 1075,
+      "bytes": 67038,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1200,
+        630
+      ],
+      "enhanced": true
     },
     {
       "file": "images/company/security-system.webp",
-      "width": 1200,
-      "height": 630,
-      "bytes": 37946,
-      "long_edge_at_least_2048": false
+      "width": 2048,
+      "height": 1075,
+      "bytes": 122032,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1200,
+        630
+      ],
+      "enhanced": true
     },
     {
       "file": "images/company/solar-equipment.webp",
-      "width": 1200,
-      "height": 630,
-      "bytes": 131718,
-      "long_edge_at_least_2048": false
+      "width": 2048,
+      "height": 1075,
+      "bytes": 393520,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1200,
+        630
+      ],
+      "enhanced": true
     },
     {
       "file": "images/installation-hero-1280.webp",
       "width": 1280,
       "height": 720,
       "bytes": 84054,
-      "long_edge_at_least_2048": false
+      "long_edge_at_least_2048": false,
+      "treatment": "Intentional responsive derivative of the existing 2560px installation hero; original master retained"
     },
     {
       "file": "images/installation-hero-2k.webp",
       "width": 2560,
       "height": 1440,
       "bytes": 163476,
-      "long_edge_at_least_2048": true
+      "long_edge_at_least_2048": true,
+      "treatment": "Existing 2K-or-larger asset retained"
     },
     {
       "file": "images/installation-hero-mobile.webp",
       "width": 800,
       "height": 1200,
       "bytes": 52328,
-      "long_edge_at_least_2048": false
+      "long_edge_at_least_2048": false,
+      "treatment": "Intentional responsive derivative of the existing 2560px installation hero; original master retained"
     },
     {
       "file": "images/installation-hero.jpg",
       "width": 2560,
       "height": 1440,
       "bytes": 409307,
-      "long_edge_at_least_2048": true
+      "long_edge_at_least_2048": true,
+      "treatment": "Existing 2K-or-larger asset retained"
     },
     {
       "file": "images/office.webp",
@@ -154,144 +236,319 @@
       "height": 2160,
       "bytes": 1250750,
       "long_edge_at_least_2048": true,
-      "treatment": "Existing 3840px conceptual office illustration, labeled as illustrative"
+      "treatment": "Existing 2K-or-larger asset retained"
     },
     {
       "file": "images/partners/cp-plus-official-transparent.png",
-      "width": 1057,
-      "height": 166,
-      "bytes": 70916,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 2048,
+      "height": 322,
+      "bytes": 493851,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1057,
+        166
+      ],
+      "enhanced": true
     },
     {
       "file": "images/partners/hiview-official.png",
-      "width": 1024,
-      "height": 264,
-      "bytes": 26992,
-      "long_edge_at_least_2048": false,
-      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+      "width": 2048,
+      "height": 528,
+      "bytes": 244082,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1024,
+        264
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/building-chidlom-1.webp",
-      "width": 1479,
-      "height": 1109,
-      "bytes": 361180,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2024/05/3-1.jpg",
-      "source_width": 1479,
-      "source_height": 1109,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 2048,
+      "height": 1536,
+      "bytes": 563048,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/building-chidlom-2.webp",
+      "width": 1535,
+      "height": 2048,
+      "bytes": 331832,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1108,
+        1478
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/building-lopburi-1.webp",
-      "width": 1479,
-      "height": 1109,
-      "bytes": 62888,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2024/04/3-2.jpg",
-      "source_width": 1479,
-      "source_height": 1109,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 2048,
+      "height": 1536,
+      "bytes": 95886,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/building-lopburi-2.webp",
+      "width": 2048,
+      "height": 1536,
+      "bytes": 197756,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/building-network-1.webp",
-      "width": 1479,
-      "height": 1109,
-      "bytes": 99104,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2024/01/1-2.jpg",
-      "source_width": 1479,
-      "source_height": 1109,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 2048,
+      "height": 1536,
+      "bytes": 124782,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/building-network-2.webp",
+      "width": 2048,
+      "height": 1664,
+      "bytes": 135254,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1259,
+        1023
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/home-cctv-wifi-1.webp",
-      "width": 1477,
-      "height": 1108,
-      "bytes": 111782,
-      "long_edge_at_least_2048": false,
-      "source": "http://aitscctv.com/wp-content/uploads/2026/04/55.jpg",
-      "source_width": 1477,
-      "source_height": 1108,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 2048,
+      "height": 1536,
+      "bytes": 126232,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1477,
+        1108
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/home-cctv-wifi-2.webp",
+      "width": 2048,
+      "height": 1536,
+      "bytes": 188870,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1477,
+        1108
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/home-rama5-1.webp",
-      "width": 1479,
-      "height": 1109,
-      "bytes": 145766,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2024/01/1-7.jpg",
-      "source_width": 1479,
-      "source_height": 1109,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 2048,
+      "height": 1536,
+      "bytes": 175586,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/home-rama5-2.webp",
+      "width": 2048,
+      "height": 1536,
+      "bytes": 703672,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/home-soi44-1.webp",
-      "width": 1479,
-      "height": 1109,
-      "bytes": 179718,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2024/04/4.jpg",
-      "source_width": 1479,
-      "source_height": 1109,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 2048,
+      "height": 1536,
+      "bytes": 264168,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/home-soi44-2.webp",
+      "width": 2048,
+      "height": 1536,
+      "bytes": 332412,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/industrial-factory-1.webp",
-      "width": 1479,
-      "height": 1109,
-      "bytes": 428262,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2024/05/3-3.jpg",
-      "source_width": 1479,
-      "source_height": 1109,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 2048,
+      "height": 1536,
+      "bytes": 581898,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/industrial-factory-2.webp",
+      "width": 2048,
+      "height": 1536,
+      "bytes": 520108,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/industrial-nvr-1.webp",
-      "width": 1479,
-      "height": 1109,
-      "bytes": 481486,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2024/03/3-3.jpg",
-      "source_width": 1479,
-      "source_height": 1109,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 2048,
+      "height": 1536,
+      "bytes": 671548,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/industrial-nvr-2.webp",
+      "width": 2048,
+      "height": 1536,
+      "bytes": 275374,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/office-solard-1.webp",
-      "width": 1109,
-      "height": 1479,
-      "bytes": 143798,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2024/06/1-1.jpg",
-      "source_width": 1109,
-      "source_height": 1479,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 1536,
+      "height": 2048,
+      "bytes": 179828,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1109,
+        1479
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/office-solard-2.webp",
+      "width": 1536,
+      "height": 2048,
+      "bytes": 275710,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1109,
+        1479
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/retail-pt-1.webp",
-      "width": 1479,
-      "height": 1109,
-      "bytes": 184726,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2024/06/1.jpg",
-      "source_width": 1479,
-      "source_height": 1109,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 2048,
+      "height": 1536,
+      "bytes": 250946,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1479,
+        1109
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/retail-pt-2.webp",
+      "width": 1536,
+      "height": 2048,
+      "bytes": 328244,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1109,
+        1479
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/school-classroom-1.webp",
-      "width": 1477,
-      "height": 1108,
-      "bytes": 179684,
-      "long_edge_at_least_2048": false,
-      "source": "https://aitscctv.com/wp-content/uploads/2026/09/2.jpg",
-      "source_width": 1477,
-      "source_height": 1108,
-      "treatment": "Larger authentic original; no generated detail"
+      "width": 2048,
+      "height": 1536,
+      "bytes": 260450,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1477,
+        1108
+      ],
+      "enhanced": true
+    },
+    {
+      "file": "images/projects/school-classroom-2.webp",
+      "width": 2048,
+      "height": 1536,
+      "bytes": 182824,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1477,
+        1108
+      ],
+      "enhanced": true
     },
     {
       "file": "images/projects/school-kasetsart-1.webp",
@@ -299,87 +556,119 @@
       "height": 2560,
       "bytes": 363226,
       "long_edge_at_least_2048": true,
-      "source": "https://aitscctv.com/wp-content/uploads/2025/08/6.jpg",
-      "source_width": 1884,
-      "source_height": 4080,
-      "treatment": "Larger authentic original; no generated detail"
+      "treatment": "Existing 2K-or-larger asset retained"
+    },
+    {
+      "file": "images/projects/school-kasetsart-2.webp",
+      "width": 1681,
+      "height": 2560,
+      "bytes": 356752,
+      "long_edge_at_least_2048": true,
+      "treatment": "Existing 2K-or-larger asset retained"
     },
     {
       "file": "images/services/access-control.webp",
-      "width": 1536,
-      "height": 1024,
-      "bytes": 181606,
-      "long_edge_at_least_2048": false,
-      "source_width": 1536,
-      "source_height": 1024,
-      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+      "width": 2048,
+      "height": 1365,
+      "bytes": 261738,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "enhanced": true
     },
     {
       "file": "images/services/cctv-rental.webp",
-      "width": 1536,
-      "height": 1024,
-      "bytes": 126628,
-      "long_edge_at_least_2048": false,
-      "source_width": 1536,
-      "source_height": 1024,
-      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+      "width": 2048,
+      "height": 1365,
+      "bytes": 166840,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "enhanced": true
     },
     {
       "file": "images/services/cctv.webp",
-      "width": 1536,
-      "height": 1024,
-      "bytes": 92394,
-      "long_edge_at_least_2048": false,
-      "source_width": 1536,
-      "source_height": 1024,
-      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+      "width": 2048,
+      "height": 1365,
+      "bytes": 102598,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "enhanced": true
     },
     {
       "file": "images/services/internet.webp",
-      "width": 1536,
-      "height": 1024,
-      "bytes": 108892,
-      "long_edge_at_least_2048": false,
-      "source_width": 1536,
-      "source_height": 1024,
-      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+      "width": 2048,
+      "height": 1365,
+      "bytes": 100974,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "enhanced": true
     },
     {
       "file": "images/services/network.webp",
-      "width": 1536,
-      "height": 1024,
-      "bytes": 98774,
-      "long_edge_at_least_2048": false,
-      "source_width": 1536,
-      "source_height": 1024,
-      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+      "width": 2048,
+      "height": 1365,
+      "bytes": 137710,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "enhanced": true
     },
     {
       "file": "images/services/smart-home.webp",
-      "width": 1536,
-      "height": 1024,
-      "bytes": 233642,
-      "long_edge_at_least_2048": false,
-      "source_width": 1536,
-      "source_height": 1024,
-      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+      "width": 2048,
+      "height": 1365,
+      "bytes": 312600,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "enhanced": true
     },
     {
       "file": "images/services/solar.webp",
-      "width": 1536,
-      "height": 1024,
-      "bytes": 156892,
-      "long_edge_at_least_2048": false,
-      "source_width": 1536,
-      "source_height": 1024,
-      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+      "width": 2048,
+      "height": 1365,
+      "bytes": 200310,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "enhanced": true
     },
     {
       "file": "images/source/installation-video.webp",
-      "width": 640,
-      "height": 360,
-      "bytes": 25622,
-      "long_edge_at_least_2048": false
+      "width": 2048,
+      "height": 1152,
+      "bytes": 166632,
+      "long_edge_at_least_2048": true,
+      "treatment": "Reviewed local Real-ESRGAN enhancement with fidelity safeguards",
+      "source_dimensions": [
+        640,
+        360
+      ],
+      "enhanced": true
     }
   ]
 }

@@ -12,7 +12,8 @@
     "test:mobile": "node scripts/mobile-functional-test.mjs && node scripts/mobile-motion-test.mjs",
     "test:mobile-visual": "node scripts/mobile-visual-test.mjs",
     "test:fullsite": "python scripts/fullsite-routes.py && node scripts/fullsite-test.mjs && node scripts/fullsite-interactions.mjs",
-    "test:refinements": "node scripts/refinement-test.mjs"
+    "test:refinements": "node scripts/refinement-test.mjs",
+    "test:images": "node scripts/enhancement-test.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

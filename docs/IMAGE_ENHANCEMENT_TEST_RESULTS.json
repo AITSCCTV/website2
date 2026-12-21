@@ -1,0 +1,44 @@
+{
+  "scope": "website2 only",
+  "masters": 47,
+  "responsive_variants": 152,
+  "image_page_viewport_checks": 18,
+  "refinement_page_viewport_checks": 72,
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "local_checks_passed": [
+    "typecheck",
+    "production static export",
+    "image dimensions and responsive derivatives",
+    "image browser checks",
+    "refinements in English, Thai and Chinese",
+    "experience regression",
+    "all five service-category sequences",
+    "camera entrance"
+  ],
+  "browser_errors": [],
+  "visual_review": "Full-source comparisons and detail crops reviewed for every accepted image; protected faces, foam and wall grain rechecked; mobile hero and logos inspected at all five widths plus desktop.",
+  "experience": [
+    "transparent header at top",
+    "fixed glass header after scroll",
+    "reading progress changes and reaches 100%",
+    "no section snapping, parallax or scroll-driven reveals; smooth anchors preserved",
+    "hidden right scrollbar",
+    "brand cursor asset",
+    "nonblocking localized cursor dim",
+    "continuous logo loop",
+    "no visible logo pause control; keyboard focus pauses movement",
+    "reduced-motion alternatives",
+    "segment service fade loop with synchronized red progress and manual restart",
+    "Free quotation CTA and red hover underline",
+    "video-only framed standards media",
+    "OUR CLIENTS and official brand logos",
+    "desktop/mobile screenshots"
+  ]
+}

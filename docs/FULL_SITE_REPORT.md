@@ -74,3 +74,5 @@ See `SITEMAP.md`, `DESIGN_AND_COMPONENTS.md`, `CONTENT_INVENTORY.csv`, `CONTENT_
 Implementation lives in `rebrand/src/content/`, shared site/page components, language-group catch-all routes, `site-routes.ts` and `corporate.css`. Existing landing, project and enquiry components were adapted for shared navigation and internal links. The Pages workflow now gates publication with full-site checks as well as the preserved regression suites. `FILES_CHANGED.txt` lists the exact files in this expansion.
 
 The review deployment remains `/website2/` and noindex. Final production/legal approval is not implied by publishing a review build.
+
+Reviewed local AI super-resolution and responsive image delivery are documented in [IMAGE_ENHANCEMENT.md](IMAGE_ENHANCEMENT.md).

@@ -1,0 +1,717 @@
+{
+  "model": "Real-ESRGAN realesrgan-x4plus, official NCNN Vulkan 20220424 release",
+  "release": "https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0",
+  "release_sha256": "abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d",
+  "model_sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf",
+  "face_reconstruction": false,
+  "threshold": "2048 pixels on longest edge",
+  "notes": "Conservative blend with original pixels; visible small face regions protected from neural reconstruction; original logo alpha resized and lightly edge-sharpened. Rental foam and smart-home wall grain protected from model artifacts. Upscaling does not recover factual detail absent from the source.",
+  "accepted": [
+    {
+      "target": "images/company/about-us.webp",
+      "source_size": [
+        700,
+        570
+      ],
+      "source_sha256": "a2bcc76b2a70a0903840b9a8622ed1b577d747a68631cd2f2a18d8ea75e6e579",
+      "output_size": [
+        2048,
+        1668
+      ],
+      "output_bytes": 408430,
+      "neural_blend": 0.55,
+      "review": "Reviewed collage, clothing, equipment and protected face regions. Original faces retained with mild conventional sharpening."
+    },
+    {
+      "target": "images/company/access-installation.webp",
+      "source_size": [
+        1478,
+        1108
+      ],
+      "source_sha256": "6c10fd6987f9c89f499c602dad4ce5f2c11c4fa300ababfc6a29fe36632e554c",
+      "output_size": [
+        2048,
+        1535
+      ],
+      "output_bytes": 127232,
+      "neural_blend": 0.55,
+      "review": "Reviewed matched-size composition and 1:1 detail crops; sharper edges with preserved framing, equipment and lettering."
+    },
+    {
+      "target": "images/company/home-automation.webp",
+      "source_size": [
+        1200,
+        630
+      ],
+      "source_sha256": "0d197c60a9c269451fc040f2b96a8a2cc2836d5427275408698980fac4f1c256",
+      "output_size": [
+        2048,
+        1075
+      ],
+      "output_bytes": 67038,
+      "neural_blend": 0.55,
+      "review": "Reviewed matched-size composition and 1:1 detail crops; sharper edges with preserved framing, equipment and lettering."
+    },
+    {
+      "target": "images/company/security-system.webp",
+      "source_size": [
+        1200,
+        630
+      ],
+      "source_sha256": "da7efdb2a132cff08c8a05b3c104071ccc24d5b3d980c4f012eaf542118e17fb",
+      "output_size": [
+        2048,
+        1075
+      ],
+      "output_bytes": 122032,
+      "neural_blend": 0.55,
+      "review": "Reviewed matched-size composition and 1:1 detail crops; sharper edges with preserved framing, equipment and lettering."
+    },
+    {
+      "target": "images/company/solar-equipment.webp",
+      "source_size": [
+        1200,
+        630
+      ],
+      "source_sha256": "36ae970d6b3e2b17f8630d043135906b8fcfcf7c4f725010841c27c6d8aa43ca",
+      "output_size": [
+        2048,
+        1075
+      ],
+      "output_bytes": 393520,
+      "neural_blend": 0.55,
+      "review": "Reviewed matched-size composition and 1:1 detail crops; sharper edges with preserved framing, equipment and lettering."
+    },
+    {
+      "target": "images/projects/home-cctv-wifi-1.webp",
+      "source_size": [
+        1477,
+        1108
+      ],
+      "source_sha256": "72bffc34e37b9a21616df9bdd5a2e8f1b844497a822c766cc2ba759661239a19",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 126232,
+      "neural_blend": 0.55,
+      "review": "Reviewed matched-size composition and 1:1 detail crops; sharper edges with preserved framing, equipment and lettering."
+    },
+    {
+      "target": "images/projects/home-cctv-wifi-2.webp",
+      "source_size": [
+        1477,
+        1108
+      ],
+      "source_sha256": "f1b80e6c8c59bde974e472386c1ecb5b0e8b123d31bcdd32e63f44630bfc1cf1",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 188870,
+      "neural_blend": 0.55,
+      "review": "Reviewed matched-size composition and 1:1 detail crops; sharper edges with preserved framing, equipment and lettering."
+    },
+    {
+      "target": "images/projects/home-soi44-1.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "67cb693e2e43b990734aff12dd2458e2236bf39e8e5cb93b7e614a9737db82fe",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 264168,
+      "neural_blend": 0.55,
+      "review": "Compared original and enhanced composition and equipment detail; preserved original framing, cable routes, labels and logo placement."
+    },
+    {
+      "target": "images/projects/home-soi44-2.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "800f59fb7ad6a835d0bf26651570366ec7e255aa23ee4bcb9772c2a2544146a0",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 332412,
+      "neural_blend": 0.55,
+      "review": "Compared original and enhanced composition and equipment detail; preserved original framing, cable routes, labels and logo placement. Protected face regions rechecked against original enlargement."
+    },
+    {
+      "target": "images/projects/home-rama5-1.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "5b05a4e40803fd7da3981dedb4bdf3ce2ac3d81b937cb52f734922ab41cb91db",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 175586,
+      "neural_blend": 0.55,
+      "review": "Compared original and enhanced composition and equipment detail; preserved original framing, cable routes, labels and logo placement."
+    },
+    {
+      "target": "images/projects/home-rama5-2.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "4edf6c2e8d036dfd5c631d01b24f0e2b50c08626e4dd9ba0366a0a7d0eeb179c",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 703672,
+      "neural_blend": 0.55,
+      "review": "Compared original and enhanced composition and equipment detail; preserved original framing, cable routes, labels and logo placement."
+    },
+    {
+      "target": "images/projects/office-solard-1.webp",
+      "source_size": [
+        1109,
+        1479
+      ],
+      "source_sha256": "e2c164c2c75e3fd512437036d9a956e0f92c51a5506043294bf704e5415dc6e4",
+      "output_size": [
+        1536,
+        2048
+      ],
+      "output_bytes": 179828,
+      "neural_blend": 0.55,
+      "review": "Compared original and enhanced composition and equipment detail; preserved original framing, cable routes, labels and logo placement."
+    },
+    {
+      "target": "images/projects/office-solard-2.webp",
+      "source_size": [
+        1109,
+        1479
+      ],
+      "source_sha256": "345cac223c9084882a38a1bad96dacb791caa5df39bf7d6461039b9926fd9296",
+      "output_size": [
+        1536,
+        2048
+      ],
+      "output_bytes": 275710,
+      "neural_blend": 0.55,
+      "review": "Reviewed full composition and 1:1 crops: camera positions, cable labels, brand lettering and site details retained, with cleaner edges."
+    },
+    {
+      "target": "images/projects/retail-pt-1.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "10064b22ae5ac5e84f3e9df89933783ac89725a6f4816328866d4c3895c81726",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 250946,
+      "neural_blend": 0.55,
+      "review": "Reviewed full composition and 1:1 crops: camera positions, cable labels, brand lettering and site details retained, with cleaner edges."
+    },
+    {
+      "target": "images/projects/retail-pt-2.webp",
+      "source_size": [
+        1109,
+        1479
+      ],
+      "source_sha256": "7d966978e5a0cea746e63d0df924f5d1a78dd2f25529c928e324bcbd2426d8c6",
+      "output_size": [
+        1536,
+        2048
+      ],
+      "output_bytes": 328244,
+      "neural_blend": 0.55,
+      "review": "Reviewed full composition and 1:1 crops: camera positions, cable labels, brand lettering and site details retained, with cleaner edges."
+    },
+    {
+      "target": "images/projects/school-classroom-1.webp",
+      "source_size": [
+        1477,
+        1108
+      ],
+      "source_sha256": "5f2ded377c73658800c0c1fa2609966ba76d70a6614089f4d66529579d3424dd",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 260450,
+      "neural_blend": 0.55,
+      "review": "Reviewed full composition and 1:1 crops: camera positions, cable labels, brand lettering and site details retained, with cleaner edges. Protected face regions rechecked against original enlargement."
+    },
+    {
+      "target": "images/projects/school-classroom-2.webp",
+      "source_size": [
+        1477,
+        1108
+      ],
+      "source_sha256": "d8902112a9b132c3ca198a164f4685e96db2a8a37f67ce871e70637eb4fd241d",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 182824,
+      "neural_blend": 0.55,
+      "review": "Reviewed matched-size and 1:1 comparisons; signage, labels, perforation patterns, cable routing and structural framing retained."
+    },
+    {
+      "target": "images/projects/building-chidlom-1.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "14eb751f68dbabf5f0d33c456908a6c9ac7194406dd60d5243b22ef642914434",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 563048,
+      "neural_blend": 0.55,
+      "review": "Reviewed matched-size and 1:1 comparisons; signage, labels, perforation patterns, cable routing and structural framing retained."
+    },
+    {
+      "target": "images/projects/building-chidlom-2.webp",
+      "source_size": [
+        1108,
+        1478
+      ],
+      "source_sha256": "63edf39464aeb1ef01e372f161a0b2253c2d1cf67633c6aa08328fc3540b8ca9",
+      "output_size": [
+        1535,
+        2048
+      ],
+      "output_bytes": 331832,
+      "neural_blend": 0.55,
+      "review": "Reviewed matched-size and 1:1 comparisons; signage, labels, perforation patterns, cable routing and structural framing retained."
+    },
+    {
+      "target": "images/projects/building-network-1.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "cccbb8c99b93e0e73ad85e1976af095c1a4d51dda2a985af15e7a723df7cc51a",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 124782,
+      "neural_blend": 0.55,
+      "review": "Reviewed matched-size and 1:1 comparisons; signage, labels, perforation patterns, cable routing and structural framing retained."
+    },
+    {
+      "target": "images/projects/building-network-2.webp",
+      "source_size": [
+        1259,
+        1023
+      ],
+      "source_sha256": "785bbabe08feb6db3bae70b7b328fe1cf209f3ed68a4025a263c0205e5cf9494",
+      "output_size": [
+        2048,
+        1664
+      ],
+      "output_bytes": 135254,
+      "neural_blend": 0.55,
+      "review": "Reviewed full composition and detail crops; ceiling ducts, brackets, cables, ladders and glazing remain aligned with source."
+    },
+    {
+      "target": "images/projects/building-lopburi-1.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "004a2d85f71c5166017e4aa875e9c952def150be8c4a98194adbc7800a42b095",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 95886,
+      "neural_blend": 0.55,
+      "review": "Reviewed full composition and detail crops; ceiling ducts, brackets, cables, ladders and glazing remain aligned with source."
+    },
+    {
+      "target": "images/projects/building-lopburi-2.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "2f723a957295adb8e735a51031db33d63c039c85e56a95ba1b4eed413cbc23be",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 197756,
+      "neural_blend": 0.55,
+      "review": "Reviewed full composition and detail crops; ceiling ducts, brackets, cables, ladders and glazing remain aligned with source. Protected face regions rechecked against original enlargement."
+    },
+    {
+      "target": "images/projects/industrial-nvr-1.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "d9ebc01454c5e4897f42f822d6a6261c80994be4914c5f7f08070847852a25e3",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 671548,
+      "neural_blend": 0.55,
+      "review": "Reviewed full frame and output-pixel crops; board components, connector count, cable paths, equipment marks and factory structure retained."
+    },
+    {
+      "target": "images/projects/industrial-nvr-2.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "181cf880a531d683390835d2648254e14c6d6c8d14a16c242014f47a4a5d5818",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 275374,
+      "neural_blend": 0.55,
+      "review": "Reviewed full frame and output-pixel crops; board components, connector count, cable paths, equipment marks and factory structure retained."
+    },
+    {
+      "target": "images/projects/industrial-factory-1.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "8b4e16b71e19aad0bf00a104e2a3b2b6aa3ec3d73227a173f4e5f7a0d0267a9e",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 581898,
+      "neural_blend": 0.55,
+      "review": "Reviewed full frame and output-pixel crops; board components, connector count, cable paths, equipment marks and factory structure retained."
+    },
+    {
+      "target": "images/projects/industrial-factory-2.webp",
+      "source_size": [
+        1479,
+        1109
+      ],
+      "source_sha256": "7b756ec09735ef57d3275d5724afd1c0a0948ffd19edfb509b27f5d9474acc95",
+      "output_size": [
+        2048,
+        1536
+      ],
+      "output_bytes": 520108,
+      "neural_blend": 0.55,
+      "review": "Reviewed full frame and output-pixel crops; board components, connector count, cable paths, equipment marks and factory structure retained. Protected face regions rechecked against original enlargement."
+    },
+    {
+      "target": "images/services/access-control.webp",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "36293d82cee8f154a5b27b34caa2bd49908beb182e2c37c9ca07290fd0ccef0a",
+      "output_size": [
+        2048,
+        1365
+      ],
+      "output_bytes": 261738,
+      "neural_blend": 0.55,
+      "review": "Reviewed original and final output at complete-image and detail scales. Equipment geometry, visible lettering, colour and framing retained; sharper edges verified."
+    },
+    {
+      "target": "images/services/cctv-rental.webp",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "e9035e5e8b9ead5ce3baff3160b7f4467a67f93b511d0e3d8c7c8ea912ccde76",
+      "output_size": [
+        2048,
+        1365
+      ],
+      "output_bytes": 166840,
+      "neural_blend": 0.55,
+      "review": "Reviewed original and final output at complete-image and detail scales. Equipment geometry, visible lettering, colour and framing retained; sharper edges verified. Model foam artifact rejected; original foam texture restored and rechecked."
+    },
+    {
+      "target": "images/services/cctv.webp",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "5e26f90e4cdc8559736611fd6c78c2db7e27f5f938308359c2adcefef08c14d6",
+      "output_size": [
+        2048,
+        1365
+      ],
+      "output_bytes": 102598,
+      "neural_blend": 0.55,
+      "review": "Reviewed original and final output at complete-image and detail scales. Equipment geometry, visible lettering, colour and framing retained; sharper edges verified."
+    },
+    {
+      "target": "images/services/internet.webp",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "1b531ee207b50ad627c6f02d8c306a11fa8d353d850ee21802c475b93be4cb3b",
+      "output_size": [
+        2048,
+        1365
+      ],
+      "output_bytes": 100974,
+      "neural_blend": 0.55,
+      "review": "Reviewed original and final output at complete-image and detail scales. Equipment geometry, visible lettering, colour and framing retained; sharper edges verified."
+    },
+    {
+      "target": "images/services/network.webp",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "5262c2ba88f939295037a0a344a3e9ab2b8ab0b586746e1deba6c9a49a6f3ee4",
+      "output_size": [
+        2048,
+        1365
+      ],
+      "output_bytes": 137710,
+      "neural_blend": 0.55,
+      "review": "Reviewed original and final output at complete-image and detail scales. Equipment geometry, visible lettering, colour and framing retained; sharper edges verified."
+    },
+    {
+      "target": "images/services/smart-home.webp",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "88808d899cf19419c71d44bcd0bcd317174b92f03e98f07b2eaa1ffed173b4e2",
+      "output_size": [
+        2048,
+        1365
+      ],
+      "output_bytes": 312600,
+      "neural_blend": 0.55,
+      "review": "Reviewed original and final output at complete-image and detail scales. Equipment geometry, visible lettering, colour and framing retained; sharper edges verified. Model wall patches rejected; original matte wall grain restored and rechecked."
+    },
+    {
+      "target": "images/services/solar.webp",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "4cf759b9d81d6d1f90394797a277c96d3e8a3525d5b351857a5e488f45083f45",
+      "output_size": [
+        2048,
+        1365
+      ],
+      "output_bytes": 200310,
+      "neural_blend": 0.55,
+      "review": "Reviewed original and final output at complete-image and detail scales. Equipment geometry, visible lettering, colour and framing retained; sharper edges verified."
+    },
+    {
+      "target": "images/camera-entrance.webp",
+      "source_size": [
+        1672,
+        941
+      ],
+      "source_sha256": "21f82a571280c059628e186e56e6adb1d24c34c02c1c4a2eacbe05ec763b5156",
+      "output_size": [
+        2048,
+        1153
+      ],
+      "output_bytes": 43610,
+      "neural_blend": 0.75,
+      "review": "Reviewed original and final output at complete-image and detail scales. Equipment geometry, visible lettering, colour and framing retained; sharper edges verified."
+    },
+    {
+      "target": "images/source/installation-video.webp",
+      "source_size": [
+        640,
+        360
+      ],
+      "source_sha256": "f78a25cb6bc5195074bb2a22581bc3bcc5365fda46cc6f8a8fdf28daf0c18c71",
+      "output_size": [
+        2048,
+        1152
+      ],
+      "output_bytes": 166632,
+      "neural_blend": 0.55,
+      "review": "Reviewed original and final output at complete-image and detail scales. Equipment geometry, visible lettering, colour and framing retained; sharper edges verified. Protected face regions rechecked against original enlargement."
+    },
+    {
+      "target": "images/clients/client-1.webp",
+      "source_size": [
+        562,
+        188
+      ],
+      "source_sha256": "b6eaee6fbff641def6bf35770e1f24e42d72733716c0c5535ebc04dbb647b08e",
+      "output_size": [
+        2048,
+        685
+      ],
+      "output_bytes": 324824,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    },
+    {
+      "target": "images/clients/client-2.webp",
+      "source_size": [
+        371,
+        357
+      ],
+      "source_sha256": "d2fd75611bc380b5abdd12baa2e3ca70cd49af0d6731509d97a4275e2fb6c7e6",
+      "output_size": [
+        2048,
+        1971
+      ],
+      "output_bytes": 1334066,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    },
+    {
+      "target": "images/clients/client-3.webp",
+      "source_size": [
+        339,
+        341
+      ],
+      "source_sha256": "5157b2a3ec19d3a7f459d86851aca245d0ff0b0323875f4644c0f9d90d66fc0c",
+      "output_size": [
+        2036,
+        2048
+      ],
+      "output_bytes": 1483470,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    },
+    {
+      "target": "images/clients/client-4.webp",
+      "source_size": [
+        202,
+        369
+      ],
+      "source_sha256": "a8249e365413abbbdd2aad052bd9ef465c1153c7672216cdb1cd5dd98d80f02b",
+      "output_size": [
+        1121,
+        2048
+      ],
+      "output_bytes": 1268952,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    },
+    {
+      "target": "images/clients/client-5.webp",
+      "source_size": [
+        235,
+        383
+      ],
+      "source_sha256": "a091c4ad580b4c048c2a29043e8848980c3b176ab7227c68f41fc097b73e679e",
+      "output_size": [
+        1257,
+        2048
+      ],
+      "output_bytes": 1191946,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    },
+    {
+      "target": "images/clients/client-6.webp",
+      "source_size": [
+        324,
+        364
+      ],
+      "source_sha256": "c128129597b701f92ebd3b35aca2a79d717d2401a81deb30d336f2781cbd7f56",
+      "output_size": [
+        1823,
+        2048
+      ],
+      "output_bytes": 1555778,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    },
+    {
+      "target": "images/clients/client-7.webp",
+      "source_size": [
+        638,
+        249
+      ],
+      "source_sha256": "1fb726f5a8eb02d34af476b5df0275324bd65e72c86620c12899cd19ac744716",
+      "output_size": [
+        2048,
+        799
+      ],
+      "output_bytes": 457664,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    },
+    {
+      "target": "images/clients/client-8.webp",
+      "source_size": [
+        322,
+        364
+      ],
+      "source_sha256": "6a26db63ac01893af84cce5430d50933d8b60a76a21386e2cff9f6e687b30f2d",
+      "output_size": [
+        1812,
+        2048
+      ],
+      "output_bytes": 1357012,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    },
+    {
+      "target": "images/partners/cp-plus-official-transparent.png",
+      "source_size": [
+        1057,
+        166
+      ],
+      "source_sha256": "8b65a93bd343c7f467e92ffcb9fd3faa8099270cc006aaaa32fd73caa1890f9e",
+      "output_size": [
+        2048,
+        322
+      ],
+      "output_bytes": 493851,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    },
+    {
+      "target": "images/partners/hiview-official.png",
+      "source_size": [
+        1024,
+        264
+      ],
+      "source_sha256": "e71983a478183031fe06e6a680ed0c718605d0d0762f7205a867a0ba8d14d809",
+      "output_size": [
+        2048,
+        528
+      ],
+      "output_bytes": 244082,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    },
+    {
+      "target": "images/aits-logo-review.webp",
+      "source_size": [
+        1646,
+        956
+      ],
+      "source_sha256": "0901ccefdacb63e50567b5a7e4a7617c682c6e81d8cdc9f8df48e8cd29393d6a",
+      "output_size": [
+        2048,
+        1189
+      ],
+      "output_bytes": 323116,
+      "neural_blend": 0.3,
+      "review": "Reviewed symbol, lettering and transparency against original; conservative colour enhancement and lightly sharpened original alpha retain the mark."
+    }
+  ],
+  "not_accepted": []
+}
