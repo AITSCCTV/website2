@@ -21,5 +21,7 @@
   "desktop_keyboard_and_language_checks": "passed at 901, 1024, 1440 in all three languages",
   "mobile_motion_and_landscape_checks": "passed at all five mobile widths",
   "map": "Company pin visually verified in live Google Maps iframe",
-  "image_requirement": "Partially blocked by unavailable high-resolution originals; see IMAGE_QUALITY_AUDIT.json"
+  "image_requirement": "Partially blocked by unavailable high-resolution originals; see IMAGE_QUALITY_AUDIT.json",
+  "ci_fullsite_checks_before_publication": 220,
+  "ci_first_run_issue": "Legacy experience test expected old full-row pseudo-element underline; updated to assert the requested text-only 3px red underline."
 }

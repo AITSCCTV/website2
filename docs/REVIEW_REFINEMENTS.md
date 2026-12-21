@@ -30,7 +30,7 @@ See [the image audit](IMAGE_QUALITY_AUDIT.json) for stored dimensions, source di
 - All 153 exported routes: HTTP, internal destinations, images, metadata and equivalent-language links.
 - 72 targeted page/viewport checks: About, Contact, Blog and Offices & Retail in all three languages at 320, 375, 390, 430, 768 and 1440px. Includes dropdown hover clearance, pointer movement, mobile menu, checkbox alignment/selection, full collage framing, logo heights, Blog links/dates and office-image dimensions.
 - Broader responsive and accessibility regression: eight affected templates, English at all five requested mobile widths plus desktop, Thai and Chinese at 390/768px.
-- Existing desktop keyboard navigation, nested-route entrance and all-five-width motion/landscape checks.
+- Existing desktop keyboard navigation, nested-route entrance and all-five-width motion/landscape checks. GitHub also passed all 220 established full-site responsive checks. The legacy underline assertion was updated to verify the new text-only 3px underline.
 - Browser screenshots inspected for desktop/mobile collage, logos, contact layout, office hero and Blog. Google Maps rendered the company's office pin successfully in a real browser iframe.
 - No enquiries sent. Quotation delivery remains the previously approved local draft, Google Form and LINE flow. No new CRM or credentials.
 

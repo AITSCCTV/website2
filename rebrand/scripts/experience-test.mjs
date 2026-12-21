@@ -24,8 +24,9 @@ assert.equal(await page.locator('.cursor-dim').evaluate(e=>getComputedStyle(e).w
 assert.match(await page.locator('.cursor-dim').evaluate(e=>getComputedStyle(e).backgroundImage),/200, 16, 46/);
 const navBox=await page.locator('#main-navigation').boundingBox();assert.ok(Math.abs(navBox.x+navBox.width/2-720)<2);
 await page.locator('#main-navigation a').first().hover();await page.waitForTimeout(250);
-assert.equal(await page.locator('#main-navigation a').first().evaluate(e=>getComputedStyle(e,'::after').transform),'matrix(1, 0, 0, 1, 0, 0)');
-assert.equal(await page.locator('#main-navigation a').first().evaluate(e=>getComputedStyle(e,'::after').backgroundColor),'rgb(200, 16, 46)');
+assert.equal(await page.locator('#main-navigation a span').first().evaluate(e=>getComputedStyle(e).backgroundSize),'100% 3px');
+assert.equal(await page.locator('#main-navigation a').first().evaluate(e=>getComputedStyle(e,'::after').display),'none');
+assert.match(await page.locator('#main-navigation a span').first().evaluate(e=>getComputedStyle(e).backgroundImage),/200, 16, 46/);
 assert.equal(await page.locator('.header-quote').innerText(),'Get a Free Quote');
 assert.equal(await page.locator('.hero .asset-label').count(),0);
 await page.screenshot({path:'qa/refined-en-desktop.png'});
