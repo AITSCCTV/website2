@@ -1,5 +1,7 @@
 # Website2 full-site implementation report
 
+Latest review changes: [Navigation, imagery, contact and Blog refinements](REVIEW_REFINEMENTS.md). The site now has 153 localized pages. The implementation report below records the preceding full-site expansion.
+
 The existing landing page has been extended into 48 destinations in Thai, English and Simplified Chinese: **144 static pages**, including the three preserved homepages. Work is confined to website2. The official company website, root legacy application, technician system and production domain are unchanged.
 
 ## Implemented scope

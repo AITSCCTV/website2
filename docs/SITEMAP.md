@@ -1,6 +1,6 @@
 # Final website2 sitemap
 
-48 page destinations × Thai, English and Simplified Chinese = 144 localized pages. Thai is unprefixed; equivalent pages use `/en/` and `/zh/`. All paths below are relative to `/website2/`.
+51 page destinations × Thai, English and Simplified Chinese = 153 localized pages. Thai is unprefixed; equivalent pages use `/en/` and `/zh/`. All paths below are relative to `/website2/`.
 
 | Thai path | English path | Chinese path |
 | --- | --- | --- |
@@ -54,3 +54,11 @@
 | `/standards/` | `/en/standards/` | `/zh/standards/` |
 
 Machine-readable sitemap: `/website2/sitemap.xml`. All pages remain noindex for review.
+
+## Blog additions
+
+| Thai path | English path | Chinese path |
+| --- | --- | --- |
+| `/blog/` | `/en/blog/` | `/zh/blog/` |
+| `/blog/wifi-5-and-5ghz/` | `/en/blog/wifi-5-and-5ghz/` | `/zh/blog/wifi-5-and-5ghz/` |
+| `/blog/outdoor-cctv-selection/` | `/en/blog/outdoor-cctv-selection/` | `/zh/blog/outdoor-cctv-selection/` |

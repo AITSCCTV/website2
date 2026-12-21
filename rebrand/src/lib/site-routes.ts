@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import {labels,c,serviceData,industries,link,type Copy} from '@/content/site';
 import {articles} from '@/content/articles';
+import {blogPosts} from '@/content/blog';
 import projects from '@/locales/projects.json';
 import type {Language} from './i18n';
 export type SiteRoute={path:string;title:Copy;description:Copy;kind:string;id?:string};
@@ -14,6 +15,8 @@ export const routes:SiteRoute[]=[
  ...projects.map(p=>({path:'projects/'+p.id,title:c(p.en.title,p.th.title,p.zh.title),description:c(p.en.summary,p.th.summary,p.zh.summary),kind:'project',id:p.id})),
  simple('about','about',c('More than 20 years of integrated technology and installation experience. Let AITS Set the Standard.','ประสบการณ์กว่า 20 ปี ด้านเทคโนโลยีและงานติดตั้งแบบบูรณาการ Let AITS Set the Standard.','逾20年的集成技术与安装经验。让AITS为您树立品质标准。')),
  simple('standards','standards',c('Accountability from consultation and design through installation, inspection and after-sales support.','รับผิดชอบตั้งแต่ให้คำปรึกษา ออกแบบ ติดตั้ง ตรวจคุณภาพ จนถึงดูแลหลังส่งมอบ','从咨询、设计到安装、检查及售后支持，全程落实责任。')),
+ simple('blog','blog',c('Updates and practical advice from AITSCCTV.','ข่าวสารและคำแนะนำจาก AITSCCTV','AITSCCTV动态与实用建议。')),
+ ...blogPosts.map(a=>({path:'blog/'+a.id,title:a.title,description:a.intro,kind:'blog-post',id:a.id})),
  simple('resources','resources',c('Practical planning guides, installation videos and support information.','คู่มือวางแผนระบบ วิดีโองานติดตั้ง และข้อมูลการดูแล','实用规划指南、安装视频与支持信息。')),
  simple('resources/articles','articles',c('Understand the installation decisions that shape your CCTV, network and connected systems.','เข้าใจการตัดสินใจที่สำคัญต่อกล้อง เครือข่าย และระบบที่เชื่อมต่อ','了解影响监控、网络及互联系统的安装决策。')),
  ...articles.map(a=>({path:'resources/articles/'+a.id,title:a.title,description:a.intro,kind:'article',id:a.id})),
@@ -29,7 +32,7 @@ export const findRoute=(path:string)=>routes.find(r=>r.path===path);
 export const absolute=(language:Language,path='')=>'https://aitscctv.github.io'+link(language,path);
 export function metadataFor(route:SiteRoute,language:Language):Metadata{
  const title=`${route.title[language]} | AITSCCTV`,description=(route.path.startsWith('legal/')?route.title[language]+'. ':'')+route.description[language],url=absolute(language,route.path);
- return {title,description,robots:{index:false,follow:true},alternates:{canonical:url,languages:{th:absolute('th',route.path),en:absolute('en',route.path),'zh-Hans':absolute('zh',route.path),'x-default':absolute('th',route.path)}},openGraph:{title,description,url,type:route.kind==='article'?'article':'website',locale:{th:'th_TH',en:'en_US',zh:'zh_CN'}[language],images:[{url:'https://aitscctv.github.io/website2/images/installation-hero-1280.webp',width:1280,height:720}]}};
+ return {title,description,robots:{index:false,follow:true},alternates:{canonical:url,languages:{th:absolute('th',route.path),en:absolute('en',route.path),'zh-Hans':absolute('zh',route.path),'x-default':absolute('th',route.path)}},openGraph:{title,description,url,type:['article','blog-post'].includes(route.kind)?'article':'website',locale:{th:'th_TH',en:'en_US',zh:'zh_CN'}[language],images:[{url:'https://aitscctv.github.io/website2/images/installation-hero-1280.webp',width:1280,height:720}]}};
 }
 export function structuredData(route:SiteRoute,language:Language){
  const organization={'@type':'Organization','@id':'https://aitscctv.github.io/website2/#organization',name:'A.I.T.S. Company Limited',url:absolute(language),logo:'https://aitscctv.github.io/website2/images/aits-logo-review.webp',telephone:'+66-2-878-2951',email:'info@aitscctv.com',address:{'@type':'PostalAddress',streetAddress:'570 Charoen Nakhon Road, Bukkhalo, Thon Buri',addressLocality:'Bangkok',postalCode:'10600',addressCountry:'TH'}},pieces=route.path.split('/').filter(Boolean);
@@ -37,7 +40,7 @@ export function structuredData(route:SiteRoute,language:Language){
  if(pieces[0]==='legal')crumbs.splice(1,1);
  const graph:object[]=[organization,{'@type':'BreadcrumbList',itemListElement:crumbs.map((x,i)=>({'@type':'ListItem',position:i+1,...x}))}];
  if(route.kind==='service')graph.push({'@type':'Service',name:route.title[language],description:route.description[language],url:absolute(language,route.path),provider:{'@id':organization['@id']},areaServed:{'@type':'Country',name:'Thailand'}});
- if(route.kind==='article')graph.push({'@type':'Article',headline:route.title[language],description:route.description[language],inLanguage:language==='zh'?'zh-Hans':language,mainEntityOfPage:absolute(language,route.path),author:{'@id':organization['@id']},publisher:{'@id':organization['@id']}});
+ if(['article','blog-post'].includes(route.kind))graph.push({'@type':'Article',headline:route.title[language],description:route.description[language],inLanguage:language==='zh'?'zh-Hans':language,mainEntityOfPage:absolute(language,route.path),author:{'@id':organization['@id']},publisher:{'@id':organization['@id']}});
  return {'@context':'https://schema.org','@graph':graph};
 }
 

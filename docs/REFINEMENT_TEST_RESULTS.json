@@ -1,0 +1,25 @@
+{
+  "build": "passed",
+  "exported_routes": 153,
+  "refinement_checks": 72,
+  "responsive_template_checks": 80,
+  "languages": [
+    "th",
+    "en",
+    "zh"
+  ],
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "page_errors": [],
+  "axe_violations": 0,
+  "desktop_keyboard_and_language_checks": "passed at 901, 1024, 1440 in all three languages",
+  "mobile_motion_and_landscape_checks": "passed at all five mobile widths",
+  "map": "Company pin visually verified in live Google Maps iframe",
+  "image_requirement": "Partially blocked by unavailable high-resolution originals; see IMAGE_QUALITY_AUDIT.json"
+}

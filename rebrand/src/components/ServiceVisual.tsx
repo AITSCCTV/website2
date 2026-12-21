@@ -9,7 +9,6 @@ export default function ServiceVisual({service,sequence,resetKey,onSlideChange,l
  const t=translate(language);
  const [index,setIndex]=useState(sequence[0]),[fading,setFading]=useState(false);
  const figure=useRef<HTMLElement>(null),paused=useRef(false);
- const [isPaused,setPaused]=useState(false);
  const sequenceKey=sequence.join(',');
  useEffect(()=>{
   const order=sequenceKey.split(',').map(Number),reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,12 +35,12 @@ export default function ServiceVisual({service,sequence,resetKey,onSlideChange,l
    frame=requestAnimationFrame(tick);
   };
   const visibility=()=>{last=0};
-  paused.current=false;setPaused(false);reset();frame=requestAnimationFrame(tick);reduced.addEventListener('change',reset);document.addEventListener('visibilitychange',visibility);
+  paused.current=false;reset();frame=requestAnimationFrame(tick);reduced.addEventListener('change',reset);document.addEventListener('visibilitychange',visibility);
   return()=>{cancelAnimationFrame(frame);observer.disconnect();reduced.removeEventListener('change',reset);document.removeEventListener('visibilitychange',visibility);showcase?.style.removeProperty('--service-progress')};
  },[service,sequenceKey,resetKey,onSlideChange]);
- return <figure ref={figure} className="service-visual" data-service={index} data-mode={sequence.length>1?'loop':'single'}>
+ return <figure ref={figure} tabIndex={0} aria-label={t('Service slideshow. Focus to pause; select a service to view it.','ภาพบริการ เลือกบริเวณนี้ด้วยแป้นพิมพ์เพื่อหยุดภาพ หรือเลือกบริการเพื่อดูภาพ','服务幻灯片。聚焦此区域可暂停，选择服务可查看对应图片。')} onFocus={()=>{paused.current=true}} onBlur={()=>{paused.current=false}} className="service-visual" data-service={index} data-mode={sequence.length>1?'loop':'single'}>
   <img className={fading?'is-fading':''} src={`${BASE}/images/services/${images[index]}.webp`} width={1200} height={800} alt={`${t(services[index][0],services[index][1])} — ${t('Service illustration','ภาพประกอบบริการ','服务示意图')}`} loading="lazy"/>
   <figcaption><span>{String(index+1).padStart(2,'0')} / {t(services[index][0],services[index][1])}</span></figcaption>
-  <button type="button" className="service-pause" aria-pressed={isPaused} aria-label={isPaused?t('Play slideshow','เล่นภาพอัตโนมัติ','播放幻灯片'):t('Pause slideshow','หยุดภาพอัตโนมัติ','暂停幻灯片')} title={isPaused?t('Play slideshow','เล่นภาพอัตโนมัติ','播放幻灯片'):t('Pause slideshow','หยุดภาพอัตโนมัติ','暂停幻灯片')} onClick={()=>{paused.current=!paused.current;setPaused(paused.current)}}><span aria-hidden="true">{isPaused?'▷':'Ⅱ'}</span></button>
+
  </figure>;
 }

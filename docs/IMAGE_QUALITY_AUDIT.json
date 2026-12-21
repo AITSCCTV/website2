@@ -1,0 +1,385 @@
+{
+  "threshold": "2048 pixels on long edge; file dimensions are not a claim of native source detail",
+  "limitations": "User confirmed no higher-resolution source folder. No fabricated project detail. Responsive derivatives may be below 2K.",
+  "images": [
+    {
+      "file": "images/aits-logo-review.webp",
+      "width": 310,
+      "height": 180,
+      "bytes": 12212,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/camera-entrance.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 201126,
+      "long_edge_at_least_2048": false
+    },
+    {
+      "file": "images/clients/client-1.webp",
+      "width": 562,
+      "height": 188,
+      "bytes": 7792,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/clients/client-2.webp",
+      "width": 216,
+      "height": 208,
+      "bytes": 45270,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/clients/client-3.webp",
+      "width": 207,
+      "height": 208,
+      "bytes": 44620,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/clients/client-4.webp",
+      "width": 114,
+      "height": 208,
+      "bytes": 31868,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/clients/client-5.webp",
+      "width": 128,
+      "height": 208,
+      "bytes": 35600,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/clients/client-6.webp",
+      "width": 185,
+      "height": 208,
+      "bytes": 50016,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/clients/client-7.webp",
+      "width": 533,
+      "height": 208,
+      "bytes": 67564,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/clients/client-8.webp",
+      "width": 184,
+      "height": 208,
+      "bytes": 34702,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/company/about-us.webp",
+      "width": 700,
+      "height": 570,
+      "bytes": 80038,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2023/02/img-about-us.jpg",
+      "source_width": 700,
+      "source_height": 570,
+      "treatment": "Full collage displayed without cropping; higher-resolution original unavailable"
+    },
+    {
+      "file": "images/company/access-installation.webp",
+      "width": 1478,
+      "height": 1108,
+      "bytes": 92108,
+      "long_edge_at_least_2048": false
+    },
+    {
+      "file": "images/company/home-automation.webp",
+      "width": 1200,
+      "height": 630,
+      "bytes": 21534,
+      "long_edge_at_least_2048": false
+    },
+    {
+      "file": "images/company/security-system.webp",
+      "width": 1200,
+      "height": 630,
+      "bytes": 37946,
+      "long_edge_at_least_2048": false
+    },
+    {
+      "file": "images/company/solar-equipment.webp",
+      "width": 1200,
+      "height": 630,
+      "bytes": 131718,
+      "long_edge_at_least_2048": false
+    },
+    {
+      "file": "images/installation-hero-1280.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 84054,
+      "long_edge_at_least_2048": false
+    },
+    {
+      "file": "images/installation-hero-2k.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 163476,
+      "long_edge_at_least_2048": true
+    },
+    {
+      "file": "images/installation-hero-mobile.webp",
+      "width": 800,
+      "height": 1200,
+      "bytes": 52328,
+      "long_edge_at_least_2048": false
+    },
+    {
+      "file": "images/installation-hero.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 409307,
+      "long_edge_at_least_2048": true
+    },
+    {
+      "file": "images/office.webp",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1250750,
+      "long_edge_at_least_2048": true,
+      "treatment": "Existing 3840px conceptual office illustration, labeled as illustrative"
+    },
+    {
+      "file": "images/partners/cp-plus-official-transparent.png",
+      "width": 1057,
+      "height": 166,
+      "bytes": 70916,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/partners/hiview-official.png",
+      "width": 1024,
+      "height": 264,
+      "bytes": 26992,
+      "long_edge_at_least_2048": false,
+      "treatment": "Official mark retained; displayed small. High-resolution/vector masters needed to satisfy literal 2K requirement"
+    },
+    {
+      "file": "images/projects/building-chidlom-1.webp",
+      "width": 1479,
+      "height": 1109,
+      "bytes": 361180,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2024/05/3-1.jpg",
+      "source_width": 1479,
+      "source_height": 1109,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/building-lopburi-1.webp",
+      "width": 1479,
+      "height": 1109,
+      "bytes": 62888,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2024/04/3-2.jpg",
+      "source_width": 1479,
+      "source_height": 1109,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/building-network-1.webp",
+      "width": 1479,
+      "height": 1109,
+      "bytes": 99104,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2024/01/1-2.jpg",
+      "source_width": 1479,
+      "source_height": 1109,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/home-cctv-wifi-1.webp",
+      "width": 1477,
+      "height": 1108,
+      "bytes": 111782,
+      "long_edge_at_least_2048": false,
+      "source": "http://aitscctv.com/wp-content/uploads/2026/04/55.jpg",
+      "source_width": 1477,
+      "source_height": 1108,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/home-rama5-1.webp",
+      "width": 1479,
+      "height": 1109,
+      "bytes": 145766,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2024/01/1-7.jpg",
+      "source_width": 1479,
+      "source_height": 1109,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/home-soi44-1.webp",
+      "width": 1479,
+      "height": 1109,
+      "bytes": 179718,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2024/04/4.jpg",
+      "source_width": 1479,
+      "source_height": 1109,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/industrial-factory-1.webp",
+      "width": 1479,
+      "height": 1109,
+      "bytes": 428262,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2024/05/3-3.jpg",
+      "source_width": 1479,
+      "source_height": 1109,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/industrial-nvr-1.webp",
+      "width": 1479,
+      "height": 1109,
+      "bytes": 481486,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2024/03/3-3.jpg",
+      "source_width": 1479,
+      "source_height": 1109,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/office-solard-1.webp",
+      "width": 1109,
+      "height": 1479,
+      "bytes": 143798,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2024/06/1-1.jpg",
+      "source_width": 1109,
+      "source_height": 1479,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/retail-pt-1.webp",
+      "width": 1479,
+      "height": 1109,
+      "bytes": 184726,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2024/06/1.jpg",
+      "source_width": 1479,
+      "source_height": 1109,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/school-classroom-1.webp",
+      "width": 1477,
+      "height": 1108,
+      "bytes": 179684,
+      "long_edge_at_least_2048": false,
+      "source": "https://aitscctv.com/wp-content/uploads/2026/09/2.jpg",
+      "source_width": 1477,
+      "source_height": 1108,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/projects/school-kasetsart-1.webp",
+      "width": 1182,
+      "height": 2560,
+      "bytes": 363226,
+      "long_edge_at_least_2048": true,
+      "source": "https://aitscctv.com/wp-content/uploads/2025/08/6.jpg",
+      "source_width": 1884,
+      "source_height": 4080,
+      "treatment": "Larger authentic original; no generated detail"
+    },
+    {
+      "file": "images/services/access-control.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 181606,
+      "long_edge_at_least_2048": false,
+      "source_width": 1536,
+      "source_height": 1024,
+      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+    },
+    {
+      "file": "images/services/cctv-rental.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 126628,
+      "long_edge_at_least_2048": false,
+      "source_width": 1536,
+      "source_height": 1024,
+      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+    },
+    {
+      "file": "images/services/cctv.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 92394,
+      "long_edge_at_least_2048": false,
+      "source_width": 1536,
+      "source_height": 1024,
+      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+    },
+    {
+      "file": "images/services/internet.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 108892,
+      "long_edge_at_least_2048": false,
+      "source_width": 1536,
+      "source_height": 1024,
+      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+    },
+    {
+      "file": "images/services/network.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 98774,
+      "long_edge_at_least_2048": false,
+      "source_width": 1536,
+      "source_height": 1024,
+      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+    },
+    {
+      "file": "images/services/smart-home.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 233642,
+      "long_edge_at_least_2048": false,
+      "source_width": 1536,
+      "source_height": 1024,
+      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+    },
+    {
+      "file": "images/services/solar.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 156892,
+      "long_edge_at_least_2048": false,
+      "source_width": 1536,
+      "source_height": 1024,
+      "treatment": "Recovered original approved illustration; restored from 1200px derivative"
+    },
+    {
+      "file": "images/source/installation-video.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 25622,
+      "long_edge_at_least_2048": false
+    }
+  ]
+}

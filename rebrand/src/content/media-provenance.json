@@ -36,10 +36,12 @@
   },
   {
     "page": "https://aitscctv.com/access-control-system/",
-    "source": "https://aitscctv.com/wp-content/themes/aits-public-ui/assets/images/remote-bac1962efcfc38dc-responsive-768.webp",
+    "source": "https://aitscctv.com/wp-content/uploads/2023/06/273998329_2037869286372537_4036731194936750997_n.jpg",
     "file": "images/company/access-installation.webp",
     "kind": "Official service-page image; not asserted as a named completed project",
-    "bytes": 24276
+    "bytes": 92108,
+    "source_width": 1478,
+    "source_height": 1108
   },
   {
     "page": "https://aitscctv.com/solar-cell-system/",

@@ -37,6 +37,7 @@ jobs:
         run: |
           npm run preview > /tmp/website-preview.log 2>&1 &
           npm run test:review
+          npm run test:refinements
           npm run test:fullsite
           npm run test:experience
           npm run test:mobile
