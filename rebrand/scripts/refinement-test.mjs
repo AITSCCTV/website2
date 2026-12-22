@@ -36,6 +36,9 @@ for(const language of ['en','th','zh'])for(const width of [320,375,390,430,768,1
   }
   if(path==='blog'){
    assert.equal(await p.locator('.article-list>a').count(),2);
+   const previews=p.locator('.blog-preview img');assert.equal(await previews.count(),2);
+   for(const preview of await previews.all()){assert.ok((await preview.getAttribute('alt')).length>8);assert.equal(await preview.evaluate(e=>getComputedStyle(e).objectFit),'contain');const box=await preview.boundingBox();assert.ok(box.width>=200&&box.height>=130,'Recognizable blog preview');}
+   assert.equal(await p.locator('.blog-visual-label').count(),2);
    assert.deepEqual(await p.locator('time').evaluateAll(es=>es.map(e=>e.dateTime)),['2026-12-21','2026-12-10']);
    for(const lang of ['th','en','zh'])assert.equal(await p.locator(`.language-switch a[hreflang="${lang==='zh'?'zh-Hans':lang}"]`).getAttribute('href'),`/website2/${lang==='th'?'':lang+'/'}blog/`);
   }
@@ -52,6 +55,11 @@ for(const language of ['en','th','zh'])for(const width of [320,375,390,430,768,1
  if(width===1440){
   for(const id of ['services','solutions','about','resources']){
    const group=p.locator(`.nav-group:has([data-menu=${id}])`),panel=p.locator('#sub-'+id);
+   await p.locator('h1').hover();await group.locator('.nav-top>button').hover();await expect(panel).toBeVisible();
+   const label=await group.locator('.nav-top>a>span').boundingBox(),arrow=await group.locator('.nav-chevron').boundingBox();
+   assert.ok(arrow.x-label.x-label.width>=0&&arrow.x-label.x-label.width<=10,'Arrow immediately beside label');
+   assert.ok(Math.abs(arrow.y+arrow.height/2-label.y-label.height/2)<=2,'Arrow centered with label');
+   const firstRow=await panel.locator('a').first().boundingBox();assert.ok(firstRow.height>=44&&firstRow.height<=48,'Compact, accessible menu row');
    await group.locator('.nav-top>a').hover();await expect(panel).toBeVisible();
    const r=await panel.boundingBox(),progress=await p.locator('.reading-progress').boundingBox();
    assert.ok(r.y>=progress.y+progress.height+8,'Dropdown must clear the progress bar');

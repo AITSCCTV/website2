@@ -3,7 +3,7 @@ import {c} from './shared';
 // Adapted from the company's two latest publications, verified against its public archive.
 // Publication dates refer to the original Thai posts, not to new translated publications.
 export const blogPosts=[
- {id:'wifi-5-and-5ghz',date:'2026-12-21',source:'studio-edu_20261221',service:'network',
+ {id:'wifi-5-and-5ghz',date:'2026-12-21',source:'studio-edu_20261221',service:'network',image:'services/internet.webp',imageAlt:c('Wi-Fi router and wireless access point','เราเตอร์ Wi-Fi และอุปกรณ์กระจายสัญญาณไร้สาย','Wi-Fi路由器与无线接入点'),visualLabel:c('Wi-Fi 5 / 5 GHz','Wi-Fi 5 / 5 GHz','Wi-Fi 5 / 5 GHz'),
   title:c('Wi-Fi 5 and 5 GHz: understand the difference before replacing your router','Wi-Fi 5 ต่างจาก 5 GHz อย่างไร? เช็กให้เข้าใจก่อนเปลี่ยนเราเตอร์','Wi-Fi 5与5 GHz有什么区别？更换路由器前先弄清楚'),
   intro:c('A wireless standard and a frequency band describe different things. Check both ends of your connection before choosing an upgrade.','มาตรฐานไร้สายกับย่านความถี่บอกข้อมูลคนละเรื่อง ตรวจทั้งเราเตอร์และอุปกรณ์ปลายทางก่อนตัดสินใจเปลี่ยน','无线标准与频段描述的是不同概念。决定升级前，应同时检查路由器和终端设备。'),
   sections:[
@@ -12,7 +12,7 @@ export const blogPosts=[
    [c('Observe the space before changing equipment','ดูสภาพพื้นที่ก่อนเปลี่ยนอุปกรณ์','更换设备前先观察现场'),c('Position, walls, interference and the connected device can affect everyday use. Compare the same device near the router and at its normal working position, and record the difference. This gives the installer useful evidence but does not prove a single cause. Change one setting at a time only with the system owner’s permission, keeping a record of the original configuration.','ตำแหน่ง ผนัง สัญญาณรบกวน และอุปกรณ์ปลายทางอาจส่งผลต่อการใช้งาน ลองเปรียบเทียบอุปกรณ์เดิมใกล้เราเตอร์กับจุดใช้งานจริงและบันทึกความต่าง ข้อมูลนี้ช่วยประเมิน แต่ยังไม่ใช่ข้อพิสูจน์สาเหตุทั้งหมด หากปรับตั้งค่า ให้ได้รับอนุญาตจากผู้ดูแล บันทึกค่าเดิม และเปลี่ยนทีละเรื่อง','位置、墙体、干扰及终端设备都可能影响使用体验。可用同一设备分别在路由器附近与实际使用位置观察并记录差异。这些记录有助于评估，但不足以单独证明原因。调整设置前应取得系统负责人的许可，保留原配置，并逐项修改。')],
    [c('Prepare a focused enquiry','เตรียมข้อมูลให้ตรงโจทย์','准备有针对性的咨询资料'),c('Share device models, a simple floor plan, affected locations and a description of the symptoms. Do not send passwords or sensitive access information. Ask the team to confirm compatibility, assessment arrangements and scope before a quotation; seeing 5 GHz alone is not a reason to replace a router.','เตรียมรุ่นอุปกรณ์ ผังพื้นที่อย่างง่าย จุดที่พบปัญหา และรายละเอียดอาการ โดยไม่ส่งรหัสผ่านหรือข้อมูลเข้าถึงที่เป็นส่วนตัว ให้ทีมยืนยันความเข้ากันได้ วิธีประเมิน และขอบเขตก่อนเสนอราคา การเห็น 5 GHz เพียงอย่างเดียวไม่ใช่เหตุผลให้เปลี่ยนเราเตอร์','提供设备型号、简要平面图、问题位置及现象描述即可，无需发送密码或敏感访问资料。报价前应请团队确认兼容性、评估安排与服务范围。仅看到5 GHz，并不是更换路由器的充分理由。')]
   ]},
- {id:'outdoor-cctv-selection',date:'2026-12-10',source:'studio-marketing_20261210',service:'cctv',
+ {id:'outdoor-cctv-selection',date:'2026-12-10',source:'studio-marketing_20261210',service:'cctv',image:'services/cctv.webp',imageAlt:c('Bullet and dome CCTV cameras','กล้องวงจรปิดทรงกระบอกและทรงโดม','枪型与半球型监控摄像机'),visualLabel:c('Outdoor CCTV · IP / IK','กล้องภายนอก · IP / IK','室外监控 · IP / IK'),
   title:c('Choosing outdoor CCTV: check IP, IK and the installation location','เลือกกล้องวงจรปิดภายนอกบ้านอย่างไร? เช็ก IP, IK และจุดติดตั้งก่อนซื้อ','如何选择室外监控摄像机：先看IP、IK等级与安装位置'),
   intro:c('Choose around the conditions at each camera position, not just the housing shape or headline resolution.','เลือกตามสภาพจริงของแต่ละจุดติดตั้ง ไม่ตัดสินจากทรงกล้องหรือความละเอียดเพียงอย่างเดียว','应根据每个安装点的实际条件选型，而不只看外形或标称分辨率。'),
   sections:[
