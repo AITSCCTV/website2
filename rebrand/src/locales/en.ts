@@ -85,7 +85,7 @@ export const en = {
     continue: "Visit AITS website",
     applications: "Technology for your space",
     privacy:
-      "This review homepage stores your language and cookie preferences on this device. It does not use analytics, advertising cookies or collect form submissions.",
+      "This website stores your language and cookie preferences on this device. It does not use analytics, advertising cookies or collect form submissions.",
     terms:
       "This homepage presents technology applications for discussion. System scope, availability and pricing must be confirmed directly with AITS.",
     cookies:

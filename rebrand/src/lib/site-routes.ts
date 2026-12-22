@@ -26,7 +26,7 @@ export const routes:SiteRoute[]=[
  simple('contact','contact',c('Reach the AITS team in Bangkok by telephone, email or LINE.','ติดต่อทีม AITS กรุงเทพฯ ทางโทรศัพท์ อีเมล หรือ LINE','通过电话、电子邮件或LINE联系曼谷AITS团队。')),
  simple('quote','quote',c('Describe your project and prepare an email draft, or continue through the existing Google Form or LINE.','แจ้งโจทย์โครงการและเตรียมร่างอีเมล หรือใช้ Google Form เดิมหรือ LINE','说明项目需求并准备邮件草稿，或通过现有Google表单或LINE继续咨询。')),
  simple('careers','careers',c('Ask AITS about opportunities in technology, installation and customer support.','สอบถามโอกาสร่วมงานด้านเทคโนโลยี งานติดตั้ง และบริการลูกค้ากับ AITS','向AITS咨询技术、安装及客户支持方面的工作机会。')),
- ...(['privacy','terms','cookies'] as const).map(id=>simple('legal/'+id,id,c('Review-site information. Final company policies require approval.','ข้อมูลสำหรับเว็บไซต์ตรวจแบบ นโยบายบริษัทฉบับสมบูรณ์ต้องได้รับอนุมัติ','审核网站说明。公司最终政策须经批准。')))
+ ...(['privacy','terms','cookies'] as const).map(id=>simple('legal/'+id,id,c('Information about using this website, contacting AITS and arranging services.','ข้อมูลการใช้งานเว็บไซต์ การติดต่อ AITS และการใช้บริการ','了解网站使用、联系AITS及服务安排。')))
 ];
 export const findRoute=(path:string)=>routes.find(r=>r.path===path);
 export const absolute=(language:Language,path='')=>'https://aitscctv.github.io'+link(language,path);
