@@ -1,6 +1,7 @@
 'use client';
 import {useState, useEffect, useRef, type FormEvent} from 'react';
 import {serviceIndex as serviceData} from '@/content/catalog';
+import {companyCopy} from '@/content/company-copy';
 import {segments, FORM, LINE} from '@/lib/landing';
 import {translate,type Language} from '@/lib/i18n';
 
@@ -46,10 +47,10 @@ export default function EnquiryForm({language, request,serviceSelection=false}:{
    <label className="wide">{t('Floor plan or site photo (optional)','แปลนหรือรูปหน้างาน (ถ้ามี)')}<input type="file" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.webp" aria-describedby="file-help"/><span id="file-help" className="small">{t('PDF / JPG / PNG / WebP · 10 MB max. Attached to the draft, not uploaded.','PDF / JPG / PNG / WebP · ไม่เกิน 10 MB แนบในร่างอีเมล ยังไม่อัปโหลด')}</span></label>
    <label className="wide">{t('Requirements / location (optional)','ความต้องการ / สถานที่ (ถ้ามี)','需求 / 项目地点（选填）')}<textarea name="notes" rows={4} maxLength={2000}/></label>
   </div>
-  <p className="small">{t('Your details stay on this device. External contact channels use their own policies.','ข้อมูลอยู่บนอุปกรณ์นี้ ช่องทางติดต่อภายนอกใช้นโยบายของตนเอง')}</p>
+  <p className="small">{companyCopy['PRIV-01'][language]}</p>
   {error&&<p role="alert" className="form-error">{error}</p>}
   <button className="button primary" disabled={busy} type="submit">{busy?t('Preparing…','กำลังเตรียม…'):t('Prepare email draft','เตรียมร่างอีเมล')} <span aria-hidden="true">↗</span></button>
-  {result&&<div className="draft-result" tabIndex={-1} ref={resultRef} role="status"><h3>{t('Draft ready. Your enquiry has not been sent.','ร่างพร้อมแล้ว ยังไม่ได้ส่งคำขอ')}</h3><p>{t('Download and open the draft in a compatible email app, review it, then send to info@aitscctv.com. The download includes your selected attachment.','ดาวน์โหลดและเปิดร่างในแอปอีเมลที่รองรับ ตรวจสอบแล้วกดส่งถึง info@aitscctv.com ไฟล์ที่เลือกจะอยู่ในร่างด้วย')}</p><a className="text-link" href={result.url} download="AITSCCTV-enquiry.eml">{t('Download email draft (.eml)','ดาวน์โหลดร่างอีเมล (.eml)')} ↗</a><a className="text-link" href={result.mailto}>{t('Open email app (attach files manually)','เปิดแอปอีเมล (แนบไฟล์ด้วยตนเอง)')} ↗</a></div>}
-  <div className="form-alternatives"><a href={FORM} target="_blank" rel="noopener noreferrer">{t('Use existing Google Form','ใช้ Google Form เดิม')} ↗</a><a href={LINE}>{t('Send details on LINE','ส่งรายละเอียดผ่าน LINE')} ↗</a></div><p className="small">{t('Google Form may require sign-in.','Google Form อาจต้องลงชื่อเข้าใช้')}</p>
+  {result&&<div className="draft-result" tabIndex={-1} ref={resultRef} role="status"><h3>{t('Draft ready. Your enquiry has not been sent.','ร่างพร้อมแล้ว ยังไม่ได้ส่งคำขอ')}</h3><p>{companyCopy['FORM-01'][language]}</p><a className="text-link" href={result.url} download="AITSCCTV-enquiry.eml">{t('Download email draft (.eml)','ดาวน์โหลดร่างอีเมล (.eml)')} ↗</a><a className="text-link" href={result.mailto}>{t('Open email app (attach files manually)','เปิดแอปอีเมล (แนบไฟล์ด้วยตนเอง)')} ↗</a></div>}
+  <details className="copy-detail"><summary>{t('Email and attachment help','วิธีส่งอีเมลและไฟล์แนบ','邮件与附件说明')} +</summary><p className="small">{companyCopy['FORM-02'][language]}</p></details><div className="form-alternatives"><a href={FORM} target="_blank" rel="noopener noreferrer">{t('Use existing Google Form','ใช้ Google Form เดิม')} ↗</a><a href={LINE}>{t('Send details on LINE','ส่งรายละเอียดผ่าน LINE')} ↗</a></div><p className="small">{t('Google Form may require sign-in.','Google Form อาจต้องลงชื่อเข้าใช้')}</p>
  </form>
 }

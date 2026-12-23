@@ -1,3 +1,4 @@
+import {companyCopy} from '@/content/company-copy';
 export const BASE = '/website2';
 export const LINE = 'https://line.me/R/ti/p/@aitscctv';
 export const PHONE = 'tel:+6628782951;ext=100';
@@ -14,11 +15,11 @@ export const services = [
 export const segments = [ ['Home','บ้าน'],['Office & Retail','สำนักงานและร้านค้า'],['School & Education','โรงเรียนและสถานศึกษา'],['Building & Condo','อาคารและคอนโด'],['Industrial & Warehouse','โรงงานและคลังสินค้า'] ] as const;
 export const segmentServices:number[][]=[[0,1,2,3,4,5],[0,2,3,4,5,6],[0,2,3,4,5,6],[0,1,2,3,4,5,6],[0,2,3,4,5,6]];
 export const faqs = [
- ['Is the site assessment or quotation chargeable?','สำรวจหน้างานและเสนอราคามีค่าใช้จ่ายไหม?','Site assessment, floor-plan consultation and the initial estimate are free, subject to actual service conditions. The quotation is tailored to the equipment, installation and site requirements.','สำรวจหน้างาน ให้คำปรึกษาจากแปลน และประเมินราคาเบื้องต้นฟรีตามเงื่อนไขบริการจริง โดยเสนอราคาตามอุปกรณ์ งานติดตั้ง และสภาพพื้นที่จริง'],
+ ['Is the site assessment or quotation chargeable?','สำรวจหน้างานและเสนอราคามีค่าใช้จ่ายไหม?',companyCopy['SRV-01'].en,companyCopy['SRV-01'].th,companyCopy['SRV-01'].zh],
  ['Should I choose wired or wireless smart home systems?','สมาร์ทโฮมแบบเดินสายหรือไร้สาย แบบไหนเหมาะกว่า?','It depends on the building, renovation plans and equipment. Share your floor plan so the team can compare wiring, coverage and maintenance needs.','ขึ้นอยู่กับอาคาร แผนปรับปรุง และอุปกรณ์ ส่งแปลนให้ทีมงานช่วยเปรียบเทียบงานเดินสาย ระยะครอบคลุม และการดูแลระบบ'],
  ['Can CCTV work reliably alongside Wi-Fi and LAN?','กล้องวงจรปิดทำงานร่วมกับ Wi-Fi และ LAN ได้เสถียรไหม?','The camera traffic, network capacity, cable routes and wireless coverage need to be planned together. AITS evaluates these as one system before installation.','ต้องวางแผนปริมาณข้อมูลกล้อง ความสามารถของเครือข่าย แนวเดินสาย และสัญญาณไร้สายร่วมกัน AITS ประเมินองค์ประกอบเหล่านี้เป็นระบบเดียวก่อนติดตั้ง'],
- ['What does the warranty cover?','รับประกันอะไรบ้าง?','Cameras and recorders are covered for two years, and installation service for one year, subject to applicable warranty conditions.','รับประกันกล้องและเครื่องบันทึก 2 ปี และบริการติดตั้ง 1 ปี ตามเงื่อนไขการรับประกัน'],
- ['Can AITS help maintain an existing system?','มีบริการดูแลระบบเดิมไหม?','Contact the team with your equipment details and the issue. Maintenance scope and any charges are assessed for your system.','แจ้งข้อมูลอุปกรณ์และปัญหากับทีมงาน เพื่อประเมินขอบเขตการดูแลและค่าใช้จ่ายตามระบบจริง'],
+ ['What does the warranty cover?','รับประกันอะไรบ้าง?',companyCopy['WAR-01'].en,companyCopy['WAR-01'].th,companyCopy['WAR-01'].zh],
+ ['Can AITS help maintain an existing system?','มีบริการดูแลระบบเดิมไหม?',companyCopy['WAR-04'].en,companyCopy['WAR-04'].th,companyCopy['WAR-04'].zh],
 ] as const;
 export const titles = {
  en:'AITSCCTV | CCTV, Smart Home, Security & IT Solutions — A.I.T.S. Co., Ltd.',

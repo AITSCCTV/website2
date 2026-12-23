@@ -30,6 +30,7 @@ class CustomerText(HTMLParser):
 
 internal = re.compile(
     r'pending|placeholder|website review preview|review-site information|'
+    r'Get a Free Quote|Free site check|2-year camera|1-year service warranty|two-year warranty|Sentinel_|'
     r'company approval required|await(?:ing)? .{0,30}approval|'
     r'confirm (?:model|product|equipment)-specific terms|'
     r'เว็บไซต์สำหรับตรวจแบบ|ข้อมูลเว็บไซต์สำหรับตรวจแบบ|รอรีวิวลูกค้า|'
