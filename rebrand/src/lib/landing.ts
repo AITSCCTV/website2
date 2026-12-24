@@ -18,7 +18,7 @@ export const faqs = [
  ['Is the site assessment or quotation chargeable?','สำรวจหน้างานและเสนอราคามีค่าใช้จ่ายไหม?',companyCopy['SRV-01'].en,companyCopy['SRV-01'].th,companyCopy['SRV-01'].zh],
  ['Should I choose wired or wireless smart home systems?','สมาร์ทโฮมแบบเดินสายหรือไร้สาย แบบไหนเหมาะกว่า?','It depends on the building, renovation plans and equipment. Share your floor plan so the team can compare wiring, coverage and maintenance needs.','ขึ้นอยู่กับอาคาร แผนปรับปรุง และอุปกรณ์ ส่งแปลนให้ทีมงานช่วยเปรียบเทียบงานเดินสาย ระยะครอบคลุม และการดูแลระบบ'],
  ['Can CCTV work reliably alongside Wi-Fi and LAN?','กล้องวงจรปิดทำงานร่วมกับ Wi-Fi และ LAN ได้เสถียรไหม?','The camera traffic, network capacity, cable routes and wireless coverage need to be planned together. AITS evaluates these as one system before installation.','ต้องวางแผนปริมาณข้อมูลกล้อง ความสามารถของเครือข่าย แนวเดินสาย และสัญญาณไร้สายร่วมกัน AITS ประเมินองค์ประกอบเหล่านี้เป็นระบบเดียวก่อนติดตั้ง'],
- ['What does the warranty cover?','รับประกันอะไรบ้าง?',companyCopy['WAR-01'].en,companyCopy['WAR-01'].th,companyCopy['WAR-01'].zh],
+ ['What does the warranty cover?','รับประกันอะไรบ้าง?',companyCopy['WAR-01'].en+' '+companyCopy['WAR-02'].en,companyCopy['WAR-01'].th+' '+companyCopy['WAR-02'].th,companyCopy['WAR-01'].zh+companyCopy['WAR-02'].zh],
  ['Can AITS help maintain an existing system?','มีบริการดูแลระบบเดิมไหม?',companyCopy['WAR-04'].en,companyCopy['WAR-04'].th,companyCopy['WAR-04'].zh],
 ] as const;
 export const titles = {
